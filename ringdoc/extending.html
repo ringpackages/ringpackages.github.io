@@ -63,6 +63,9 @@
 <p>A fourth item in a page makes it hidden:</p>
 <div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>[<span class="s">"api-system"</span>,<span class="s">"System"</span>,<span class="s">"API"</span>,<span class="s">"hidden"</span>]</code></pre></div>
 <p>A hidden page is built, searched and can be linked, but it is not in the sidebar and not in the previous/next links. The PDF leaves hidden pages out unless the project has <code>:pdfhidden = true</code>.</p>
+<p>The word <code>nosearch</code> in the fourth item keeps a page out of the search index (an index page of links, for example). The word <code>nopager</code> leaves the previous/next links off a page. Words can be joined: <code>"hidden nosearch"</code>.</p>
+<h2 id="placeholders">Placeholders<a class="anchor" href="#placeholders">#</a></h2>
+<p><code>:placeholders</code> is a list of <code>[text, replacement]</code> pairs applied to the body of every page after the Markdown, or the name of a function that returns such a list, so the values can be computed.</p>
 <h2 id="the-example">The example<a class="anchor" href="#the-example">#</a></h2>
 <p><code>samples/UsingRingDoc/hello/docproject.ring</code> has a directive (<code>{{greeting:Ring}}</code>), a <code>:prebuild</code> function that writes a hidden HTML page, and the functions themselves:</p>
 <details class="src"><summary>samples/UsingRingDoc/hello/docproject.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingRingDoc/hello/docproject.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># The example project of ringdoc: a tiny package (hello.ring) with a guide and a reference page made from its source.</span>
@@ -100,6 +103,9 @@ aDocProject = [
 <span class="k">func</span> <span class="f">makeGenerated</span>
 
 	writeText(hereFolder() + <span class="s">"/src/generated.html"</span>,<span class="s">"&lt;h2 id="</span> + <span class="s">'"generated"'</span> + <span class="s">"&gt;Made by the project&lt;/h2&gt;&lt;p&gt;This page was written by the function makeGenerated of docproject.ring.&lt;/p&gt;"</span>)</code></pre></div></details>
+<h2 id="more-keys">More keys<a class="anchor" href="#more-keys">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Key</th><th>Meaning</th></tr></thead><tbody><tr><td><code>:placeholders</code></td><td>text replaced in every page (see above)</td></tr><tr><td><code>:errorsok</code></td><td>programs (paths from the root folder) that show Ring errors on purpose: no warning for them</td></tr><tr><td><code>:pdffolders</code></td><td><code>[ [folder, heading] ]</code>: the pages of a folder of the output (made by <code>:prebuild</code>) are the last parts of the PDF</td></tr><tr><td><code>:pdffiles</code></td><td>the folder of <code>cover.svg</code> (an <code>@IMAGE:logo.png@</code> in it is replaced by the image, next to the SVG)</td></tr><tr><td><code>:shotlist</code></td><td>extra screenshots for <code>ringdoc shoot</code>: a list, or the name of a function that returns it, of <code>[group, folder, program, png, delay, marker line, injected code, file to delete]</code></td></tr></tbody></table></div>
+<p>The project file and the files of <code>:load</code> are loaded at the top level, so the global variables that they set stay global.</p>
 <div class="pager"><a href="checking.html"><small>Previous</small>Checking the documentation</a><a class="next" href="theming.html"><small>Next</small>Templates and styles</a></div>
 <footer class="site">ringdoc - documentation made with ringdoc.</footer>
 </article>
