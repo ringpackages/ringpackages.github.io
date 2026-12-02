@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PPTWriter · PPTXLib</title>
+<meta name="description" content="The class that builds a presentation: slides, text, lists, shapes, images, tables, notes and saving.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">P</span>PPTXLib<small>PowerPoint files for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="examples.html">Complete examples</a>
+<a href="samples.html">Samples</a>
+<h4>API reference</h4>
+<a href="api-pptwriter.html" class="cur">PPTWriter</a>
+<a href="api-functions.html">Functions, constants and colors</a>
+</nav>
+<main>
+<article>
+<h1>PPTWriter</h1><p class="lead">The class that builds a presentation: slides, text, lists, shapes, images, tables, notes and saving.</p>
+<h2 id="pptwriter-class">PPTWriter Class<a class="anchor" href="#pptwriter-class">#</a></h2>
+<h3 id="constructor">Constructor<a class="anchor" href="#constructor">#</a></h3>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>ppt = <span class="k">new</span> <span class="t">PPTWriter</span>()</code></pre></div>
+<p>Creates a new PowerPoint presentation.</p>
+<h2 id="document-properties">Document Properties<a class="anchor" href="#document-properties">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>setAuthor(author)</code></td><td>Set document author</td></tr><tr><td><code>setTitle(title)</code></td><td>Set document title</td></tr><tr><td><code>setSubject(subject)</code></td><td>Set document subject</td></tr><tr><td><code>setCompany(company)</code></td><td>Set company name</td></tr></tbody></table></div>
+<h2 id="layout-settings">Layout Settings<a class="anchor" href="#layout-settings">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>setLayout(layout)</code></td><td>Set slide layout (see constants)</td></tr><tr><td><code>setCustomSize(width, height)</code></td><td>Set custom size in inches</td></tr></tbody></table></div>
+<p><strong>Layout Constants:</strong></p>
+<ul><li><code>PPT_LAYOUT_16x9</code> - 10" × 5.625" (default, widescreen)</li><li><code>PPT_LAYOUT_16x10</code> - 10" × 6.25"</li><li><code>PPT_LAYOUT_4x3</code> - 10" × 7.5" (traditional)</li></ul>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>ppt.<span class="f">setLayout</span>(PPT_LAYOUT_4x3)
+ppt.<span class="f">setCustomSize</span>(<span class="n">13.333</span>, <span class="n">7.5</span>)  <span class="c"># Custom widescreen</span></code></pre></div>
+<h2 id="slide-management">Slide Management<a class="anchor" href="#slide-management">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>addSlide()</code></td><td>Add a blank slide</td></tr><tr><td><code>addTitleSlide(title, subtitle)</code></td><td>Add a title slide</td></tr><tr><td><code>addContentSlide(title, content)</code></td><td>Add slide with title and content</td></tr><tr><td><code>addTwoColumnSlide(title, left, right)</code></td><td>Add two-column slide</td></tr><tr><td><code>selectSlide(index)</code></td><td>Select slide by index (1-based)</td></tr><tr><td><code>getSlideCount()</code></td><td>Get number of slides</td></tr></tbody></table></div>
+<h2 id="slide-background">Slide Background<a class="anchor" href="#slide-background">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>setBackground(color)</code></td><td>Set solid background color</td></tr><tr><td><code>setBackgroundImage(path)</code></td><td>Set background image</td></tr></tbody></table></div>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>ppt.<span class="f">addSlide</span>()
+ppt.<span class="f">setBackground</span>(<span class="s">"1E2761"</span>)  <span class="c"># Dark blue</span>
+ppt.<span class="f">setBackground</span>(<span class="s">"navy"</span>)    <span class="c"># Named color</span></code></pre></div>
+<h2 id="text-elements">Text Elements<a class="anchor" href="#text-elements">#</a></h2>
+<h3 id="addtitle">addTitle<a class="anchor" href="#addtitle">#</a></h3>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>ppt.<span class="f">addTitle</span>(text)</code></pre></div>
+<p>Adds a title at the top of the slide (36pt, bold).</p>
+<h3 id="addsubtitle">addSubtitle<a class="anchor" href="#addsubtitle">#</a></h3>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>ppt.<span class="f">addSubtitle</span>(text)</code></pre></div>
+<p>Adds a subtitle below the title area.</p>
+<h3 id="addtextbox">addTextBox<a class="anchor" href="#addtextbox">#</a></h3>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>ppt.<span class="f">addTextBox</span>(text, x, y, width, height, options)</code></pre></div>
+<p><strong>Parameters:</strong></p>
+<ul><li><code>text</code> - Text content</li><li><code>x</code>, <code>y</code> - Position in inches from top-left</li><li><code>width</code>, <code>height</code> - Size in inches</li><li><code>options</code> - Formatting options (or NULL)</li></ul>
+<p><strong>Options:</strong></p>
+<div class="tablewrap"><table><thead><tr><th>Option</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>:fontSize</code></td><td>Number</td><td>Font size in points</td></tr><tr><td><code>:fontName</code></td><td>String</td><td>Font name (e.g., "Arial")</td></tr><tr><td><code>:bold</code></td><td>Boolean</td><td>Bold text</td></tr><tr><td><code>:italic</code></td><td>Boolean</td><td>Italic text</td></tr><tr><td><code>:underline</code></td><td>Boolean</td><td>Underlined text</td></tr><tr><td><code>:color</code></td><td>String</td><td>Text color (name or hex)</td></tr><tr><td><code>:align</code></td><td>String</td><td>"left", "center", "right"</td></tr><tr><td><code>:valign</code></td><td>String</td><td>"top", "middle", "bottom"</td></tr><tr><td><code>:bgColor</code></td><td>String</td><td>Background color</td></tr><tr><td><code>:borderColor</code></td><td>String</td><td>Border color</td></tr><tr><td><code>:borderWidth</code></td><td>Number</td><td>Border width in points</td></tr></tbody></table></div>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>ppt.<span class="f">addTextBox</span>(<span class="s">"Hello"</span>, <span class="n">0.5</span>, <span class="n">1</span>, <span class="n">9</span>, <span class="n">1</span>, [
+    :fontSize = <span class="n">24</span>,
+    :bold = <span class="k">true</span>,
+    :color = <span class="s">"navy"</span>,
+    :align = <span class="s">"center"</span>
+])</code></pre></div>
+<h2 id="rich-text">Rich Text<a class="anchor" href="#rich-text">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>ppt.<span class="f">addRichText</span>(runs, x, y, width, height, options)</code></pre></div>
+<p>Multiple formats in one text box:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>ppt.<span class="f">addRichText</span>([
+    [<span class="s">"Normal "</span>, []],
+    [<span class="s">"Bold"</span>, [:bold = <span class="k">true</span>]],
+    [<span class="s">" and "</span>, []],
+    [<span class="s">"Red"</span>, [:color = <span class="s">"red"</span>]]
+], <span class="n">0.5</span>, <span class="n">1.5</span>, <span class="n">9</span>, <span class="n">1</span>, <span class="k">NULL</span>)</code></pre></div>
+<h2 id="lists">Lists<a class="anchor" href="#lists">#</a></h2>
+<h3 id="bullet-list">Bullet List<a class="anchor" href="#bullet-list">#</a></h3>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>ppt.<span class="f">addBulletList</span>(items, x, y, width, height, options)</code></pre></div>
+<h3 id="numbered-list">Numbered List<a class="anchor" href="#numbered-list">#</a></h3>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>ppt.<span class="f">addNumberedList</span>(items, x, y, width, height, options)</code></pre></div>
+<p><strong>Options:</strong></p>
+<ul><li><code>:fontSize</code> - Font size</li><li><code>:color</code> - Text color</li><li><code>:bulletColor</code> - Bullet color (bullet list only)</li></ul>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>ppt.<span class="f">addBulletList</span>([
+    <span class="s">"First point"</span>,
+    <span class="s">"Second point"</span>,
+    <span class="s">"Third point"</span>
+], <span class="n">0.5</span>, <span class="n">1.5</span>, <span class="n">4</span>, <span class="n">3</span>, [:fontSize = <span class="n">18</span>])</code></pre></div>
+<h2 id="shapes">Shapes<a class="anchor" href="#shapes">#</a></h2>
+<h3 id="addshape">addShape<a class="anchor" href="#addshape">#</a></h3>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>ppt.<span class="f">addShape</span>(shapeType, x, y, width, height, options)</code></pre></div>
+<p><strong>Shape Types:</strong></p>
+<ul><li><code>PPT_SHAPE_RECT</code> - Rectangle</li><li><code>PPT_SHAPE_ROUND_RECT</code> - Rounded rectangle</li><li><code>PPT_SHAPE_ELLIPSE</code> - Ellipse/Circle</li><li><code>PPT_SHAPE_LINE</code> - Line</li><li><code>PPT_SHAPE_TRIANGLE</code> - Triangle</li><li><code>PPT_SHAPE_DIAMOND</code> - Diamond</li><li><code>PPT_SHAPE_ARROW</code> - Arrow</li></ul>
+<p><strong>Options:</strong></p>
+<ul><li><code>:fillColor</code> - Fill color</li><li><code>:lineColor</code> - Border color</li><li><code>:lineWidth</code> - Border width</li><li><code>:text</code> - Text inside shape</li><li><code>:fontSize</code> - Text size</li><li><code>:fontColor</code> - Text color</li><li><code>:noFill</code> - No fill (outline only)</li></ul>
+<h3 id="convenience-methods">Convenience Methods<a class="anchor" href="#convenience-methods">#</a></h3>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>ppt.<span class="f">addRectangle</span>(x, y, w, h, options)
+ppt.<span class="f">addRoundedRectangle</span>(x, y, w, h, options)
+ppt.<span class="f">addCircle</span>(x, y, size, options)
+ppt.<span class="f">addOval</span>(x, y, w, h, options)
+ppt.<span class="f">addLine</span>(x1, y1, x2, y2, options)</code></pre></div>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>ppt.<span class="f">addRectangle</span>(<span class="n">1</span>, <span class="n">1</span>, <span class="n">3</span>, <span class="n">2</span>, [
+    :fillColor = <span class="s">"4472C4"</span>,
+    :text = <span class="s">"Click Here"</span>,
+    :fontColor = <span class="s">"FFFFFF"</span>
+])
+
+ppt.<span class="f">addCircle</span>(<span class="n">5</span>, <span class="n">1</span>, <span class="n">1.5</span>, [:fillColor = <span class="s">"green"</span>])
+
+ppt.<span class="f">addLine</span>(<span class="n">0</span>, <span class="n">3</span>, <span class="n">10</span>, <span class="n">3</span>, [:color = <span class="s">"red"</span>, :width = <span class="n">2</span>])</code></pre></div>
+<h2 id="images">Images<a class="anchor" href="#images">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>ppt.<span class="f">addImage</span>(imagePath, x, y, width, height)
+ppt.<span class="f">addImageCentered</span>(imagePath, y, width, height)</code></pre></div>
+<p><strong>Supported Formats:</strong> PNG, JPG, JPEG, BMP, GIF</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>ppt.<span class="f">addImage</span>(<span class="s">"logo.png"</span>, <span class="n">0.5</span>, <span class="n">1</span>, <span class="n">3</span>, <span class="n">2</span>)
+ppt.<span class="f">addImageCentered</span>(<span class="s">"chart.jpg"</span>, <span class="n">2</span>, <span class="n">6</span>, <span class="n">3</span>)</code></pre></div>
+<h2 id="tables">Tables<a class="anchor" href="#tables">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>ppt.<span class="f">addTable</span>(data, x, y, width, height, options)
+ppt.<span class="f">addSimpleTable</span>(data, x, y, width, height)
+ppt.<span class="f">addStyledTable</span>(data, x, y, w, h, headerColor, evenRowColor)</code></pre></div>
+<p><strong>Options:</strong></p>
+<ul><li><code>:headerRow</code> - First row is header</li><li><code>:headerBgColor</code> - Header background</li><li><code>:headerFontColor</code> - Header text color</li><li><code>:borderColor</code> - Border color</li><li><code>:borderWidth</code> - Border width</li><li><code>:evenRowBgColor</code> - Even row color (zebra)</li><li><code>:fontSize</code> - Font size</li></ul>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>data = [
+    [<span class="s">"Name"</span>, <span class="s">"Score"</span>, <span class="s">"Grade"</span>],
+    [<span class="s">"Alice"</span>, <span class="s">"95"</span>, <span class="s">"A"</span>],
+    [<span class="s">"Bob"</span>, <span class="s">"87"</span>, <span class="s">"B"</span>]
+]
+
+ppt.<span class="f">addSimpleTable</span>(data, <span class="n">0.5</span>, <span class="n">1.5</span>, <span class="n">9</span>, <span class="n">2</span>)
+
+ppt.<span class="f">addStyledTable</span>(data, <span class="n">0.5</span>, <span class="n">1.5</span>, <span class="n">9</span>, <span class="n">2</span>, <span class="s">"4472C4"</span>, <span class="s">"E3F2FD"</span>)</code></pre></div>
+<h2 id="speaker-notes">Speaker Notes<a class="anchor" href="#speaker-notes">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>ppt.<span class="f">addNotes</span>(text)</code></pre></div>
+<p>Adds speaker notes to the current slide.</p>
+<h2 id="saving">Saving<a class="anchor" href="#saving">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>result = ppt.<span class="f">save</span>(filename)</code></pre></div>
+<p>Returns <code>true</code> if successful.</p>
+<div class="pager"><a href="samples.html"><small>Previous</small>Samples</a><a class="next" href="api-functions.html"><small>Next</small>Functions, constants and colors</a></div>
+<footer class="site">PPTXLib - PowerPoint files for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

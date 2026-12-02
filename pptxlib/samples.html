@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samples · PPTXLib</title>
+<meta name="description" content="The sample programs of the package.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">P</span>PPTXLib<small>PowerPoint files for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="examples.html">Complete examples</a>
+<a href="samples.html" class="cur">Samples</a>
+<h4>API reference</h4>
+<a href="api-pptwriter.html">PPTWriter</a>
+<a href="api-functions.html">Functions, constants and colors</a>
+</nav>
+<main>
+<article>
+<h1>Samples</h1><p class="lead">The sample programs of the package.</p>
+<p>See the folder <code>samples/UsingPPTXLib</code>. Each sample writes a <code>.pptx</code> file with the name of the sample to the current folder. Each sample name links to its source code in this documentation (below the table) and to the file on GitHub.</p>
+<div class="tablewrap"><table><thead><tr><th>Sample</th><th>Description</th><th>Code</th></tr></thead><tbody><tr><td><a href="#helloring"><code>hello.ring</code></a></td><td>A first presentation</td><td><a href="https://github.com/ringpackages/pptxlib/blob/main/samples/UsingPPTXLib/hello.ring">GitHub</a></td></tr><tr><td><a href="#quickring"><code>quick.ring</code></a></td><td>A presentation from a list of slides using the quick function</td><td><a href="https://github.com/ringpackages/pptxlib/blob/main/samples/UsingPPTXLib/quick.ring">GitHub</a></td></tr><tr><td><a href="#businessring"><code>business.ring</code></a></td><td>A business presentation</td><td><a href="https://github.com/ringpackages/pptxlib/blob/main/samples/UsingPPTXLib/business.ring">GitHub</a></td></tr><tr><td><a href="#productring"><code>product.ring</code></a></td><td>A product showcase</td><td><a href="https://github.com/ringpackages/pptxlib/blob/main/samples/UsingPPTXLib/product.ring">GitHub</a></td></tr><tr><td><a href="#demogeneralring"><code>demo_general.ring</code></a></td><td>A larger demo of the features of the library</td><td><a href="https://github.com/ringpackages/pptxlib/blob/main/samples/UsingPPTXLib/demo_general.ring">GitHub</a></td></tr></tbody></table></div>
+<h2 id="source-code">Source code<a class="anchor" href="#source-code">#</a></h2>
+<h3 id="helloring">hello.ring<a class="anchor" href="#helloring">#</a></h3>
+<details class="src"><summary>samples/UsingPPTXLib/hello.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingPPTXLib/hello.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"pptxlib.ring"</span>
+
+cFileName = substr(filename(),<span class="s">".ring"</span>,<span class="s">".pptx"</span>)
+? <span class="s">"Generate File: "</span> + cFileName
+
+<span class="k">new</span> <span class="t">PPTWriter</span>() {
+	addTitleSlide(<span class="s">"My Presentation"</span>, <span class="s">"Subtitle here"</span>)
+	addSlide()
+	addTitle(<span class="s">"First Slide"</span>)
+	addTextBox(<span class="s">"Hello, World!"</span>, <span class="n">0.5</span>, <span class="n">1.5</span>, <span class="n">9</span>, <span class="n">2</span>, <span class="k">NULL</span>)
+	save(cFileName)
+}</code></pre></div></details>
+<h3 id="quickring">quick.ring<a class="anchor" href="#quickring">#</a></h3>
+<details class="src"><summary>samples/UsingPPTXLib/quick.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingPPTXLib/quick.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"pptxlib.ring"</span>
+
+cFileName = substr(filename(),<span class="s">".ring"</span>,<span class="s">".pptx"</span>)
+? <span class="s">"Generate File: "</span> + cFileName
+
+slides = [
+    [<span class="s">"Welcome"</span>, <span class="s">"Introduction text"</span>],
+    [<span class="s">"Features"</span>, <span class="s">"Feature description"</span>],
+    [<span class="s">"Conclusion"</span>, <span class="s">"Thank you!"</span>]
+]
+
+quickPPT(cFileName, <span class="s">"My Presentation"</span>, slides)</code></pre></div></details>
+<h3 id="businessring">business.ring<a class="anchor" href="#businessring">#</a></h3>
+<details class="src"><summary>samples/UsingPPTXLib/business.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingPPTXLib/business.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"pptxlib.ring"</span>
+
+cFileName = substr(filename(),<span class="s">".ring"</span>,<span class="s">".pptx"</span>)
+? <span class="s">"Generate File: "</span> + cFileName
+
+ppt = <span class="k">new</span> <span class="t">PPTWriter</span>()
+ppt.<span class="f">setTitle</span>(<span class="s">"Q4 Review"</span>)
+ppt.<span class="f">setAuthor</span>(<span class="s">"Sales Team"</span>)
+
+<span class="c"># Title slide with dark background</span>
+ppt.<span class="f">addSlide</span>()
+ppt.<span class="f">setBackground</span>(<span class="s">"1E2761"</span>)
+ppt.<span class="f">addTextBox</span>(<span class="s">"Q4 2025"</span>, <span class="n">0.5</span>, <span class="n">2</span>, <span class="n">9</span>, <span class="n">0.8</span>, [
+    :fontSize = <span class="n">48</span>, :bold = <span class="k">true</span>, :color = <span class="s">"FFFFFF"</span>, :align = <span class="s">"center"</span>
+])
+ppt.<span class="f">addTextBox</span>(<span class="s">"Business Review"</span>, <span class="n">0.5</span>, <span class="n">3</span>, <span class="n">9</span>, <span class="n">0.5</span>, [
+    :fontSize = <span class="n">24</span>, :color = <span class="s">"CADCFC"</span>, :align = <span class="s">"center"</span>
+])
+
+<span class="c"># Content slide with KPI cards</span>
+ppt.<span class="f">addSlide</span>()
+ppt.<span class="f">addTitle</span>(<span class="s">"Key Metrics"</span>)
+
+ppt.<span class="f">addRectangle</span>(<span class="n">0.5</span>, <span class="n">1.5</span>, <span class="n">2.8</span>, <span class="n">1.5</span>, [:fillColor = <span class="s">"E3F2FD"</span>])
+ppt.<span class="f">addTextBox</span>(<span class="s">"Revenue"</span>, <span class="n">0.7</span>, <span class="n">1.6</span>, <span class="n">2.4</span>, <span class="n">0.3</span>, [:fontSize = <span class="n">12</span>, :color = <span class="s">"1565C0"</span>])
+ppt.<span class="f">addTextBox</span>(<span class="s">"$12.5M"</span>, <span class="n">0.7</span>, <span class="n">2</span>, <span class="n">2.4</span>, <span class="n">0.5</span>, [:fontSize = <span class="n">28</span>, :bold = <span class="k">true</span>, :color = <span class="s">"1565C0"</span>])
+
+ppt.<span class="f">addRectangle</span>(<span class="n">3.6</span>, <span class="n">1.5</span>, <span class="n">2.8</span>, <span class="n">1.5</span>, [:fillColor = <span class="s">"E8F5E9"</span>])
+ppt.<span class="f">addTextBox</span>(<span class="s">"Growth"</span>, <span class="n">3.8</span>, <span class="n">1.6</span>, <span class="n">2.4</span>, <span class="n">0.3</span>, [:fontSize = <span class="n">12</span>, :color = <span class="s">"2E7D32"</span>])
+ppt.<span class="f">addTextBox</span>(<span class="s">"+18%"</span>, <span class="n">3.8</span>, <span class="n">2</span>, <span class="n">2.4</span>, <span class="n">0.5</span>, [:fontSize = <span class="n">28</span>, :bold = <span class="k">true</span>, :color = <span class="s">"2E7D32"</span>])
+
+<span class="c"># Table slide</span>
+ppt.<span class="f">addSlide</span>()
+ppt.<span class="f">addTitle</span>(<span class="s">"Sales by Region"</span>)
+
+data = [
+    [<span class="s">"Region"</span>, <span class="s">"Q3"</span>, <span class="s">"Q4"</span>, <span class="s">"Change"</span>],
+    [<span class="s">"North"</span>, <span class="s">"$3.2M"</span>, <span class="s">"$3.8M"</span>, <span class="s">"+18%"</span>],
+    [<span class="s">"South"</span>, <span class="s">"$2.8M"</span>, <span class="s">"$3.1M"</span>, <span class="s">"+11%"</span>],
+    [<span class="s">"East"</span>, <span class="s">"$2.5M"</span>, <span class="s">"$2.9M"</span>, <span class="s">"+16%"</span>]
+]
+ppt.<span class="f">addStyledTable</span>(data, <span class="n">0.5</span>, <span class="n">1.5</span>, <span class="n">9</span>, <span class="n">2.5</span>, <span class="s">"4472C4"</span>, <span class="s">"D9E2F3"</span>)
+
+<span class="c"># Closing slide</span>
+ppt.<span class="f">addSlide</span>()
+ppt.<span class="f">setBackground</span>(<span class="s">"1E2761"</span>)
+ppt.<span class="f">addTextBox</span>(<span class="s">"Thank You!"</span>, <span class="n">0.5</span>, <span class="n">2.5</span>, <span class="n">9</span>, <span class="n">0.8</span>, [
+    :fontSize = <span class="n">44</span>, :bold = <span class="k">true</span>, :color = <span class="s">"FFFFFF"</span>, :align = <span class="s">"center"</span>
+])
+
+ppt.<span class="f">save</span>(cFileName)</code></pre></div></details>
+<h3 id="productring">product.ring<a class="anchor" href="#productring">#</a></h3>
+<details class="src"><summary>samples/UsingPPTXLib/product.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingPPTXLib/product.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"pptxlib.ring"</span>
+
+cFileName = substr(filename(),<span class="s">".ring"</span>,<span class="s">".pptx"</span>)
+? <span class="s">"Generate File: "</span> + cFileName
+
+ppt = <span class="k">new</span> <span class="t">PPTWriter</span>()
+
+ppt.<span class="f">addTitleSlide</span>(<span class="s">"Product Launch"</span>, <span class="s">"New Features Overview"</span>)
+
+ppt.<span class="f">addSlide</span>()
+ppt.<span class="f">addTitle</span>(<span class="s">"Key Features"</span>)
+ppt.<span class="f">addBulletList</span>([
+    <span class="s">"Lightning-fast performance"</span>,
+    <span class="s">"Intuitive user interface"</span>,
+    <span class="s">"Enterprise-grade security"</span>,
+    <span class="s">"24/7 customer support"</span>
+], <span class="n">0.5</span>, <span class="n">1.3</span>, <span class="n">9</span>, <span class="n">3</span>, [:fontSize = <span class="n">20</span>])
+
+ppt.<span class="f">addSlide</span>()
+ppt.<span class="f">addTitle</span>(<span class="s">"Comparison"</span>)
+
+<span class="c"># Two-column layout</span>
+ppt.<span class="f">addRectangle</span>(<span class="n">0.3</span>, <span class="n">1.2</span>, <span class="n">4.5</span>, <span class="n">3.5</span>, [:fillColor = <span class="s">"FFEBEE"</span>])
+ppt.<span class="f">addTextBox</span>(<span class="s">"Before"</span>, <span class="n">0.5</span>, <span class="n">1.4</span>, <span class="n">4</span>, <span class="n">0.5</span>, [:bold = <span class="k">true</span>, :color = <span class="s">"C62828"</span>])
+ppt.<span class="f">addBulletList</span>([<span class="s">"Slow"</span>, <span class="s">"Complex"</span>, <span class="s">"Expensive"</span>], <span class="n">0.5</span>, <span class="n">2</span>, <span class="n">4</span>, <span class="n">2</span>, [:fontSize = <span class="n">16</span>])
+
+ppt.<span class="f">addRectangle</span>(<span class="n">5.2</span>, <span class="n">1.2</span>, <span class="n">4.5</span>, <span class="n">3.5</span>, [:fillColor = <span class="s">"E8F5E9"</span>])
+ppt.<span class="f">addTextBox</span>(<span class="s">"After"</span>, <span class="n">5.4</span>, <span class="n">1.4</span>, <span class="n">4</span>, <span class="n">0.5</span>, [:bold = <span class="k">true</span>, :color = <span class="s">"2E7D32"</span>])
+ppt.<span class="f">addBulletList</span>([<span class="s">"Fast"</span>, <span class="s">"Simple"</span>, <span class="s">"Affordable"</span>], <span class="n">5.4</span>, <span class="n">2</span>, <span class="n">4</span>, <span class="n">2</span>, [:fontSize = <span class="n">16</span>])
+
+ppt.<span class="f">save</span>(cFileName)</code></pre></div></details>
+<h3 id="demogeneralring">demo_general.ring<a class="anchor" href="#demogeneralring">#</a></h3>
+<details class="src"><summary>samples/UsingPPTXLib/demo_general.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingPPTXLib/demo_general.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c">/*
+    PPTXLib Demo - PowerPoint Creation in Ring
+    ==============================================
+    This demo showcases various features of PPTXLib
+*/</span>
+
+<span class="k">load</span> <span class="s">"pptxlib.ring"</span>
+
+? <span class="s">"=============================================="</span>
+? <span class="s">"   PPTXLib Demo - PowerPoint in Ring"</span>
+? <span class="s">"=============================================="</span>
+? <span class="s">""</span>
+
+<span class="c"># Demo 1: Simple Presentation</span>
+? <span class="s">"Demo 1: Creating a simple presentation..."</span>
+ppt = <span class="k">new</span> <span class="t">PPTWriter</span>()
+ppt.<span class="f">setTitle</span>(<span class="s">"Simple Presentation"</span>)
+ppt.<span class="f">setAuthor</span>(<span class="s">"Ring Programmer"</span>)
+
+ppt.<span class="f">addTitleSlide</span>(<span class="s">"Welcome to PPTXLib"</span>, <span class="s">"Creating PowerPoint in Ring"</span>)
+
+ppt.<span class="f">addSlide</span>()
+ppt.<span class="f">addTitle</span>(<span class="s">"Introduction"</span>)
+ppt.<span class="f">addTextBox</span>(<span class="s">"This is a simple presentation created with PPTXLib."</span>, <span class="n">0.5</span>, <span class="n">1.5</span>, <span class="n">9</span>, <span class="n">1</span>, <span class="k">NULL</span>)
+ppt.<span class="f">addTextBox</span>(<span class="s">"The library supports text, shapes, images, tables, and more!"</span>, <span class="n">0.5</span>, <span class="n">2.5</span>, <span class="n">9</span>, <span class="n">1</span>, <span class="k">NULL</span>)
+
+<span class="k">if</span> ppt.<span class="f">save</span>(<span class="s">"demo1_simple.pptx"</span>)
+    ? <span class="s">"  Created: demo1_simple.pptx"</span>
+<span class="k">else</span>
+    ? <span class="s">"  FAILED: demo1_simple.pptx"</span>
+<span class="k">ok</span>
+
+<span class="c"># Demo 2: Text Formatting</span>
+? <span class="s">"Demo 2: Creating presentation with formatted text..."</span>
+ppt = <span class="k">new</span> <span class="t">PPTWriter</span>()
+ppt.<span class="f">setTitle</span>(<span class="s">"Text Formatting Demo"</span>)
+
+ppt.<span class="f">addSlide</span>()
+ppt.<span class="f">addTitle</span>(<span class="s">"Text Formatting Options"</span>)
+
+ppt.<span class="f">addTextBox</span>(<span class="s">"Normal Text"</span>, <span class="n">0.5</span>, <span class="n">1.2</span>, <span class="n">4</span>, <span class="n">0.5</span>, <span class="k">NULL</span>)
+ppt.<span class="f">addTextBox</span>(<span class="s">"Bold Text"</span>, <span class="n">0.5</span>, <span class="n">1.8</span>, <span class="n">4</span>, <span class="n">0.5</span>, [:bold = <span class="k">true</span>])
+ppt.<span class="f">addTextBox</span>(<span class="s">"Italic Text"</span>, <span class="n">0.5</span>, <span class="n">2.4</span>, <span class="n">4</span>, <span class="n">0.5</span>, [:italic = <span class="k">true</span>])
+ppt.<span class="f">addTextBox</span>(<span class="s">"Underlined Text"</span>, <span class="n">0.5</span>, <span class="n">3.0</span>, <span class="n">4</span>, <span class="n">0.5</span>, [:underline = <span class="k">true</span>])
+ppt.<span class="f">addTextBox</span>(<span class="s">"Colored Text"</span>, <span class="n">0.5</span>, <span class="n">3.6</span>, <span class="n">4</span>, <span class="n">0.5</span>, [:color = <span class="s">"red"</span>])
+ppt.<span class="f">addTextBox</span>(<span class="s">"Large Text"</span>, <span class="n">0.5</span>, <span class="n">4.2</span>, <span class="n">4</span>, <span class="n">0.5</span>, [:fontSize = <span class="n">28</span>])
+
+ppt.<span class="f">addTextBox</span>(<span class="s">"Right Aligned"</span>, <span class="n">5</span>, <span class="n">1.8</span>, <span class="n">4.5</span>, <span class="n">0.5</span>, [:align = <span class="s">"right"</span>])
+ppt.<span class="f">addTextBox</span>(<span class="s">"Center Aligned"</span>, <span class="n">5</span>, <span class="n">2.4</span>, <span class="n">4.5</span>, <span class="n">0.5</span>, [:align = <span class="s">"center"</span>])
+ppt.<span class="f">addTextBox</span>(<span class="s">"With Background"</span>, <span class="n">5</span>, <span class="n">3.0</span>, <span class="n">4.5</span>, <span class="n">0.5</span>, [:bgColor = <span class="s">"FFFF00"</span>])
+ppt.<span class="f">addTextBox</span>(<span class="s">"With Border"</span>, <span class="n">5</span>, <span class="n">3.6</span>, <span class="n">4.5</span>, <span class="n">0.5</span>, [:borderColor = <span class="s">"000000"</span>, :borderWidth = <span class="n">2</span>])
+
+<span class="k">if</span> ppt.<span class="f">save</span>(<span class="s">"demo2_text_formatting.pptx"</span>)
+    ? <span class="s">"  Created: demo2_text_formatting.pptx"</span>
+<span class="k">else</span>
+    ? <span class="s">"  FAILED: demo2_text_formatting.pptx"</span>
+<span class="k">ok</span>
+
+<span class="c"># Demo 3: Shapes</span>
+? <span class="s">"Demo 3: Creating presentation with shapes..."</span>
+ppt = <span class="k">new</span> <span class="t">PPTWriter</span>()
+ppt.<span class="f">setTitle</span>(<span class="s">"Shapes Demo"</span>)
+
+ppt.<span class="f">addSlide</span>()
+ppt.<span class="f">addTitle</span>(<span class="s">"Basic Shapes"</span>)
+
+ppt.<span class="f">addRectangle</span>(<span class="n">0.5</span>, <span class="n">1.5</span>, <span class="n">2</span>, <span class="n">1.2</span>, [:fillColor = <span class="s">"4472C4"</span>, :text = <span class="s">"Rectangle"</span>, :fontColor = <span class="s">"FFFFFF"</span>])
+ppt.<span class="f">addRoundedRectangle</span>(<span class="n">3</span>, <span class="n">1.5</span>, <span class="n">2</span>, <span class="n">1.2</span>, [:fillColor = <span class="s">"ED7D31"</span>, :text = <span class="s">"Rounded"</span>, :fontColor = <span class="s">"FFFFFF"</span>])
+ppt.<span class="f">addCircle</span>(<span class="n">5.5</span>, <span class="n">1.5</span>, <span class="n">1.2</span>, [:fillColor = <span class="s">"70AD47"</span>, :text = <span class="s">"Circle"</span>, :fontColor = <span class="s">"FFFFFF"</span>])
+ppt.<span class="f">addOval</span>(<span class="n">7.5</span>, <span class="n">1.5</span>, <span class="n">2</span>, <span class="n">1.2</span>, [:fillColor = <span class="s">"FFC000"</span>, :text = <span class="s">"Oval"</span>, :fontColor = <span class="s">"000000"</span>])
+
+ppt.<span class="f">addRectangle</span>(<span class="n">0.5</span>, <span class="n">3.2</span>, <span class="n">2</span>, <span class="n">1.2</span>, [:noFill = <span class="k">true</span>, :lineColor = <span class="s">"4472C4"</span>, :lineWidth = <span class="n">3</span>, :text = <span class="s">"Border Only"</span>, :fontColor = <span class="s">"4472C4"</span>])
+
+ppt.<span class="f">addLine</span>(<span class="n">3</span>, <span class="n">3.5</span>, <span class="n">5</span>, <span class="n">3.5</span>, [:color = <span class="s">"FF0000"</span>, :width = <span class="n">3</span>])
+ppt.<span class="f">addLine</span>(<span class="n">3</span>, <span class="n">4.0</span>, <span class="n">5</span>, <span class="n">4.0</span>, [:color = <span class="s">"00FF00"</span>, :width = <span class="n">2</span>])
+ppt.<span class="f">addLine</span>(<span class="n">3</span>, <span class="n">4.5</span>, <span class="n">5</span>, <span class="n">4.5</span>, [:color = <span class="s">"0000FF"</span>, :width = <span class="n">1</span>])
+
+ppt.<span class="f">addTextBox</span>(<span class="s">"Horizontal Lines"</span>, <span class="n">5.2</span>, <span class="n">3.8</span>, <span class="n">2</span>, <span class="n">0.5</span>, [:fontSize = <span class="n">12</span>])
+
+<span class="k">if</span> ppt.<span class="f">save</span>(<span class="s">"demo3_shapes.pptx"</span>)
+    ? <span class="s">"  Created: demo3_shapes.pptx"</span>
+<span class="k">else</span>
+    ? <span class="s">"  FAILED: demo3_shapes.pptx"</span>
+<span class="k">ok</span>
+
+<span class="c"># Demo 4: Lists</span>
+? <span class="s">"Demo 4: Creating presentation with lists..."</span>
+ppt = <span class="k">new</span> <span class="t">PPTWriter</span>()
+ppt.<span class="f">setTitle</span>(<span class="s">"Lists Demo"</span>)
+
+ppt.<span class="f">addSlide</span>()
+ppt.<span class="f">addTitle</span>(<span class="s">"Bullet and Numbered Lists"</span>)
+
+ppt.<span class="f">addTextBox</span>(<span class="s">"Bullet List:"</span>, <span class="n">0.5</span>, <span class="n">1.2</span>, <span class="n">4</span>, <span class="n">0.4</span>, [:bold = <span class="k">true</span>])
+ppt.<span class="f">addBulletList</span>([
+    <span class="s">"First item"</span>,
+    <span class="s">"Second item"</span>,
+    <span class="s">"Third item"</span>,
+    <span class="s">"Fourth item"</span>
+], <span class="n">0.5</span>, <span class="n">1.6</span>, <span class="n">4</span>, <span class="n">2.5</span>, [:fontSize = <span class="n">16</span>])
+
+ppt.<span class="f">addTextBox</span>(<span class="s">"Numbered List:"</span>, <span class="n">5</span>, <span class="n">1.2</span>, <span class="n">4</span>, <span class="n">0.4</span>, [:bold = <span class="k">true</span>])
+ppt.<span class="f">addNumberedList</span>([
+    <span class="s">"Step one"</span>,
+    <span class="s">"Step two"</span>,
+    <span class="s">"Step three"</span>,
+    <span class="s">"Step four"</span>
+], <span class="n">5</span>, <span class="n">1.6</span>, <span class="n">4</span>, <span class="n">2.5</span>, [:fontSize = <span class="n">16</span>])
+
+<span class="k">if</span> ppt.<span class="f">save</span>(<span class="s">"demo4_lists.pptx"</span>)
+    ? <span class="s">"  Created: demo4_lists.pptx"</span>
+<span class="k">else</span>
+    ? <span class="s">"  FAILED: demo4_lists.pptx"</span>
+<span class="k">ok</span>
+
+<span class="c"># Demo 5: Tables</span>
+? <span class="s">"Demo 5: Creating presentation with tables..."</span>
+ppt = <span class="k">new</span> <span class="t">PPTWriter</span>()
+ppt.<span class="f">setTitle</span>(<span class="s">"Tables Demo"</span>)
+
+ppt.<span class="f">addSlide</span>()
+ppt.<span class="f">addTitle</span>(<span class="s">"Simple Table"</span>)
+
+data = [
+    [<span class="s">"Product"</span>, <span class="s">"Q1"</span>, <span class="s">"Q2"</span>, <span class="s">"Q3"</span>, <span class="s">"Q4"</span>],
+    [<span class="s">"Laptops"</span>, <span class="s">"150"</span>, <span class="s">"180"</span>, <span class="s">"200"</span>, <span class="s">"220"</span>],
+    [<span class="s">"Phones"</span>, <span class="s">"300"</span>, <span class="s">"350"</span>, <span class="s">"400"</span>, <span class="s">"450"</span>],
+    [<span class="s">"Tablets"</span>, <span class="s">"100"</span>, <span class="s">"120"</span>, <span class="s">"140"</span>, <span class="s">"160"</span>]
+]
+
+ppt.<span class="f">addSimpleTable</span>(data, <span class="n">0.5</span>, <span class="n">1.5</span>, <span class="n">9</span>, <span class="n">2.5</span>)
+
+ppt.<span class="f">addSlide</span>()
+ppt.<span class="f">addTitle</span>(<span class="s">"Styled Tables"</span>)
+
+ppt.<span class="f">addStyledTable</span>(data, <span class="n">0.5</span>, <span class="n">1.3</span>, <span class="n">9</span>, <span class="n">2</span>, <span class="s">"1565C0"</span>, <span class="s">"E3F2FD"</span>)
+
+<span class="k">if</span> ppt.<span class="f">save</span>(<span class="s">"demo5_tables.pptx"</span>)
+    ? <span class="s">"  Created: demo5_tables.pptx"</span>
+<span class="k">else</span>
+    ? <span class="s">"  FAILED: demo5_tables.pptx"</span>
+<span class="k">ok</span>
+
+<span class="c"># Demo 6: Backgrounds</span>
+? <span class="s">"Demo 6: Creating presentation with backgrounds..."</span>
+ppt = <span class="k">new</span> <span class="t">PPTWriter</span>()
+ppt.<span class="f">setTitle</span>(<span class="s">"Backgrounds Demo"</span>)
+
+ppt.<span class="f">addSlide</span>()
+ppt.<span class="f">addTitle</span>(<span class="s">"Default White Background"</span>)
+ppt.<span class="f">addTextBox</span>(<span class="s">"This slide has the default white background."</span>, <span class="n">0.5</span>, <span class="n">2</span>, <span class="n">9</span>, <span class="n">1</span>, <span class="k">NULL</span>)
+
+ppt.<span class="f">addSlide</span>()
+ppt.<span class="f">setBackground</span>(<span class="s">"1E2761"</span>)
+ppt.<span class="f">addTextBox</span>(<span class="s">"Dark Blue Background"</span>, <span class="n">0.5</span>, <span class="n">0.3</span>, <span class="n">9</span>, <span class="n">0.8</span>, [:fontSize = <span class="n">36</span>, :bold = <span class="k">true</span>, :color = <span class="s">"FFFFFF"</span>])
+ppt.<span class="f">addTextBox</span>(<span class="s">"This slide has a dark blue background."</span>, <span class="n">0.5</span>, <span class="n">1.5</span>, <span class="n">9</span>, <span class="n">1</span>, [:color = <span class="s">"FFFFFF"</span>])
+
+ppt.<span class="f">addSlide</span>()
+ppt.<span class="f">setBackground</span>(<span class="s">"2C5F2D"</span>)
+ppt.<span class="f">addTextBox</span>(<span class="s">"Forest Green"</span>, <span class="n">0.5</span>, <span class="n">0.3</span>, <span class="n">9</span>, <span class="n">0.8</span>, [:fontSize = <span class="n">36</span>, :bold = <span class="k">true</span>, :color = <span class="s">"FFFFFF"</span>])
+ppt.<span class="f">addTextBox</span>(<span class="s">"Nature-inspired color scheme."</span>, <span class="n">0.5</span>, <span class="n">1.5</span>, <span class="n">9</span>, <span class="n">1</span>, [:color = <span class="s">"97BC62"</span>])
+
+<span class="k">if</span> ppt.<span class="f">save</span>(<span class="s">"demo6_backgrounds.pptx"</span>)
+    ? <span class="s">"  Created: demo6_backgrounds.pptx"</span>
+<span class="k">else</span>
+    ? <span class="s">"  FAILED: demo6_backgrounds.pptx"</span>
+<span class="k">ok</span>
+
+<span class="c"># Demo 7: Two-Column Layout</span>
+? <span class="s">"Demo 7: Creating two-column layout..."</span>
+ppt = <span class="k">new</span> <span class="t">PPTWriter</span>()
+ppt.<span class="f">setTitle</span>(<span class="s">"Two Column Layout"</span>)
+
+ppt.<span class="f">addSlide</span>()
+ppt.<span class="f">addTitle</span>(<span class="s">"Two Column Comparison"</span>)
+
+ppt.<span class="f">addRectangle</span>(<span class="n">0.3</span>, <span class="n">1.2</span>, <span class="n">4.5</span>, <span class="n">4</span>, [:fillColor = <span class="s">"E3F2FD"</span>, :lineColor = <span class="s">"1565C0"</span>])
+ppt.<span class="f">addTextBox</span>(<span class="s">"Left Panel"</span>, <span class="n">0.5</span>, <span class="n">1.4</span>, <span class="n">4</span>, <span class="n">0.5</span>, [:bold = <span class="k">true</span>, :color = <span class="s">"1565C0"</span>])
+ppt.<span class="f">addBulletList</span>([<span class="s">"Feature 1"</span>, <span class="s">"Feature 2"</span>, <span class="s">"Feature 3"</span>], <span class="n">0.5</span>, <span class="n">2</span>, <span class="n">4</span>, <span class="n">2</span>, [:fontSize = <span class="n">14</span>])
+
+ppt.<span class="f">addRectangle</span>(<span class="n">5.2</span>, <span class="n">1.2</span>, <span class="n">4.5</span>, <span class="n">4</span>, [:fillColor = <span class="s">"FFF3E0"</span>, :lineColor = <span class="s">"E65100"</span>])
+ppt.<span class="f">addTextBox</span>(<span class="s">"Right Panel"</span>, <span class="n">5.4</span>, <span class="n">1.4</span>, <span class="n">4</span>, <span class="n">0.5</span>, [:bold = <span class="k">true</span>, :color = <span class="s">"E65100"</span>])
+ppt.<span class="f">addBulletList</span>([<span class="s">"Benefit 1"</span>, <span class="s">"Benefit 2"</span>, <span class="s">"Benefit 3"</span>], <span class="n">5.4</span>, <span class="n">2</span>, <span class="n">4</span>, <span class="n">2</span>, [:fontSize = <span class="n">14</span>])
+
+<span class="k">if</span> ppt.<span class="f">save</span>(<span class="s">"demo7_two_column.pptx"</span>)
+    ? <span class="s">"  Created: demo7_two_column.pptx"</span>
+<span class="k">else</span>
+    ? <span class="s">"  FAILED: demo7_two_column.pptx"</span>
+<span class="k">ok</span>
+
+<span class="c"># Demo 8: Rich Text</span>
+? <span class="s">"Demo 8: Creating presentation with rich text..."</span>
+ppt = <span class="k">new</span> <span class="t">PPTWriter</span>()
+ppt.<span class="f">setTitle</span>(<span class="s">"Rich Text Demo"</span>)
+
+ppt.<span class="f">addSlide</span>()
+ppt.<span class="f">addTitle</span>(<span class="s">"Rich Text Formatting"</span>)
+
+ppt.<span class="f">addRichText</span>([
+    [<span class="s">"This sentence has "</span>, []],
+    [<span class="s">"bold"</span>, [:bold = <span class="k">true</span>]],
+    [<span class="s">", "</span>, []],
+    [<span class="s">"italic"</span>, [:italic = <span class="k">true</span>]],
+    [<span class="s">", and "</span>, []],
+    [<span class="s">"colored"</span>, [:color = <span class="s">"FF0000"</span>]],
+    [<span class="s">" text mixed together."</span>, []]
+], <span class="n">0.5</span>, <span class="n">1.5</span>, <span class="n">9</span>, <span class="n">1</span>, <span class="k">NULL</span>)
+
+ppt.<span class="f">addRichText</span>([
+    [<span class="s">"Large "</span>, [:fontSize = <span class="n">28</span>]],
+    [<span class="s">"and "</span>, [:fontSize = <span class="n">18</span>]],
+    [<span class="s">"small "</span>, [:fontSize = <span class="n">12</span>]],
+    [<span class="s">"text in one line."</span>, [:fontSize = <span class="n">18</span>]]
+], <span class="n">0.5</span>, <span class="n">2.5</span>, <span class="n">9</span>, <span class="n">1</span>, <span class="k">NULL</span>)
+
+<span class="k">if</span> ppt.<span class="f">save</span>(<span class="s">"demo8_rich_text.pptx"</span>)
+    ? <span class="s">"  Created: demo8_rich_text.pptx"</span>
+<span class="k">else</span>
+    ? <span class="s">"  FAILED: demo8_rich_text.pptx"</span>
+<span class="k">ok</span>
+
+<span class="c"># Demo 9: Images</span>
+? <span class="s">"Demo 9: Creating presentation with images..."</span>
+ppt = <span class="k">new</span> <span class="t">PPTWriter</span>()
+ppt.<span class="f">setTitle</span>(<span class="s">"Images Demo"</span>)
+
+ppt.<span class="f">addSlide</span>()
+ppt.<span class="f">addTitle</span>(<span class="s">"Images in Presentations"</span>)
+
+<span class="k">if</span> fexists(<span class="s">"images/test1.png"</span>)
+    ppt.<span class="f">addImage</span>(<span class="s">"images/test1.png"</span>, <span class="n">0.5</span>, <span class="n">1.5</span>, <span class="n">3</span>, <span class="n">2.5</span>)
+    ppt.<span class="f">addTextBox</span>(<span class="s">"test1.png"</span>, <span class="n">0.5</span>, <span class="n">4.1</span>, <span class="n">3</span>, <span class="n">0.4</span>, [:align = <span class="s">"center"</span>, :fontSize = <span class="n">12</span>])
+<span class="k">else</span>
+    ppt.<span class="f">addTextBox</span>(<span class="s">"(test1.png not found)"</span>, <span class="n">0.5</span>, <span class="n">2.5</span>, <span class="n">3</span>, <span class="n">0.5</span>, [:italic = <span class="k">true</span>])
+<span class="k">ok</span>
+
+<span class="k">if</span> fexists(<span class="s">"images/test2.jpg"</span>)
+    ppt.<span class="f">addImage</span>(<span class="s">"images/test2.jpg"</span>, <span class="n">3.7</span>, <span class="n">1.5</span>, <span class="n">3</span>, <span class="n">2.5</span>)
+    ppt.<span class="f">addTextBox</span>(<span class="s">"test2.jpg"</span>, <span class="n">3.7</span>, <span class="n">4.1</span>, <span class="n">3</span>, <span class="n">0.4</span>, [:align = <span class="s">"center"</span>, :fontSize = <span class="n">12</span>])
+<span class="k">else</span>
+    ppt.<span class="f">addTextBox</span>(<span class="s">"(test2.jpg not found)"</span>, <span class="n">3.7</span>, <span class="n">2.5</span>, <span class="n">3</span>, <span class="n">0.5</span>, [:italic = <span class="k">true</span>])
+<span class="k">ok</span>
+
+<span class="k">if</span> fexists(<span class="s">"images/test3.bmp"</span>)
+    ppt.<span class="f">addImage</span>(<span class="s">"images/test3.bmp"</span>, <span class="n">6.9</span>, <span class="n">1.5</span>, <span class="n">3</span>, <span class="n">2.5</span>)
+    ppt.<span class="f">addTextBox</span>(<span class="s">"test3.bmp"</span>, <span class="n">6.9</span>, <span class="n">4.1</span>, <span class="n">3</span>, <span class="n">0.4</span>, [:align = <span class="s">"center"</span>, :fontSize = <span class="n">12</span>])
+<span class="k">else</span>
+    ppt.<span class="f">addTextBox</span>(<span class="s">"(test3.bmp not found)"</span>, <span class="n">6.9</span>, <span class="n">2.5</span>, <span class="n">3</span>, <span class="n">0.5</span>, [:italic = <span class="k">true</span>])
+<span class="k">ok</span>
+
+<span class="k">if</span> ppt.<span class="f">save</span>(<span class="s">"demo9_images.pptx"</span>)
+    ? <span class="s">"  Created: demo9_images.pptx"</span>
+<span class="k">else</span>
+    ? <span class="s">"  FAILED: demo9_images.pptx"</span>
+<span class="k">ok</span>
+
+<span class="c"># Demo 10: Complete Business Presentation</span>
+? <span class="s">"Demo 10: Creating complete business presentation..."</span>
+ppt = <span class="k">new</span> <span class="t">PPTWriter</span>()
+ppt.<span class="f">setTitle</span>(<span class="s">"Q4 Business Review"</span>)
+ppt.<span class="f">setAuthor</span>(<span class="s">"Business Team"</span>)
+ppt.<span class="f">setCompany</span>(<span class="s">"ABC Corporation"</span>)
+
+<span class="c"># Title slide</span>
+ppt.<span class="f">addSlide</span>()
+ppt.<span class="f">setBackground</span>(<span class="s">"1E2761"</span>)
+ppt.<span class="f">addTextBox</span>(<span class="s">"Q4 2025"</span>, <span class="n">0.5</span>, <span class="n">1.5</span>, <span class="n">9</span>, <span class="n">0.8</span>, [:fontSize = <span class="n">48</span>, :bold = <span class="k">true</span>, :color = <span class="s">"FFFFFF"</span>, :align = <span class="s">"center"</span>])
+ppt.<span class="f">addTextBox</span>(<span class="s">"Business Review"</span>, <span class="n">0.5</span>, <span class="n">2.4</span>, <span class="n">9</span>, <span class="n">0.6</span>, [:fontSize = <span class="n">32</span>, :color = <span class="s">"CADCFC"</span>, :align = <span class="s">"center"</span>])
+ppt.<span class="f">addTextBox</span>(<span class="s">"ABC Corporation"</span>, <span class="n">0.5</span>, <span class="n">4.5</span>, <span class="n">9</span>, <span class="n">0.4</span>, [:fontSize = <span class="n">18</span>, :color = <span class="s">"FFFFFF"</span>, :align = <span class="s">"center"</span>])
+
+<span class="c"># Agenda slide</span>
+ppt.<span class="f">addSlide</span>()
+ppt.<span class="f">addTitle</span>(<span class="s">"Agenda"</span>)
+ppt.<span class="f">addNumberedList</span>([
+    <span class="s">"Financial Highlights"</span>,
+    <span class="s">"Sales Performance"</span>, 
+    <span class="s">"Regional Breakdown"</span>,
+    <span class="s">"Key Achievements"</span>,
+    <span class="s">"2025 Outlook"</span>
+], <span class="n">0.5</span>, <span class="n">1.3</span>, <span class="n">9</span>, <span class="n">3.5</span>, [:fontSize = <span class="n">20</span>])
+
+<span class="c"># Financial Highlights</span>
+ppt.<span class="f">addSlide</span>()
+ppt.<span class="f">addTitle</span>(<span class="s">"Financial Highlights"</span>)
+
+ppt.<span class="f">addRectangle</span>(<span class="n">0.5</span>, <span class="n">1.3</span>, <span class="n">2.8</span>, <span class="n">1.8</span>, [:fillColor = <span class="s">"E3F2FD"</span>, :lineColor = <span class="s">"1565C0"</span>])
+ppt.<span class="f">addTextBox</span>(<span class="s">"Revenue"</span>, <span class="n">0.7</span>, <span class="n">1.5</span>, <span class="n">2.4</span>, <span class="n">0.4</span>, [:fontSize = <span class="n">14</span>, :color = <span class="s">"1565C0"</span>])
+ppt.<span class="f">addTextBox</span>(<span class="s">"$12.5M"</span>, <span class="n">0.7</span>, <span class="n">1.9</span>, <span class="n">2.4</span>, <span class="n">0.6</span>, [:fontSize = <span class="n">28</span>, :bold = <span class="k">true</span>, :color = <span class="s">"1565C0"</span>])
+ppt.<span class="f">addTextBox</span>(<span class="s">"+18% YoY"</span>, <span class="n">0.7</span>, <span class="n">2.6</span>, <span class="n">2.4</span>, <span class="n">0.4</span>, [:fontSize = <span class="n">12</span>, :color = <span class="s">"2E7D32"</span>])
+
+ppt.<span class="f">addRectangle</span>(<span class="n">3.6</span>, <span class="n">1.3</span>, <span class="n">2.8</span>, <span class="n">1.8</span>, [:fillColor = <span class="s">"E8F5E9"</span>, :lineColor = <span class="s">"2E7D32"</span>])
+ppt.<span class="f">addTextBox</span>(<span class="s">"Profit"</span>, <span class="n">3.8</span>, <span class="n">1.5</span>, <span class="n">2.4</span>, <span class="n">0.4</span>, [:fontSize = <span class="n">14</span>, :color = <span class="s">"2E7D32"</span>])
+ppt.<span class="f">addTextBox</span>(<span class="s">"$3.2M"</span>, <span class="n">3.8</span>, <span class="n">1.9</span>, <span class="n">2.4</span>, <span class="n">0.6</span>, [:fontSize = <span class="n">28</span>, :bold = <span class="k">true</span>, :color = <span class="s">"2E7D32"</span>])
+ppt.<span class="f">addTextBox</span>(<span class="s">"+22% YoY"</span>, <span class="n">3.8</span>, <span class="n">2.6</span>, <span class="n">2.4</span>, <span class="n">0.4</span>, [:fontSize = <span class="n">12</span>, :color = <span class="s">"2E7D32"</span>])
+
+ppt.<span class="f">addRectangle</span>(<span class="n">6.7</span>, <span class="n">1.3</span>, <span class="n">2.8</span>, <span class="n">1.8</span>, [:fillColor = <span class="s">"FFF3E0"</span>, :lineColor = <span class="s">"E65100"</span>])
+ppt.<span class="f">addTextBox</span>(<span class="s">"Customers"</span>, <span class="n">6.9</span>, <span class="n">1.5</span>, <span class="n">2.4</span>, <span class="n">0.4</span>, [:fontSize = <span class="n">14</span>, :color = <span class="s">"E65100"</span>])
+ppt.<span class="f">addTextBox</span>(<span class="s">"2,450"</span>, <span class="n">6.9</span>, <span class="n">1.9</span>, <span class="n">2.4</span>, <span class="n">0.6</span>, [:fontSize = <span class="n">28</span>, :bold = <span class="k">true</span>, :color = <span class="s">"E65100"</span>])
+ppt.<span class="f">addTextBox</span>(<span class="s">"+340 new"</span>, <span class="n">6.9</span>, <span class="n">2.6</span>, <span class="n">2.4</span>, <span class="n">0.4</span>, [:fontSize = <span class="n">12</span>, :color = <span class="s">"2E7D32"</span>])
+
+<span class="c"># Sales Table</span>
+ppt.<span class="f">addSlide</span>()
+ppt.<span class="f">addTitle</span>(<span class="s">"Sales Performance"</span>)
+
+salesData = [
+    [<span class="s">"Quarter"</span>, <span class="s">"Target"</span>, <span class="s">"Actual"</span>, <span class="s">"Variance"</span>],
+    [<span class="s">"Q1"</span>, <span class="s">"$2.5M"</span>, <span class="s">"$2.7M"</span>, <span class="s">"+8%"</span>],
+    [<span class="s">"Q2"</span>, <span class="s">"$2.8M"</span>, <span class="s">"$3.0M"</span>, <span class="s">"+7%"</span>],
+    [<span class="s">"Q3"</span>, <span class="s">"$3.0M"</span>, <span class="s">"$3.2M"</span>, <span class="s">"+7%"</span>],
+    [<span class="s">"Q4"</span>, <span class="s">"$3.2M"</span>, <span class="s">"$3.6M"</span>, <span class="s">"+12%"</span>]
+]
+ppt.<span class="f">addStyledTable</span>(salesData, <span class="n">0.5</span>, <span class="n">1.3</span>, <span class="n">9</span>, <span class="n">2.8</span>, <span class="s">"4472C4"</span>, <span class="s">"D9E2F3"</span>)
+
+<span class="c"># Key Achievements</span>
+ppt.<span class="f">addSlide</span>()
+ppt.<span class="f">addTitle</span>(<span class="s">"Key Achievements"</span>)
+ppt.<span class="f">addBulletList</span>([
+    <span class="s">"Launched 3 new products successfully"</span>,
+    <span class="s">"Expanded into 5 new markets"</span>,
+    <span class="s">"Achieved 98% customer satisfaction"</span>,
+    <span class="s">"Reduced operational costs by 12%"</span>,
+    <span class="s">"Hired 50+ talented team members"</span>
+], <span class="n">0.5</span>, <span class="n">1.3</span>, <span class="n">9</span>, <span class="n">3.5</span>, [:fontSize = <span class="n">20</span>])
+
+<span class="c"># Thank You slide</span>
+ppt.<span class="f">addSlide</span>()
+ppt.<span class="f">setBackground</span>(<span class="s">"1E2761"</span>)
+ppt.<span class="f">addTextBox</span>(<span class="s">"Thank You!"</span>, <span class="n">0.5</span>, <span class="n">2</span>, <span class="n">9</span>, <span class="n">1</span>, [:fontSize = <span class="n">48</span>, :bold = <span class="k">true</span>, :color = <span class="s">"FFFFFF"</span>, :align = <span class="s">"center"</span>])
+ppt.<span class="f">addTextBox</span>(<span class="s">"Questions?"</span>, <span class="n">0.5</span>, <span class="n">3.2</span>, <span class="n">9</span>, <span class="n">0.6</span>, [:fontSize = <span class="n">24</span>, :color = <span class="s">"CADCFC"</span>, :align = <span class="s">"center"</span>])
+
+<span class="k">if</span> ppt.<span class="f">save</span>(<span class="s">"demo10_business.pptx"</span>)
+    ? <span class="s">"  Created: demo10_business.pptx"</span>
+<span class="k">else</span>
+    ? <span class="s">"  FAILED: demo10_business.pptx"</span>
+<span class="k">ok</span>
+
+<span class="c"># Demo 11: Quick Function</span>
+? <span class="s">"Demo 11: Using quick function..."</span>
+slides = [
+    [<span class="s">"Welcome"</span>, <span class="s">"This presentation was created with quickPPT function"</span>],
+    [<span class="s">"Features"</span>, <span class="s">"Simple and fast presentation creation"</span>],
+    [<span class="s">"Conclusion"</span>, <span class="s">"Thank you for using PPTXLib!"</span>]
+]
+quickPPT(<span class="s">"demo11_quick.pptx"</span>, <span class="s">"Quick Presentation"</span>, slides)
+? <span class="s">"  Created: demo11_quick.pptx"</span>
+
+<span class="c"># Demo 12: Different Layout (4:3)</span>
+? <span class="s">"Demo 12: Creating with 4:3 layout..."</span>
+ppt = <span class="k">new</span> <span class="t">PPTWriter</span>()
+ppt.<span class="f">setLayout</span>(PPT_LAYOUT_4x3)
+ppt.<span class="f">setTitle</span>(<span class="s">"4:3 Layout"</span>)
+
+ppt.<span class="f">addTitleSlide</span>(<span class="s">"4:3 Aspect Ratio"</span>, <span class="s">"Traditional presentation format"</span>)
+
+ppt.<span class="f">addSlide</span>()
+ppt.<span class="f">addTitle</span>(<span class="s">"Standard 4:3 Layout"</span>)
+ppt.<span class="f">addTextBox</span>(<span class="s">"This presentation uses the classic 4:3 aspect ratio."</span>, <span class="n">0.5</span>, <span class="n">1.5</span>, <span class="n">9</span>, <span class="n">2</span>, [:fontSize = <span class="n">18</span>])
+
+<span class="k">if</span> ppt.<span class="f">save</span>(<span class="s">"demo12_layout_4x3.pptx"</span>)
+    ? <span class="s">"  Created: demo12_layout_4x3.pptx"</span>
+<span class="k">else</span>
+    ? <span class="s">"  FAILED: demo12_layout_4x3.pptx"</span>
+<span class="k">ok</span>
+
+? <span class="s">""</span>
+? <span class="s">"=============================================="</span>
+? <span class="s">"   All demos completed!"</span>
+? <span class="s">"=============================================="</span>
+? <span class="s">""</span>
+? <span class="s">"Created files:"</span>
+? <span class="s">"  1. demo1_simple.pptx"</span>
+? <span class="s">"  2. demo2_text_formatting.pptx"</span>
+? <span class="s">"  3. demo3_shapes.pptx"</span>
+? <span class="s">"  4. demo4_lists.pptx"</span>
+? <span class="s">"  5. demo5_tables.pptx"</span>
+? <span class="s">"  6. demo6_backgrounds.pptx"</span>
+? <span class="s">"  7. demo7_two_column.pptx"</span>
+? <span class="s">"  8. demo8_rich_text.pptx"</span>
+? <span class="s">"  9. demo9_images.pptx"</span>
+? <span class="s">"  10. demo10_business.pptx"</span>
+? <span class="s">"  11. demo11_quick.pptx"</span>
+? <span class="s">"  12. demo12_layout_4x3.pptx"</span></code></pre></div></details>
+<div class="pager"><a href="examples.html"><small>Previous</small>Complete examples</a><a class="next" href="api-pptwriter.html"><small>Next</small>PPTWriter</a></div>
+<footer class="site">PPTXLib - PowerPoint files for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

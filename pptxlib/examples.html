@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Complete examples · PPTXLib</title>
+<meta name="description" content="A business presentation and a product showcase.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">P</span>PPTXLib<small>PowerPoint files for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="examples.html" class="cur">Complete examples</a>
+<a href="samples.html">Samples</a>
+<h4>API reference</h4>
+<a href="api-pptwriter.html">PPTWriter</a>
+<a href="api-functions.html">Functions, constants and colors</a>
+</nav>
+<main>
+<article>
+<h1>Complete examples</h1><p class="lead">A business presentation and a product showcase.</p>
+<h2 id="business-presentation">Business Presentation<a class="anchor" href="#business-presentation">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"pptxlib.ring"</span>
+
+ppt = <span class="k">new</span> <span class="t">PPTWriter</span>()
+ppt.<span class="f">setTitle</span>(<span class="s">"Q4 Review"</span>)
+ppt.<span class="f">setAuthor</span>(<span class="s">"Sales Team"</span>)
+
+<span class="c"># Title slide with dark background</span>
+ppt.<span class="f">addSlide</span>()
+ppt.<span class="f">setBackground</span>(<span class="s">"1E2761"</span>)
+ppt.<span class="f">addTextBox</span>(<span class="s">"Q4 2025"</span>, <span class="n">0.5</span>, <span class="n">2</span>, <span class="n">9</span>, <span class="n">0.8</span>, [
+    :fontSize = <span class="n">48</span>, :bold = <span class="k">true</span>, :color = <span class="s">"FFFFFF"</span>, :align = <span class="s">"center"</span>
+])
+ppt.<span class="f">addTextBox</span>(<span class="s">"Business Review"</span>, <span class="n">0.5</span>, <span class="n">3</span>, <span class="n">9</span>, <span class="n">0.5</span>, [
+    :fontSize = <span class="n">24</span>, :color = <span class="s">"CADCFC"</span>, :align = <span class="s">"center"</span>
+])
+
+<span class="c"># Content slide with KPI cards</span>
+ppt.<span class="f">addSlide</span>()
+ppt.<span class="f">addTitle</span>(<span class="s">"Key Metrics"</span>)
+
+ppt.<span class="f">addRectangle</span>(<span class="n">0.5</span>, <span class="n">1.5</span>, <span class="n">2.8</span>, <span class="n">1.5</span>, [:fillColor = <span class="s">"E3F2FD"</span>])
+ppt.<span class="f">addTextBox</span>(<span class="s">"Revenue"</span>, <span class="n">0.7</span>, <span class="n">1.6</span>, <span class="n">2.4</span>, <span class="n">0.3</span>, [:fontSize = <span class="n">12</span>, :color = <span class="s">"1565C0"</span>])
+ppt.<span class="f">addTextBox</span>(<span class="s">"$12.5M"</span>, <span class="n">0.7</span>, <span class="n">2</span>, <span class="n">2.4</span>, <span class="n">0.5</span>, [:fontSize = <span class="n">28</span>, :bold = <span class="k">true</span>, :color = <span class="s">"1565C0"</span>])
+
+ppt.<span class="f">addRectangle</span>(<span class="n">3.6</span>, <span class="n">1.5</span>, <span class="n">2.8</span>, <span class="n">1.5</span>, [:fillColor = <span class="s">"E8F5E9"</span>])
+ppt.<span class="f">addTextBox</span>(<span class="s">"Growth"</span>, <span class="n">3.8</span>, <span class="n">1.6</span>, <span class="n">2.4</span>, <span class="n">0.3</span>, [:fontSize = <span class="n">12</span>, :color = <span class="s">"2E7D32"</span>])
+ppt.<span class="f">addTextBox</span>(<span class="s">"+18%"</span>, <span class="n">3.8</span>, <span class="n">2</span>, <span class="n">2.4</span>, <span class="n">0.5</span>, [:fontSize = <span class="n">28</span>, :bold = <span class="k">true</span>, :color = <span class="s">"2E7D32"</span>])
+
+<span class="c"># Table slide</span>
+ppt.<span class="f">addSlide</span>()
+ppt.<span class="f">addTitle</span>(<span class="s">"Sales by Region"</span>)
+
+data = [
+    [<span class="s">"Region"</span>, <span class="s">"Q3"</span>, <span class="s">"Q4"</span>, <span class="s">"Change"</span>],
+    [<span class="s">"North"</span>, <span class="s">"$3.2M"</span>, <span class="s">"$3.8M"</span>, <span class="s">"+18%"</span>],
+    [<span class="s">"South"</span>, <span class="s">"$2.8M"</span>, <span class="s">"$3.1M"</span>, <span class="s">"+11%"</span>],
+    [<span class="s">"East"</span>, <span class="s">"$2.5M"</span>, <span class="s">"$2.9M"</span>, <span class="s">"+16%"</span>]
+]
+ppt.<span class="f">addStyledTable</span>(data, <span class="n">0.5</span>, <span class="n">1.5</span>, <span class="n">9</span>, <span class="n">2.5</span>, <span class="s">"4472C4"</span>, <span class="s">"D9E2F3"</span>)
+
+<span class="c"># Closing slide</span>
+ppt.<span class="f">addSlide</span>()
+ppt.<span class="f">setBackground</span>(<span class="s">"1E2761"</span>)
+ppt.<span class="f">addTextBox</span>(<span class="s">"Thank You!"</span>, <span class="n">0.5</span>, <span class="n">2.5</span>, <span class="n">9</span>, <span class="n">0.8</span>, [
+    :fontSize = <span class="n">44</span>, :bold = <span class="k">true</span>, :color = <span class="s">"FFFFFF"</span>, :align = <span class="s">"center"</span>
+])
+
+ppt.<span class="f">save</span>(<span class="s">"business_review.pptx"</span>)</code></pre></div>
+<h2 id="product-showcase">Product Showcase<a class="anchor" href="#product-showcase">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"pptxlib.ring"</span>
+
+ppt = <span class="k">new</span> <span class="t">PPTWriter</span>()
+
+ppt.<span class="f">addTitleSlide</span>(<span class="s">"Product Launch"</span>, <span class="s">"New Features Overview"</span>)
+
+ppt.<span class="f">addSlide</span>()
+ppt.<span class="f">addTitle</span>(<span class="s">"Key Features"</span>)
+ppt.<span class="f">addBulletList</span>([
+    <span class="s">"Lightning-fast performance"</span>,
+    <span class="s">"Intuitive user interface"</span>,
+    <span class="s">"Enterprise-grade security"</span>,
+    <span class="s">"24/7 customer support"</span>
+], <span class="n">0.5</span>, <span class="n">1.3</span>, <span class="n">9</span>, <span class="n">3</span>, [:fontSize = <span class="n">20</span>])
+
+ppt.<span class="f">addSlide</span>()
+ppt.<span class="f">addTitle</span>(<span class="s">"Comparison"</span>)
+
+<span class="c"># Two-column layout</span>
+ppt.<span class="f">addRectangle</span>(<span class="n">0.3</span>, <span class="n">1.2</span>, <span class="n">4.5</span>, <span class="n">3.5</span>, [:fillColor = <span class="s">"FFEBEE"</span>])
+ppt.<span class="f">addTextBox</span>(<span class="s">"Before"</span>, <span class="n">0.5</span>, <span class="n">1.4</span>, <span class="n">4</span>, <span class="n">0.5</span>, [:bold = <span class="k">true</span>, :color = <span class="s">"C62828"</span>])
+ppt.<span class="f">addBulletList</span>([<span class="s">"Slow"</span>, <span class="s">"Complex"</span>, <span class="s">"Expensive"</span>], <span class="n">0.5</span>, <span class="n">2</span>, <span class="n">4</span>, <span class="n">2</span>, [:fontSize = <span class="n">16</span>])
+
+ppt.<span class="f">addRectangle</span>(<span class="n">5.2</span>, <span class="n">1.2</span>, <span class="n">4.5</span>, <span class="n">3.5</span>, [:fillColor = <span class="s">"E8F5E9"</span>])
+ppt.<span class="f">addTextBox</span>(<span class="s">"After"</span>, <span class="n">5.4</span>, <span class="n">1.4</span>, <span class="n">4</span>, <span class="n">0.5</span>, [:bold = <span class="k">true</span>, :color = <span class="s">"2E7D32"</span>])
+ppt.<span class="f">addBulletList</span>([<span class="s">"Fast"</span>, <span class="s">"Simple"</span>, <span class="s">"Affordable"</span>], <span class="n">5.4</span>, <span class="n">2</span>, <span class="n">4</span>, <span class="n">2</span>, [:fontSize = <span class="n">16</span>])
+
+ppt.<span class="f">save</span>(<span class="s">"product_launch.pptx"</span>)</code></pre></div>
+<div class="pager"><a href="getting-started.html"><small>Previous</small>Getting started</a><a class="next" href="samples.html"><small>Next</small>Samples</a></div>
+<footer class="site">PPTXLib - PowerPoint files for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

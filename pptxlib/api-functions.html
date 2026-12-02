@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Functions, constants and colors · PPTXLib</title>
+<meta name="description" content="The quick presentation function, the constants and the color names.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">P</span>PPTXLib<small>PowerPoint files for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="examples.html">Complete examples</a>
+<a href="samples.html">Samples</a>
+<h4>API reference</h4>
+<a href="api-pptwriter.html">PPTWriter</a>
+<a href="api-functions.html" class="cur">Functions, constants and colors</a>
+</nav>
+<main>
+<article>
+<h1>Functions, constants and colors</h1><p class="lead">The quick presentation function, the constants and the color names.</p>
+<h2 id="quick-functions">Quick Functions<a class="anchor" href="#quick-functions">#</a></h2>
+<h3 id="quickppt">quickPPT<a class="anchor" href="#quickppt">#</a></h3>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>quickPPT(filename, title, slides)</code></pre></div>
+<p>Creates a simple presentation:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>slides = [
+    [<span class="s">"Slide Title 1"</span>, <span class="s">"Content 1"</span>],
+    [<span class="s">"Slide Title 2"</span>, <span class="s">"Content 2"</span>]
+]
+quickPPT(<span class="s">"output.pptx"</span>, <span class="s">"Presentation Title"</span>, slides)</code></pre></div>
+<h2 id="constants">Constants<a class="anchor" href="#constants">#</a></h2>
+<h3 id="layout-constants">Layout Constants<a class="anchor" href="#layout-constants">#</a></h3>
+<ul><li><code>PPT_LAYOUT_16x9</code> - Widescreen (default)</li><li><code>PPT_LAYOUT_16x10</code> - Widescreen variant</li><li><code>PPT_LAYOUT_4x3</code> - Traditional</li></ul>
+<h3 id="alignment-constants">Alignment Constants<a class="anchor" href="#alignment-constants">#</a></h3>
+<ul><li><code>PPT_ALIGN_LEFT</code>, <code>PPT_ALIGN_CENTER</code>, <code>PPT_ALIGN_RIGHT</code></li><li><code>PPT_VALIGN_TOP</code>, <code>PPT_VALIGN_MIDDLE</code>, <code>PPT_VALIGN_BOTTOM</code></li></ul>
+<h3 id="shape-constants">Shape Constants<a class="anchor" href="#shape-constants">#</a></h3>
+<ul><li><code>PPT_SHAPE_RECT</code>, <code>PPT_SHAPE_ROUND_RECT</code></li><li><code>PPT_SHAPE_ELLIPSE</code>, <code>PPT_SHAPE_LINE</code></li><li><code>PPT_SHAPE_TRIANGLE</code>, <code>PPT_SHAPE_DIAMOND</code>, <code>PPT_SHAPE_ARROW</code></li></ul>
+<h2 id="color-reference">Color Reference<a class="anchor" href="#color-reference">#</a></h2>
+<h3 id="named-colors">Named Colors<a class="anchor" href="#named-colors">#</a></h3>
+<p>black, white, red, green, blue, yellow, orange, purple, gray/grey, navy, teal, maroon, silver, lime, aqua, fuchsia, olive, darkblue, darkgreen, coral, charcoal</p>
+<h3 id="hex-colors">Hex Colors<a class="anchor" href="#hex-colors">#</a></h3>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>ppt.<span class="f">setBackground</span>(<span class="s">"1E2761"</span>)     <span class="c"># Without #</span>
+ppt.<span class="f">addTextBox</span>(<span class="s">"Hi"</span>, <span class="n">1</span>, <span class="n">1</span>, <span class="n">2</span>, <span class="n">1</span>, [:color = <span class="s">"#FF5733"</span>])  <span class="c"># With #</span></code></pre></div>
+<div class="pager"><a href="api-pptwriter.html"><small>Previous</small>PPTWriter</a><span></span></div>
+<footer class="site">PPTXLib - PowerPoint files for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>
