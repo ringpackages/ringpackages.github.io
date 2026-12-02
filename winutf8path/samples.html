@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samples · WinUTF8Path</title>
+<meta name="description" content="The sample programs of the package.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">W</span>WinUTF8Path<small>UTF-8 paths for Ring on Windows</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="samples.html" class="cur">Samples</a>
+<h4>Reference</h4>
+<a href="api.html">API reference</a>
+</nav>
+<main>
+<article>
+<h1>Samples</h1><p class="lead">The sample programs of the package.</p>
+<p>The samples are in <code>ring/samples/UsingWinUTF8Path</code>. Each sample name links to its source code in this documentation (below the table) and to the file on GitHub.</p>
+<div class="tablewrap"><table><thead><tr><th>Sample</th><th>Description</th><th>Code</th></tr></thead><tbody><tr><td><a href="#test01wfunctionsring"><code>test01_w_functions.ring</code></a></td><td>Using the <code>w_*()</code> functions with Cyrillic file and folder names</td><td><a href="https://github.com/ringpackages/winutf8path/blob/main/samples/UsingWinUTF8Path/test01_w_functions.ring">GitHub</a></td></tr><tr><td><a href="#test02comparefunctionsring"><code>test02_compare_functions.ring</code></a></td><td>The Ring functions vs the <code>w_*()</code> functions</td><td><a href="https://github.com/ringpackages/winutf8path/blob/main/samples/UsingWinUTF8Path/test02_compare_functions.ring">GitHub</a></td></tr><tr><td><a href="#test03foldersring"><code>test03_folders.ring</code></a></td><td>Nested folders, <code>w_chdir()</code>, <code>w_currentdir()</code>, <code>w_removedir()</code></td><td><a href="https://github.com/ringpackages/winutf8path/blob/main/samples/UsingWinUTF8Path/test03_folders.ring">GitHub</a></td></tr><tr><td><a href="#test04environmentring"><code>test04_environment.ring</code></a></td><td>Environment variables and <code>w_system()</code></td><td><a href="https://github.com/ringpackages/winutf8path/blob/main/samples/UsingWinUTF8Path/test04_environment.ring">GitHub</a></td></tr><tr><td><a href="#test05sysargvring"><code>test05_sysargv.ring</code></a></td><td>Command line arguments as UTF-8 (run it with arguments, for example <code>ring test05_sysargv.ring Привет مرحبا</code>)</td><td><a href="https://github.com/ringpackages/winutf8path/blob/main/samples/UsingWinUTF8Path/test05_sysargv.ring">GitHub</a></td></tr><tr><td><a href="#test06longpathsring"><code>test06_long_paths.ring</code></a></td><td>Paths with more than 260 characters</td><td><a href="https://github.com/ringpackages/winutf8path/blob/main/samples/UsingWinUTF8Path/test06_long_paths.ring">GitHub</a></td></tr><tr><td><a href="#test07listallfilesring"><code>test07_list_all_files.ring</code></a></td><td>List the files in a folder and its sub folders using <code>w_dir()</code></td><td><a href="https://github.com/ringpackages/winutf8path/blob/main/samples/UsingWinUTF8Path/test07_list_all_files.ring">GitHub</a></td></tr><tr><td><a href="#test08unittestsring"><code>test08_unit_tests.ring</code></a></td><td>Unit tests (Cyrillic, Arabic, Chinese, Greek and emoji names, and edge cases) for all platforms</td><td><a href="https://github.com/ringpackages/winutf8path/blob/main/samples/UsingWinUTF8Path/test08_unit_tests.ring">GitHub</a></td></tr></tbody></table></div>
+<h2 id="source-code">Source code<a class="anchor" href="#source-code">#</a></h2>
+<h3 id="test01wfunctionsring">test01_w_functions.ring<a class="anchor" href="#test01wfunctionsring">#</a></h3>
+<details class="src"><summary>samples/UsingWinUTF8Path/test01_w_functions.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingWinUTF8Path/test01_w_functions.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Using the w_*() functions directly (They work on all platforms)</span>
+
+<span class="k">load</span> <span class="s">"winutf8path.ring"</span>
+
+<span class="k">func</span> <span class="f">main</span>
+	cFolder = currentdir() + <span class="s">"/Обучение"</span>
+	cFile   = cFolder + <span class="s">"/Тестовый файл Ёжик.txt"</span>
+	cNew    = cFolder + <span class="s">"/Ёжик.txt"</span>
+
+	w_makedir(cFolder)
+	? <span class="s">"w_direxists()   : "</span> + w_direxists(cFolder)
+
+	w_write(cFile, <span class="s">"Модуль загружен"</span>)
+	? <span class="s">"w_fexists()     : "</span> + w_fexists(cFile)
+	? <span class="s">"w_read()        : "</span> + w_read(cFile)
+	? <span class="s">"w_getfilesize() : "</span> + w_getfilesize(cFile)
+	? <span class="s">"w_getpathtype() : "</span> + w_getpathtype(cFile) + <span class="s">" (1 = File)"</span>
+
+	? <span class="s">"w_dir()         :"</span>
+	aList = w_dir(cFolder)
+	<span class="k">for</span> aItem <span class="k">in</span> aList
+		? <span class="s">"	"</span> + aItem[<span class="n">1</span>] + <span class="s">" (Folder: "</span> + aItem[<span class="n">2</span>] + <span class="s">")"</span>
+	<span class="k">next</span>
+
+	? <span class="s">"w_rename()      : "</span> + w_rename(cFile, cNew) + <span class="s">" (0 = Success)"</span>
+	? <span class="s">"w_fexists(new)  : "</span> + w_fexists(cNew)
+
+	w_remove(cNew)
+	? <span class="s">"After w_remove(): "</span> + w_fexists(cNew)
+	? <span class="s">"w_removedir()   : "</span> + w_removedir(cFolder)</code></pre></div></details>
+<h3 id="test02comparefunctionsring">test02_compare_functions.ring<a class="anchor" href="#test02comparefunctionsring">#</a></h3>
+<details class="src"><summary>samples/UsingWinUTF8Path/test02_compare_functions.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingWinUTF8Path/test02_compare_functions.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Compare the original Ring functions with the w_*() functions</span>
+<span class="c"># On MS-Windows the original functions fail with non-ANSI paths (Cyrillic, Arabic, Chinese, ...)</span>
+<span class="c"># On Linux/macOS both columns are the same</span>
+
+<span class="k">load</span> <span class="s">"winutf8path.ring"</span>
+
+<span class="k">func</span> <span class="f">main</span>
+	cFolder = currentdir() + <span class="s">"/Папка ملفات 文件夹"</span>
+	cFile   = cFolder + <span class="s">"/Тестовый файл Ёжик.txt"</span>
+	w_makedir(cFolder)
+	w_write(cFile, <span class="s">"12345"</span>)
+
+	? <span class="s">"Function       Original   w_*()"</span>
+	? <span class="s">"--------------------------------"</span>
+	show(<span class="s">"fexists"</span>,     fexists(cFile),     w_fexists(cFile))
+	show(<span class="s">"direxists"</span>,   direxists(cFolder), w_direxists(cFolder))
+	show(<span class="s">"getfilesize"</span>, getfilesize(cFile), w_getfilesize(cFile))
+	show(<span class="s">"getpathtype"</span>, getpathtype(cFile), w_getpathtype(cFile))
+	show(<span class="s">"dir"</span>,         dirCount(cFolder),  len(w_dir(cFolder)))
+
+	w_remove(cFile)
+	w_removedir(cFolder)
+
+<span class="k">func</span> <span class="f">show</span> cName, vOriginal, vNew
+	? left(cName + copy(<span class="s">" "</span>,<span class="n">15</span>), <span class="n">15</span>) + left(<span class="s">""</span> + vOriginal + copy(<span class="s">" "</span>,<span class="n">11</span>), <span class="n">11</span>) + vNew
+
+<span class="k">func</span> <span class="f">dirCount</span> cFolder
+	<span class="k">try</span>
+		<span class="k">return</span> len(dir(cFolder))
+	<span class="k">catch</span>
+		<span class="k">return</span> <span class="s">"Error"</span>
+	<span class="k">done</span></code></pre></div></details>
+<h3 id="test03foldersring">test03_folders.ring<a class="anchor" href="#test03foldersring">#</a></h3>
+<details class="src"><summary>samples/UsingWinUTF8Path/test03_folders.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingWinUTF8Path/test03_folders.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Folders: w_makedir() creates the parent folders too, w_chdir(), w_currentdir(), w_removedir()</span>
+
+<span class="k">load</span> <span class="s">"winutf8path.ring"</span>
+
+<span class="k">func</span> <span class="f">main</span>
+	cStart = w_currentdir()
+	cRoot  = cStart + <span class="s">"/Корень"</span>
+	cDeep  = cRoot + <span class="s">"/Уровень 1/المستوى 2/第三级"</span>
+
+	w_makedir(cDeep)
+	? <span class="s">"Created     : "</span> + w_direxists(cDeep)
+	? <span class="s">"w_chdir()   : "</span> + w_chdir(cDeep)
+	? <span class="s">"Current     : "</span> + w_currentdir()
+	w_write(<span class="s">"файл.txt"</span>, <span class="s">"data"</span>)
+	? <span class="s">"Files here  : "</span> + len(w_dir(<span class="s">"."</span>))
+	w_chdir(cStart)
+
+	<span class="c"># Remove the tree (w_removedir() needs an empty folder)</span>
+	w_remove(cDeep + <span class="s">"/файл.txt"</span>)
+	cPath = cDeep
+	<span class="k">while</span> len(cPath) &gt; len(cRoot)
+		w_removedir(cPath)
+		cPath = left(cPath, len(cPath) - len(lastPart(cPath)) - <span class="n">1</span>)
+	<span class="k">end</span>
+	? <span class="s">"w_removedir(): "</span> + w_removedir(cRoot)
+	? <span class="s">"Exists       : "</span> + w_direxists(cRoot)
+
+<span class="k">func</span> <span class="f">lastPart</span> cPath
+	<span class="k">for</span> x = len(cPath) <span class="k">to</span> <span class="n">1</span> <span class="k">step</span> -<span class="n">1</span>
+		<span class="k">if</span> cPath[x] = <span class="s">"/"</span>
+			<span class="k">return</span> substr(cPath, x + <span class="n">1</span>)
+		<span class="k">ok</span>
+	<span class="k">next</span>
+	<span class="k">return</span> cPath</code></pre></div></details>
+<h3 id="test04environmentring">test04_environment.ring<a class="anchor" href="#test04environmentring">#</a></h3>
+<details class="src"><summary>samples/UsingWinUTF8Path/test04_environment.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingWinUTF8Path/test04_environment.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Environment variables and system() with UTF-8 strings</span>
+
+<span class="k">load</span> <span class="s">"winutf8path.ring"</span>
+
+<span class="k">func</span> <span class="f">main</span>
+	? <span class="s">"w_sysset()  : "</span> + w_sysset(<span class="s">"WINUTF8_TEST"</span>, <span class="s">"Значение قيمة 值"</span>)
+	? <span class="s">"w_sysget()  : "</span> + w_sysget(<span class="s">"WINUTF8_TEST"</span>)
+
+	<span class="c"># The command contains a Cyrillic folder name</span>
+	cFolder = <span class="s">"Новая папка"</span>
+	w_system(<span class="s">'mkdir "'</span> + cFolder + <span class="s">'"'</span>)
+	? <span class="s">"w_system() created the folder : "</span> + w_direxists(cFolder)
+	w_removedir(cFolder)
+
+	? <span class="s">"w_sysunset(): "</span> + w_sysunset(<span class="s">"WINUTF8_TEST"</span>)
+	? <span class="s">"w_sysget()  : ["</span> + w_sysget(<span class="s">"WINUTF8_TEST"</span>) + <span class="s">"]"</span></code></pre></div></details>
+<h3 id="test05sysargvring">test05_sysargv.ring<a class="anchor" href="#test05sysargvring">#</a></h3>
+<details class="src"><summary>samples/UsingWinUTF8Path/test05_sysargv.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingWinUTF8Path/test05_sysargv.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Command line arguments</span>
+<span class="c"># Run: ring test05_sysargv.ring Привет مرحبا</span>
+<span class="c"># On MS-Windows sysargv contains ? instead of the non-ANSI characters</span>
+<span class="c"># w_sysargv() returns the arguments as UTF-8</span>
+
+<span class="k">load</span> <span class="s">"winutf8path.ring"</span>
+
+<span class="k">func</span> <span class="f">main</span>
+	? <span class="s">"sysargv:"</span>
+	? sysargv
+	? <span class="s">"w_sysargv():"</span>
+	? w_sysargv()</code></pre></div></details>
+<h3 id="test06longpathsring">test06_long_paths.ring<a class="anchor" href="#test06longpathsring">#</a></h3>
+<details class="src"><summary>samples/UsingWinUTF8Path/test06_long_paths.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingWinUTF8Path/test06_long_paths.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Long paths (more than 260 characters)</span>
+<span class="c"># The w_*() functions add the \?\ prefix automatically on MS-Windows</span>
+
+<span class="k">load</span> <span class="s">"winutf8path.ring"</span>
+
+<span class="k">func</span> <span class="f">main</span>
+	cRoot = w_currentdir() + <span class="s">"/Длинный путь"</span>
+	cPath = cRoot
+	<span class="k">for</span> x = <span class="n">1</span> <span class="k">to</span> <span class="n">12</span>
+		cPath += <span class="s">"/Папка номер "</span> + x
+	<span class="k">next</span>
+	? <span class="s">"Path length (characters) : "</span> + charCount(cPath)
+
+	w_makedir(cPath)
+	? <span class="s">"w_direxists()   : "</span> + w_direxists(cPath)
+	cFile = cPath + <span class="s">"/Файл.txt"</span>
+	w_write(cFile, <span class="s">"Long path"</span>)
+	? <span class="s">"w_read()        : "</span> + w_read(cFile)
+	? <span class="s">"w_getfilesize() : "</span> + w_getfilesize(cFile)
+
+	<span class="c"># Clean up</span>
+	w_remove(cFile)
+	<span class="k">while</span> len(cPath) &gt;= len(cRoot)
+		w_removedir(cPath)
+		nPos = <span class="n">0</span>
+		<span class="k">for</span> x = len(cPath) <span class="k">to</span> <span class="n">1</span> <span class="k">step</span> -<span class="n">1</span>
+			<span class="k">if</span> cPath[x] = <span class="s">"/"</span> nPos = x <span class="k">exit</span> <span class="k">ok</span>
+		<span class="k">next</span>
+		cPath = left(cPath, nPos - <span class="n">1</span>)
+	<span class="k">end</span>
+	? <span class="s">"Removed         : "</span> + (w_direxists(cRoot) = <span class="n">0</span>)
+
+<span class="c"># The count of characters in a UTF-8 string (not bytes)</span>
+<span class="k">func</span> <span class="f">charCount</span> cStr
+	nCount = <span class="n">0</span>
+	<span class="k">for</span> x = <span class="n">1</span> <span class="k">to</span> len(cStr)
+		<span class="k">if</span> (ascii(cStr[x]) &amp; <span class="n">192</span>) != <span class="n">128</span>
+			nCount++
+		<span class="k">ok</span>
+	<span class="k">next</span>
+	<span class="k">return</span> nCount</code></pre></div></details>
+<h3 id="test07listallfilesring">test07_list_all_files.ring<a class="anchor" href="#test07listallfilesring">#</a></h3>
+<details class="src"><summary>samples/UsingWinUTF8Path/test07_list_all_files.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingWinUTF8Path/test07_list_all_files.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># List all the files in a folder and its sub folders using w_dir()</span>
+<span class="c"># Note: Ring evaluates the expression after "in" in each iteration of a for-in loop</span>
+<span class="c"># So we store the result of w_dir() (and of the recursive calls) in a variable first</span>
+
+<span class="k">load</span> <span class="s">"winutf8path.ring"</span>
+
+<span class="k">func</span> <span class="f">main</span>
+	cRoot = <span class="s">"Документы"</span>
+	w_makedir(cRoot + <span class="s">"/Отчёты/2026"</span>)
+	w_makedir(cRoot + <span class="s">"/تقارير"</span>)
+	w_write(cRoot + <span class="s">"/Записка.txt"</span>, <span class="s">"1"</span>)
+	w_write(cRoot + <span class="s">"/Отчёты/Отчёт.txt"</span>, <span class="s">"22"</span>)
+	w_write(cRoot + <span class="s">"/Отчёты/2026/Итоги.txt"</span>, <span class="s">"333"</span>)
+	w_write(cRoot + <span class="s">"/تقارير/ملف.txt"</span>, <span class="s">"4444"</span>)
+
+	? <span class="s">"Files:"</span>
+	aFiles = listAllFiles(cRoot)
+	<span class="k">for</span> cFile <span class="k">in</span> aFiles
+		? <span class="s">"	"</span> + cFile + <span class="s">" ("</span> + w_getfilesize(cFile) + <span class="s">" bytes)"</span>
+	<span class="k">next</span>
+
+	<span class="c"># Delete the files, then the folders (deepest first)</span>
+	<span class="k">for</span> cFile <span class="k">in</span> aFiles
+		w_remove(cFile)
+	<span class="k">next</span>
+	aFolders = listAllFolders(cRoot)
+	<span class="k">for</span> x = len(aFolders) <span class="k">to</span> <span class="n">1</span> <span class="k">step</span> -<span class="n">1</span>
+		w_removedir(aFolders[x])
+	<span class="k">next</span>
+	w_removedir(cRoot)
+	? <span class="s">"Removed: "</span> + (w_direxists(cRoot) = <span class="n">0</span>)
+
+<span class="k">func</span> <span class="f">listAllFiles</span> cFolder
+	aOutput = []
+	aList = w_dir(cFolder)
+	<span class="k">for</span> aItem <span class="k">in</span> aList
+		cPath = cFolder + <span class="s">"/"</span> + aItem[<span class="n">1</span>]
+		<span class="k">if</span> aItem[<span class="n">2</span>]
+			aSubFiles = listAllFiles(cPath)
+			<span class="k">for</span> cFile <span class="k">in</span> aSubFiles
+				aOutput + cFile
+			<span class="k">next</span>
+		<span class="k">else</span>
+			aOutput + cPath
+		<span class="k">ok</span>
+	<span class="k">next</span>
+	<span class="k">return</span> aOutput
+
+<span class="k">func</span> <span class="f">listAllFolders</span> cFolder
+	aOutput = []
+	aList = w_dir(cFolder)
+	<span class="k">for</span> aItem <span class="k">in</span> aList
+		<span class="k">if</span> aItem[<span class="n">2</span>]
+			cPath = cFolder + <span class="s">"/"</span> + aItem[<span class="n">1</span>]
+			aOutput + cPath
+			aSubFolders = listAllFolders(cPath)
+			<span class="k">for</span> cSub <span class="k">in</span> aSubFolders
+				aOutput + cSub
+			<span class="k">next</span>
+		<span class="k">ok</span>
+	<span class="k">next</span>
+	<span class="k">return</span> aOutput</code></pre></div></details>
+<h3 id="test08unittestsring">test08_unit_tests.ring<a class="anchor" href="#test08unittestsring">#</a></h3>
+<details class="src"><summary>samples/UsingWinUTF8Path/test08_unit_tests.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingWinUTF8Path/test08_unit_tests.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Unit tests for the w_*() functions</span>
+<span class="c"># Runs on all platforms (MS-Windows, Linux, macOS)</span>
+
+<span class="k">load</span> <span class="s">"winutf8path.ring"</span>
+
+nPassed = <span class="n">0</span>
+nFailed = <span class="n">0</span>
+
+<span class="k">func</span> <span class="f">main</span>
+	aNames = [
+		<span class="s">"Тестовый файл Ёжик"</span>,
+		<span class="s">"ملف عربي"</span>,
+		<span class="s">"中文文件"</span>,
+		<span class="s">"Ελληνικά"</span>,
+		<span class="s">"Emoji 😀"</span>,
+		<span class="s">"ASCII name"</span>
+	]
+	cBase = w_currentdir() + <span class="s">"/winutf8path_tests"</span>
+	w_makedir(cBase)
+	check(<span class="s">"base folder"</span>, w_direxists(cBase), <span class="n">1</span>)
+
+	? <span class="s">"== w_*() functions"</span>
+	<span class="k">for</span> cName <span class="k">in</span> aNames
+		testName(cBase, cName)
+	<span class="k">next</span>
+
+	? <span class="s">"== Other functions"</span>
+	cTemp = w_tempname()
+	check(<span class="s">"tempname not empty"</span>, len(cTemp) &gt; <span class="n">0</span>, <span class="n">1</span>)
+	w_remove(cTemp)
+	check(<span class="s">"makedir existing folder"</span>, w_direxists(cBase), <span class="n">1</span>)
+	w_makedir(cBase)
+	check(<span class="s">"makedir again"</span>, w_direxists(cBase), <span class="n">1</span>)
+	check(<span class="s">"read missing raises error"</span>, raisesError(:w_read, cBase + <span class="s">"/Нет"</span>), <span class="n">1</span>)
+	check(<span class="s">"write bad folder raises error"</span>, raisesError(:w_write, cBase + <span class="s">"/Нет/файл.txt"</span>), <span class="n">1</span>)
+	check(<span class="s">"bad parameter type raises error"</span>, raisesError(:w_fexists, <span class="n">1</span>), <span class="n">1</span>)
+	check(<span class="s">"w_version"</span>, w_version(), WINUTF8PATH_VERSION)
+	check(<span class="s">"exefilename"</span>, w_fexists(w_exefilename()), <span class="n">1</span>)
+	check(<span class="s">"exefolder"</span>, w_direxists(w_exefolder()), <span class="n">1</span>)
+	check(<span class="s">"sysargv count"</span>, len(w_sysargv()), len(sysargv))
+	check(<span class="s">"sysset"</span>, w_sysset(<span class="s">"WINUTF8_TEST"</span>, <span class="s">"Ёжик ملف"</span>), <span class="n">1</span>)
+	check(<span class="s">"sysget"</span>, w_sysget(<span class="s">"WINUTF8_TEST"</span>), <span class="s">"Ёжик ملف"</span>)
+	check(<span class="s">"sysset number"</span>, w_sysset(<span class="s">"WINUTF8_NUMBER"</span>, <span class="s">"7"</span>), <span class="n">1</span>)
+	<span class="k">if</span> isWindows()
+		check(<span class="s">"system sees sysset"</span>, w_system(<span class="s">"exit /b %WINUTF8_NUMBER%"</span>), <span class="n">7</span>)
+	<span class="k">else</span>
+		check(<span class="s">"system sees sysset"</span>, w_system(<span class="s">"exit $WINUTF8_NUMBER"</span>) / <span class="n">256</span>, <span class="n">7</span>)
+	<span class="k">ok</span>
+	check(<span class="s">"sysunset number"</span>, w_sysunset(<span class="s">"WINUTF8_NUMBER"</span>), <span class="n">1</span>)
+	check(<span class="s">"sysunset"</span>, w_sysunset(<span class="s">"WINUTF8_TEST"</span>), <span class="n">1</span>)
+	check(<span class="s">"sysget removed"</span>, w_sysget(<span class="s">"WINUTF8_TEST"</span>), <span class="s">""</span>)
+	check(<span class="s">"getpathtype not found"</span>, w_getpathtype(cBase + <span class="s">"/Нет"</span>), <span class="n">0</span>)
+	check(<span class="s">"getfilesize folder"</span>, w_getfilesize(cBase), -<span class="n">1</span>)
+	check(<span class="s">"rename missing"</span>, w_rename(cBase + <span class="s">"/Нет"</span>, cBase + <span class="s">"/Нет2"</span>), -<span class="n">1</span>)
+	check(<span class="s">"chdir missing"</span>, w_chdir(cBase + <span class="s">"/Нет"</span>), -<span class="n">1</span>)
+	check(<span class="s">"dir missing raises error"</span>, raisesError(:w_dir, cBase + <span class="s">"/Нет"</span>), <span class="n">1</span>)
+
+	? <span class="s">"== Edge cases"</span>
+	testEdgeCases(cBase)
+
+	check(<span class="s">"removedir"</span>, w_removedir(cBase), <span class="n">1</span>)
+	? <span class="s">""</span>
+	? <span class="s">"Passed: "</span> + nPassed + <span class="s">"  Failed: "</span> + nFailed
+
+<span class="k">func</span> <span class="f">testName</span> cBase, cName
+	cFolder = cBase + <span class="s">"/"</span> + cName
+	cFile   = cFolder + <span class="s">"/"</span> + cName + <span class="s">".txt"</span>
+	cFile2  = cFolder + <span class="s">"/"</span> + cName + <span class="s">" 2.txt"</span>
+	cCopy   = cFolder + <span class="s">"/"</span> + cName + <span class="s">" copy.txt"</span>
+	cData   = <span class="s">"Data: "</span> + cName
+	cStart  = w_currentdir()
+	w_makedir(cFolder)
+	check(cName + <span class="s">" direxists"</span>, w_direxists(cFolder), <span class="n">1</span>)
+	w_write(cFile, cData)
+	check(cName + <span class="s">" fexists"</span>, w_fexists(cFile), <span class="n">1</span>)
+	check(cName + <span class="s">" fexists (folder)"</span>, w_fexists(cFolder), <span class="n">0</span>)
+	check(cName + <span class="s">" direxists (file)"</span>, w_direxists(cFile), <span class="n">0</span>)
+	check(cName + <span class="s">" read"</span>, w_read(cFile), cData)
+	check(cName + <span class="s">" getfilesize"</span>, w_getfilesize(cFile), len(cData))
+	check(cName + <span class="s">" getpathtype file"</span>, w_getpathtype(cFile), <span class="n">1</span>)
+	check(cName + <span class="s">" getpathtype dir"</span>, w_getpathtype(cFolder), <span class="n">2</span>)
+	aList = w_dir(cFolder)
+	check(cName + <span class="s">" dir"</span>, len(aList) = <span class="n">1</span> <span class="k">and</span> aList[<span class="n">1</span>][<span class="n">1</span>] = cName + <span class="s">".txt"</span> <span class="k">and</span> aList[<span class="n">1</span>][<span class="n">2</span>] = <span class="n">0</span>, <span class="n">1</span>)
+	check(cName + <span class="s">" copyfile"</span>, w_copyfile(cFile, cCopy), <span class="n">1</span>)
+	check(cName + <span class="s">" copy content"</span>, w_read(cCopy), cData)
+	w_remove(cCopy)
+	check(cName + <span class="s">" chdir"</span>, w_chdir(cFolder), <span class="n">0</span>)
+	check(cName + <span class="s">" currentdir"</span>, substr(w_currentdir(), cName) &gt; <span class="n">0</span>, <span class="n">1</span>)
+	check(cName + <span class="s">" fexists (relative)"</span>, w_fexists(cName + <span class="s">".txt"</span>), <span class="n">1</span>)
+	w_chdir(cStart)
+	check(cName + <span class="s">" rename"</span>, w_rename(cFile, cFile2), <span class="n">0</span>)
+	check(cName + <span class="s">" renamed"</span>, w_fexists(cFile2) <span class="k">and</span> ! w_fexists(cFile), <span class="n">1</span>)
+	w_remove(cFile2)
+	check(cName + <span class="s">" remove"</span>, w_fexists(cFile2), <span class="n">0</span>)
+	check(cName + <span class="s">" removedir not empty"</span>, w_removedir(cBase), <span class="n">0</span>)
+	check(cName + <span class="s">" removedir"</span>, w_removedir(cFolder), <span class="n">1</span>)
+
+<span class="k">func</span> <span class="f">testEdgeCases</span> cBase
+	cFolder = cBase + <span class="s">"/Края"</span>
+	cFile   = cFolder + <span class="s">"/Ёжик.txt"</span>
+	cData   = <span class="s">"data"</span> + char(<span class="n">0</span>) + <span class="s">"more"</span>
+	w_makedir(cFolder + <span class="s">"/"</span>)
+	check(<span class="s">"makedir with / at the end"</span>, w_direxists(cFolder), <span class="n">1</span>)
+	w_write(cFile, cData)
+	check(<span class="s">"write/read data with NUL"</span>, len(w_read(cFile)) = len(cData) <span class="k">and</span> substr(w_read(cFile), <span class="s">"more"</span>) = <span class="n">6</span>, <span class="n">1</span>)
+	check(<span class="s">"path with NUL raises error"</span>, raisesError(:w_fexists, cFile + char(<span class="n">0</span>) + <span class="s">"x"</span>), <span class="n">1</span>)
+	check(<span class="s">"dir with / at the end"</span>, len(w_dir(cFolder + <span class="s">"/"</span>)), <span class="n">1</span>)
+	check(<span class="s">"read folder raises error"</span>, raisesError(:w_read, cFolder), <span class="n">1</span>)
+	check(<span class="s">"copyfile to the same file"</span>, w_copyfile(cFile, cFolder + <span class="s">"/./Ёжик.txt"</span>), <span class="n">0</span>)
+	check(<span class="s">"copyfile kept the data"</span>, w_getfilesize(cFile), len(cData))
+	check(<span class="s">"copyfile folder source"</span>, w_copyfile(cFolder, cFolder + <span class="s">"/copy.txt"</span>), <span class="n">0</span>)
+	check(<span class="s">"copyfile folder source: no file"</span>, w_fexists(cFolder + <span class="s">"/copy.txt"</span>), <span class="n">0</span>)
+	check(<span class="s">"rename file to path/"</span>, w_rename(cFile, cFolder + <span class="s">"/Новый/"</span>), -<span class="n">1</span>)
+	check(<span class="s">"rename file to path/: kept"</span>, w_fexists(cFile), <span class="n">1</span>)
+	w_makedir(cFolder + <span class="s">"/Папка"</span>)
+	check(<span class="s">"rename folder to path/"</span>, w_rename(cFolder + <span class="s">"/Папка"</span>, cFolder + <span class="s">"/Папка2/"</span>), <span class="n">0</span>)
+	check(<span class="s">"rename folder to path/: done"</span>, w_direxists(cFolder + <span class="s">"/Папка2"</span>), <span class="n">1</span>)
+	w_removedir(cFolder + <span class="s">"/Папка2"</span>)
+	w_remove(cFile)
+	check(<span class="s">"edge cases removedir"</span>, w_removedir(cFolder), <span class="n">1</span>)
+
+<span class="k">func</span> <span class="f">check</span> cTest, vValue, vExpected
+	<span class="k">if</span> vValue = vExpected
+		nPassed++
+	<span class="k">else</span>
+		nFailed++
+		? <span class="s">"FAILED: "</span> + cTest + <span class="s">" -&gt; ["</span> + vValue + <span class="s">"] expected ["</span> + vExpected + <span class="s">"]"</span>
+	<span class="k">ok</span>
+
+<span class="c"># Returns 1 if calling the function (one parameter) raises an error</span>
+<span class="k">func</span> <span class="f">raisesError</span> cFunc, vPara
+	<span class="k">try</span>
+		<span class="k">if</span> cFunc = :w_read
+			w_read(vPara)
+		<span class="k">but</span> cFunc = :w_write
+			w_write(vPara, <span class="s">"data"</span>)
+		<span class="k">but</span> cFunc = :w_fexists
+			w_fexists(vPara)
+		<span class="k">but</span> cFunc = :w_dir
+			w_dir(vPara)
+		<span class="k">ok</span>
+		<span class="k">return</span> <span class="n">0</span>
+	<span class="k">catch</span>
+		<span class="k">return</span> <span class="n">1</span>
+	<span class="k">done</span></code></pre></div></details>
+<div class="pager"><a href="getting-started.html"><small>Previous</small>Getting started</a><a class="next" href="api.html"><small>Next</small>API reference</a></div>
+<footer class="site">WinUTF8Path - UTF-8 paths for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

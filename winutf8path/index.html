@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview · WinUTF8Path</title>
+<meta name="description" content="UTF-8 file and folder names in Ring on MS-Windows: the file functions with the w_ prefix.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">W</span>WinUTF8Path<small>UTF-8 paths for Ring on Windows</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html" class="cur">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="samples.html">Samples</a>
+<h4>Reference</h4>
+<a href="api.html">API reference</a>
+</nav>
+<main>
+<article>
+
+<h2 id="introduction">Introduction<a class="anchor" href="#introduction">#</a></h2>
+<p>WinUTF8Path package for the Ring programming language</p>
+<p>This package provides the same file processing functions with the <code>w_</code> prefix: <code>w_dir()</code>, <code>w_rename()</code>, <code>w_remove()</code>, <code>w_getfilesize()</code>, ... On MS-Windows they convert the path from UTF-8 to UTF-16, call the wide character Windows API (<code>...W</code> functions), and return file names and folders as UTF-8. On Linux and macOS, where file paths are already UTF-8, they use the ANSI C/POSIX functions like the Ring functions do.</p>
+<h2 id="features">Features<a class="anchor" href="#features">#</a></h2>
+<ul><li>UTF-8 paths in <code>w_dir()</code>, <code>w_rename()</code>, <code>w_remove()</code>, <code>w_getfilesize()</code>, <code>w_getpathtype()</code>, <code>w_direxists()</code>, <code>w_chdir()</code>, <code>w_currentdir()</code>, ... on MS-Windows</li><li><code>w_dir()</code> returns the real file names as UTF-8 (not <code>?</code> or corrupted characters)</li><li><code>w_makedir()</code> creates a folder and its missing parents (like <code>mkdir -p</code>)</li><li><code>w_system()</code>, <code>w_sysget()</code>, <code>w_sysset()</code> and <code>w_sysunset()</code> with UTF-8 commands, names and values</li><li><code>w_sysargv()</code> returns the command line arguments as UTF-8 (<code>sysargv</code> has <code>?</code> for non-ANSI characters on MS-Windows)</li><li>Long paths: when the full path has 248 characters or more, the <code>\\?\</code> prefix is added automatically, so paths longer than 260 characters work (except in <code>w_chdir()</code>)</li><li>Strings that are not valid UTF-8 are read in the ANSI code page (like the Ring VM), so old code keeps working</li><li>Paths that contain <code>char(0)</code> raise an error (the C functions would stop at it and use another path)</li><li>The same parameters, return values and error messages as the Ring functions, so <code>dir()</code> becomes <code>w_dir()</code> without other changes</li><li>Extra functions: <code>w_removedir()</code>, <code>w_copyfile()</code>, <code>w_sysargv()</code></li><li>Tested on MS-Windows and Linux.</li></ul>
+<h2 id="where-to-go-next">Where to go next<a class="anchor" href="#where-to-go-next">#</a></h2>
+<ul><li><a href="getting-started.html">Getting started</a>: install, and the first program.</li><li><a href="api.html">API reference</a>: every w_*() function.</li><li><a href="samples.html">Samples</a>: the programs of the package.</li></ul>
+<h2 id="license">License<a class="anchor" href="#license">#</a></h2>
+<p>MIT License.</p>
+<div class="pager"><span></span><a class="next" href="getting-started.html"><small>Next</small>Getting started</a></div>
+<footer class="site">WinUTF8Path - UTF-8 paths for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>
