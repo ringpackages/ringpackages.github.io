@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Images, watermarks and borders · DOCXLib</title>
+<meta name="description" content="Inline and floating images, cropping, image and text watermarks, page borders and background.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">D</span>DOCXLib<small>Word documents for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="samples.html">Samples</a>
+<h4>Writer</h4>
+<a href="document.html">Document setup and text</a>
+<a href="tables.html">Tables</a>
+<a href="images.html" class="cur">Images, watermarks and borders</a>
+<a href="navigation.html">Notes, links and navigation</a>
+<a href="forms.html">Comments, forms, shapes and saving</a>
+<a href="charts.html">Charts</a>
+<a href="mailmerge.html">Complete example and mail merge</a>
+<h4>Reader</h4>
+<a href="wordreader.html">WordReader</a>
+</nav>
+<main>
+<article>
+<h1>Images, watermarks and borders</h1><p class="lead">Inline and floating images, cropping, image and text watermarks, page borders and background.</p>
+<h2 id="images">Images<a class="anchor" href="#images">#</a></h2>
+<h3 id="inline-images">Inline Images<a class="anchor" href="#inline-images">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Parameters</th><th>Description</th></tr></thead><tbody><tr><td><code>addImage()</code></td><td><code>imagePath, widthCm, heightCm</code></td><td>Inline image, left-aligned</td></tr><tr><td><code>addImageCentered()</code></td><td><code>imagePath, widthCm, heightCm</code></td><td>Inline image, centred on page</td></tr><tr><td><code>addImageWithOptions()</code></td><td><code>imagePath, widthCm, heightCm, options</code></td><td>Inline image, left-aligned, with options</td></tr><tr><td><code>addImageCenteredWithOptions()</code></td><td><code>imagePath, widthCm, heightCm, options</code></td><td>Inline image, centred, with options</td></tr></tbody></table></div>
+<p>Supported formats: PNG, JPG/JPEG, GIF, BMP.</p>
+<p><strong>Image options</strong> (used with <code>addImageWithOptions()</code> and <code>addImageCenteredWithOptions()</code>):</p>
+<div class="tablewrap"><table><thead><tr><th>Option</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>:altText</code></td><td>String</td><td>Accessibility description</td></tr><tr><td><code>:cropLeft</code></td><td>Number</td><td>Trim left side by this percentage (0–100)</td></tr><tr><td><code>:cropRight</code></td><td>Number</td><td>Trim right side by this percentage</td></tr><tr><td><code>:cropTop</code></td><td>Number</td><td>Trim top by this percentage</td></tr><tr><td><code>:cropBottom</code></td><td>Number</td><td>Trim bottom by this percentage</td></tr></tbody></table></div>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Basic inline image</span>
+doc.<span class="f">addImage</span>(<span class="s">"logo.png"</span>, <span class="n">5</span>, <span class="n">3</span>)
+doc.<span class="f">addImageCentered</span>(<span class="s">"chart.png"</span>, <span class="n">12</span>, <span class="n">8</span>)
+
+<span class="c"># With options (altText, crop)</span>
+doc.<span class="f">addImageCenteredWithOptions</span>(<span class="s">"chart.png"</span>, <span class="n">12</span>, <span class="n">8</span>, [:altText=<span class="s">"Benchmark chart"</span>])
+
+<span class="c"># Crop: remove 15% from each side, 10% from top (non-destructive)</span>
+doc.<span class="f">addImageCenteredWithOptions</span>(<span class="s">"photo.jpg"</span>, <span class="n">12</span>, <span class="n">8</span>, [
+    :cropLeft = <span class="n">15</span>, :cropRight = <span class="n">15</span>, :cropTop = <span class="n">10</span>
+])
+
+<span class="c"># Centre punch-out — shows only the inner 60×60% of the image</span>
+doc.<span class="f">addImageWithOptions</span>(<span class="s">"landscape.png"</span>, <span class="n">10</span>, <span class="n">6</span>, [
+    :cropLeft=<span class="n">20</span>, :cropRight=<span class="n">20</span>, :cropTop=<span class="n">20</span>, :cropBottom=<span class="n">20</span>
+])</code></pre></div>
+<div class="callout note"><span class="t">Note</span><p><strong>Note:</strong> Cropping is non-destructive. The full image is embedded; only the displayed viewport changes. Uses the OOXML <code>a:srcRect</code> element.</p></div>
+<h3 id="floating-images">Floating Images<a class="anchor" href="#floating-images">#</a></h3>
+<p><code>addFloatingImage()</code> positions an image independently of the text flow.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>doc.<span class="f">addFloatingImage</span>(<span class="s">"logo.png"</span>, <span class="n">4</span>, <span class="n">3</span>, [
+    :wrapType = <span class="s">"wrapSquare"</span>,
+    :wrapSide = <span class="s">"right"</span>,
+    :posX     = <span class="n">100</span>,
+    :posY     = <span class="n">200</span>,
+    :distCm   = <span class="n">0.3</span>,
+    :altText  = <span class="s">"Company logo"</span>,
+    :cropTop  = <span class="n">5</span>,
+    :cropBottom = <span class="n">5</span>
+])</code></pre></div>
+<h3 id="image-watermarks">Image Watermarks<a class="anchor" href="#image-watermarks">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Parameters</th><th>Description</th></tr></thead><tbody><tr><td><code>setImageWatermark()</code></td><td><code>imagePath, options</code></td><td>Background image watermark on every page</td></tr><tr><td><code>removeImageWatermark()</code></td><td>—</td><td>Remove the image watermark</td></tr></tbody></table></div>
+<div class="tablewrap"><table><thead><tr><th>Option</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>:widthCm</code></td><td>Number</td><td>Watermark width in cm. Default: 15</td></tr><tr><td><code>:heightCm</code></td><td>Number</td><td>Watermark height in cm. Default: 15</td></tr><tr><td><code>:opacity</code></td><td>Number</td><td>Opacity 0–100. Default: 50</td></tr></tbody></table></div>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>doc.<span class="f">setImageWatermark</span>(<span class="s">"logo_grey.png"</span>, [:widthCm=<span class="n">10</span>, :opacity=<span class="n">25</span>])</code></pre></div>
+<h2 id="text-watermarks">Text Watermarks<a class="anchor" href="#text-watermarks">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Parameters</th><th>Description</th></tr></thead><tbody><tr><td><code>setWatermark()</code></td><td><code>text, options</code></td><td>Diagonal text watermark on every page</td></tr><tr><td><code>setWatermarkText()</code></td><td><code>text</code></td><td>Change watermark text, keep other settings</td></tr><tr><td><code>removeWatermark()</code></td><td>—</td><td>Remove the text watermark</td></tr></tbody></table></div>
+<div class="tablewrap"><table><thead><tr><th>Option</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>:color</code></td><td>String</td><td>Hex colour. Default: <code>C0C0C0</code></td></tr><tr><td><code>:opacity</code></td><td>Number</td><td>Opacity 0–100. Default: 50</td></tr><tr><td><code>:rotation</code></td><td>Number</td><td>Rotation in degrees (negative = tilt left). Default: –45</td></tr><tr><td><code>:font</code></td><td>String</td><td>Font name. Default: Arial</td></tr><tr><td><code>:size</code></td><td>Number</td><td>Font size in pt. Default: 72</td></tr></tbody></table></div>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Simple DRAFT watermark</span>
+doc.<span class="f">setWatermarkText</span>(<span class="s">"DRAFT"</span>)
+
+<span class="c"># Custom watermark</span>
+doc.<span class="f">setWatermark</span>(<span class="s">"CONFIDENTIAL"</span>, [
+    :color    = <span class="s">"FF0000"</span>,
+    :opacity  = <span class="n">30</span>,
+    :rotation = -<span class="n">45</span>,
+    :size     = <span class="n">96</span>
+])</code></pre></div>
+<h2 id="page-borders-and-background">Page Borders and Background<a class="anchor" href="#page-borders-and-background">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Parameters</th><th>Description</th></tr></thead><tbody><tr><td><code>setPageBorder()</code></td><td><code>options</code></td><td>Add borders around every page</td></tr><tr><td><code>setSimplePageBorder()</code></td><td>—</td><td>Single-line 3pt black border on all four sides</td></tr><tr><td><code>removePageBorder()</code></td><td>—</td><td>Remove the page border</td></tr><tr><td><code>setPageBackground()</code></td><td><code>color</code></td><td>Solid background colour for all pages hex</td></tr></tbody></table></div>
+<div class="tablewrap"><table><thead><tr><th><code>setPageBorder()</code> option</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>:style</code></td><td>String</td><td><code>"single"</code>, <code>"double"</code>, <code>"thick"</code>, <code>"dashed"</code>, <code>"dotted"</code>, <code>"shadow"</code></td></tr><tr><td><code>:color</code></td><td>String</td><td>Border colour hex. Default: <code>000000</code></td></tr><tr><td><code>:size</code></td><td>Number</td><td>Width in eighths of a point. 24 = 3pt</td></tr><tr><td><code>:space</code></td><td>Number</td><td>Gap from page edge in points. Default: 24</td></tr><tr><td><code>:offsetFrom</code></td><td>String</td><td><code>"page"</code> or <code>"text"</code></td></tr><tr><td><code>:sides</code></td><td>List</td><td><code>["top","bottom","left","right"]</code>. Default: all four</td></tr></tbody></table></div>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Simple border</span>
+doc.<span class="f">setSimplePageBorder</span>()
+
+<span class="c"># Custom — top and bottom only, thick blue</span>
+doc.<span class="f">setPageBorder</span>([
+    :style = <span class="s">"single"</span>,
+    :color = <span class="s">"1E6BB5"</span>,
+    :size  = <span class="n">48</span>,
+    :sides = [<span class="s">"top"</span>, <span class="s">"bottom"</span>]
+])
+
+<span class="c"># Light blue background</span>
+doc.<span class="f">setPageBackground</span>(<span class="s">"EBF3FB"</span>)</code></pre></div>
+<div class="pager"><a href="tables.html"><small>Previous</small>Tables</a><a class="next" href="navigation.html"><small>Next</small>Notes, links and navigation</a></div>
+<footer class="site">DOCXLib - Word documents for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

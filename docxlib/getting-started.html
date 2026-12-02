@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started · DOCXLib</title>
+<meta name="description" content="Install the package and write the first document.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">D</span>DOCXLib<small>Word documents for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html" class="cur">Getting started</a>
+<a href="samples.html">Samples</a>
+<h4>Writer</h4>
+<a href="document.html">Document setup and text</a>
+<a href="tables.html">Tables</a>
+<a href="images.html">Images, watermarks and borders</a>
+<a href="navigation.html">Notes, links and navigation</a>
+<a href="forms.html">Comments, forms, shapes and saving</a>
+<a href="charts.html">Charts</a>
+<a href="mailmerge.html">Complete example and mail merge</a>
+<h4>Reader</h4>
+<a href="wordreader.html">WordReader</a>
+</nav>
+<main>
+<article>
+<h1>Getting started</h1><p class="lead">Install the package and write the first document.</p>
+<h2 id="install">Install<a class="anchor" href="#install">#</a></h2>
+<p>Install the package with <strong>RingPM</strong>, the Ring package manager, in one step:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Shell</span><button class="copy" type="button">Copy</button></div><pre><code>ringpm install docxlib from ringpackages</code></pre></div>
+<h2 id="quick-start">Quick start<a class="anchor" href="#quick-start">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"docxlib.ring"</span>
+
+? <span class="s">"Generate File: hello.docx"</span> 
+
+<span class="k">new</span> <span class="t">WordWriter</span>() {
+	setTitle(<span class="s">"My First Document"</span>)
+	setAuthor(<span class="s">"Your Name"</span>)
+	setPageSize(<span class="s">"a4"</span>)
+	addHeading(<span class="s">"Hello, DOCXLib!"</span>, <span class="n">1</span>)
+	addParagraph(<span class="s">"This document was created entirely from Ring code."</span>, [:color = <span class="s">"0000FF"</span>])
+	addBulletList([<span class="s">"Feature A"</span>, <span class="s">"Feature B"</span>, <span class="s">"Feature C"</span>])
+	save(<span class="s">"hello.docx"</span>)
+}</code></pre></div>
+<div class="pager"><a href="index.html"><small>Previous</small>Overview</a><a class="next" href="samples.html"><small>Next</small>Samples</a></div>
+<footer class="site">DOCXLib - Word documents for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

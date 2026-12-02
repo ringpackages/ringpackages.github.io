@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notes, links and navigation · DOCXLib</title>
+<meta name="description" content="Footnotes, endnotes, hyperlinks, bookmarks, cross-references, table of contents, captions, tab stops and line numbers.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">D</span>DOCXLib<small>Word documents for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="samples.html">Samples</a>
+<h4>Writer</h4>
+<a href="document.html">Document setup and text</a>
+<a href="tables.html">Tables</a>
+<a href="images.html">Images, watermarks and borders</a>
+<a href="navigation.html" class="cur">Notes, links and navigation</a>
+<a href="forms.html">Comments, forms, shapes and saving</a>
+<a href="charts.html">Charts</a>
+<a href="mailmerge.html">Complete example and mail merge</a>
+<h4>Reader</h4>
+<a href="wordreader.html">WordReader</a>
+</nav>
+<main>
+<article>
+<h1>Notes, links and navigation</h1><p class="lead">Footnotes, endnotes, hyperlinks, bookmarks, cross-references, table of contents, captions, tab stops and line numbers.</p>
+<h2 id="footnotes-and-endnotes">Footnotes and Endnotes<a class="anchor" href="#footnotes-and-endnotes">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Parameters</th><th>Description</th></tr></thead><tbody><tr><td><code>addFootnote()</code></td><td><code>text, footnoteContent, options</code></td><td>Inline text with a superscript footnote reference</td></tr><tr><td><code>addEndnote()</code></td><td><code>text, endnoteContent, options</code></td><td>Inline text with an endnote reference</td></tr><tr><td><code>registerFootnote()</code></td><td><code>footnoteContent</code></td><td>Register a note, return its ID for use in <code>addRichParagraph</code></td></tr><tr><td><code>registerEndnote()</code></td><td><code>endnoteContent</code></td><td>Register an endnote, return its ID</td></tr></tbody></table></div>
+<p>The <code>footnoteContent</code> / <code>endnoteContent</code> argument accepts <strong>either</strong>:</p>
+<ul><li>A <strong>plain string</strong> — simple unformatted note body</li><li>A <strong>list of <code>[text, options]</code> run pairs</strong> — rich formatted body with per-run bold, italic, colour, size, and font (same format as <code>addRichParagraph</code>)</li></ul>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Plain-text footnote (backward-compatible)</span>
+doc.<span class="f">addFootnote</span>(
+    <span class="s">"Ring is a multi-paradigm language."</span>,
+    <span class="s">"Ring Programming Language. ring-lang.github.io"</span>,
+    []
+)
+
+<span class="c"># Rich footnote — bold author name, coloured URL, italic date</span>
+doc.<span class="f">addFootnote</span>(
+    <span class="s">"See the official documentation."</span>,
+    [
+        [<span class="s">" See: "</span>,            []],
+        [<span class="s">"Mahmoud"</span>,     [:bold=<span class="k">true</span>, :color=<span class="s">"1B5E20"</span>]],
+        [<span class="s">", Ring Language, "</span>, []],
+        [<span class="s">"2016-2026"</span>,      [:italic=<span class="k">true</span>, :color=<span class="s">"666666"</span>]],
+        [<span class="s">". ring-lang.github.io"</span>,   []]
+    ],
+    []
+)
+
+<span class="c"># Rich endnote — italic title with underline, bold source</span>
+doc.<span class="f">addEndnote</span>(
+    <span class="s">"See the OOXML standard."</span>,
+    [
+        [<span class="s">"Source: "</span>,              []],
+        [<span class="s">"OOXML Standard ECMA-376"</span>, [:italic=<span class="k">true</span>, :underline=<span class="k">true</span>]],
+        [<span class="s">", 5th edition — "</span>,      []],
+        [<span class="s">"ISO/IEC 29500"</span>,         [:bold=<span class="k">true</span>, :color=<span class="s">"1A237E"</span>]]
+    ],
+    []
+)</code></pre></div>
+<div class="callout note"><span class="t">Note</span><p><strong>Tip:</strong> Use <code>registerFootnote(content)</code> to attach a note to a specific run inside <code>addRichParagraph()</code> via <code>:footnoteId</code> on the run options.</p></div>
+<h2 id="hyperlinks-bookmarks-and-cross-references">Hyperlinks, Bookmarks, and Cross-References<a class="anchor" href="#hyperlinks-bookmarks-and-cross-references">#</a></h2>
+<h3 id="hyperlinks">Hyperlinks<a class="anchor" href="#hyperlinks">#</a></h3>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>doc.<span class="f">addHyperlink</span>(<span class="s">"Ring Language Website"</span>, <span class="s">"http://ring-lang.github.io"</span>)
+doc.<span class="f">addHyperlink</span>(<span class="s">"Send Email"</span>, <span class="s">"mailto:info@ring-lang.github.io"</span>)</code></pre></div>
+<h3 id="bookmarks">Bookmarks<a class="anchor" href="#bookmarks">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Parameters</th><th>Description</th></tr></thead><tbody><tr><td><code>addBookmarkedParagraph()</code></td><td><code>name, text, options</code></td><td>Paragraph with an invisible named bookmark anchor</td></tr><tr><td><code>addBookmark()</code></td><td><code>name</code></td><td>Zero-width anchor inserted at the current position</td></tr></tbody></table></div>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Bookmark an entire heading</span>
+doc.<span class="f">addBookmarkedParagraph</span>(<span class="s">"bm_intro"</span>, <span class="s">"1. Introduction"</span>, [:style = <span class="s">"Heading1"</span>])
+
+<span class="c"># Bookmark a specific point (no text)</span>
+doc.<span class="f">addParagraph</span>(<span class="s">"See the results "</span>, <span class="k">NULL</span>)
+doc.<span class="f">addBookmark</span>(<span class="s">"results_anchor"</span>)</code></pre></div>
+<h3 id="cross-references">Cross-References<a class="anchor" href="#cross-references">#</a></h3>
+<p><code>addCrossRef()</code> inserts a Word REF field that resolves to the page number of the named bookmark when the user presses F9.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>doc.<span class="f">addCrossRef</span>(<span class="s">"bm_intro"</span>, <span class="s">"see Introduction on page "</span>)
+<span class="c"># → renders as: 'see Introduction on page 3' after F9</span></code></pre></div>
+<h2 id="table-of-contents">Table of Contents<a class="anchor" href="#table-of-contents">#</a></h2>
+<p><code>addTableOfContents()</code> inserts a Word TOC field that collects all Heading 1–3 paragraphs.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>doc.<span class="f">addTableOfContents</span>(<span class="s">"Table of Contents"</span>)
+doc.<span class="f">addPageBreak</span>()
+
+doc.<span class="f">addHeading</span>(<span class="s">"Chapter 1"</span>, <span class="n">1</span>)
+doc.<span class="f">addHeading</span>(<span class="s">"1.1 Background"</span>, <span class="n">2</span>)</code></pre></div>
+<div class="callout note"><span class="t">Note</span><p><strong>Note:</strong> Press F9 in Word to populate page numbers. The field uses <code>TOC \o "1-3" \h \z \u</code> and collects Headings 1 through 3.</p></div>
+<h2 id="captions-and-lists-of-figures-tables">Captions and Lists of Figures / Tables<a class="anchor" href="#captions-and-lists-of-figures-tables">#</a></h2>
+<h3 id="seq-captions">SEQ Captions<a class="anchor" href="#seq-captions">#</a></h3>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># After an image:</span>
+doc.<span class="f">addImageCentered</span>(<span class="s">"arch.png"</span>, <span class="n">12</span>, <span class="n">8</span>)
+doc.<span class="f">addFigureCaption</span>(<span class="s">"Ring VM architecture overview"</span>)
+<span class="c"># → renders as:  Figure 1 — Ring VM architecture overview</span>
+
+<span class="c"># Above or below a table:</span>
+doc.<span class="f">addTableCaption</span>(<span class="s">"Feature comparison across Ring versions"</span>)
+doc.<span class="f">addTable</span>(data, options)
+<span class="c"># → renders as:  Table 1 — Feature comparison across Ring versions</span></code></pre></div>
+<h3 id="table-of-figures-and-table-of-tables">Table of Figures and Table of Tables<a class="anchor" href="#table-of-figures-and-table-of-tables">#</a></h3>
+<p>Caption entries are <strong>pre-populated</strong> from captions already added — lists are visible immediately on open without pressing F9.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Place these early in the document (before the figures/tables)</span>
+doc.<span class="f">addTableOfFigures</span>(<span class="s">"List of Figures"</span>)
+doc.<span class="f">addTableOfTables</span>(<span class="s">"List of Tables"</span>)
+doc.<span class="f">addPageBreak</span>()
+
+<span class="c"># For any custom SEQ label (Equation, Chart, Listing, etc.):</span>
+doc.<span class="f">addTableOfSeq</span>(<span class="s">"Equation"</span>, <span class="s">"List of Equations"</span>)</code></pre></div>
+<div class="callout note"><span class="t">Note</span><p><strong>Tip:</strong> Press F9 in Word to refresh page numbers. Caption text is always visible immediately; only the page numbers need updating.</p></div>
+<h2 id="tab-stops-and-line-numbers">Tab Stops and Line Numbers<a class="anchor" href="#tab-stops-and-line-numbers">#</a></h2>
+<h3 id="tabbed-paragraphs">Tabbed Paragraphs<a class="anchor" href="#tabbed-paragraphs">#</a></h3>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># TOC-style dot leader:</span>
+tocTabs = [:tabStops = [[:pos=<span class="n">8500</span>, :align=<span class="s">"right"</span>, :leader=<span class="s">"dot"</span>]]]
+doc.<span class="f">addTabbedParagraph</span>([<span class="s">"Introduction"</span>,            <span class="s">"1"</span>], tocTabs)
+doc.<span class="f">addTabbedParagraph</span>([<span class="s">"Chapter 1 — Background"</span>,  <span class="s">"3"</span>], tocTabs)
+doc.<span class="f">addTabbedParagraph</span>([<span class="s">"Chapter 2 — Results"</span>,     <span class="s">"7"</span>], tocTabs)
+
+<span class="c"># Price list:</span>
+priceTabs = [:tabStops = [[:pos=<span class="n">8500</span>, :align=<span class="s">"right"</span>, :leader=<span class="s">"dot"</span>]]]
+doc.<span class="f">addTabbedParagraph</span>([<span class="s">"Ring Language"</span>,  <span class="s">"$0.00 (Open Source)"</span>], priceTabs)
+doc.<span class="f">addTabbedParagraph</span>([<span class="s">"DOCXLib"</span>,    <span class="s">"$0.00 (Open Source)"</span>], priceTabs)
+
+<span class="c"># Multi-column layout:</span>
+multiTabs = [:tabStops = [
+    [:pos=<span class="n">3000</span>, :align=<span class="s">"center"</span>, :leader=<span class="s">"none"</span>],
+    [:pos=<span class="n">6000</span>, :align=<span class="s">"left"</span>,   :leader=<span class="s">"none"</span>],
+    [:pos=<span class="n">9000</span>, :align=<span class="s">"right"</span>,  :leader=<span class="s">"none"</span>]
+]]
+doc.<span class="f">addTabbedParagraph</span>([<span class="s">"Name"</span>, <span class="s">"Role"</span>, <span class="s">"Score"</span>, <span class="s">"Grade"</span>], multiTabs)</code></pre></div>
+<div class="tablewrap"><table><thead><tr><th>Tab stop option</th><th>Values</th><th>Description</th></tr></thead><tbody><tr><td><code>:pos</code></td><td>Number (twips)</td><td>Distance from left margin. 1440 twips = 1 inch</td></tr><tr><td><code>:align</code></td><td><code>"left"</code> / <code>"center"</code> / <code>"right"</code> / <code>"decimal"</code></td><td>Alignment at the stop</td></tr><tr><td><code>:leader</code></td><td><code>"none"</code> / <code>"dot"</code> / <code>"hyphen"</code> / <code>"underscore"</code></td><td>Fill character between stops</td></tr></tbody></table></div>
+<h3 id="line-numbers">Line Numbers<a class="anchor" href="#line-numbers">#</a></h3>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>doc.<span class="f">enableLineNumbers</span>([
+    :start   = <span class="n">1</span>,          <span class="c"># first line number</span>
+    :<span class="k">step</span>    = <span class="n">5</span>,          <span class="c"># show number every 5 lines</span>
+    :restart = <span class="s">"newPage"</span>   <span class="c"># restart on each page</span>
+])
+
+doc.<span class="f">addParagraph</span>(<span class="s">"This paragraph shows line numbers."</span>, <span class="k">NULL</span>)
+doc.<span class="f">addParagraph</span>(<span class="s">"This one is excluded."</span>, [:suppressLineNumbers=<span class="k">true</span>])
+
+doc.<span class="f">disableLineNumbers</span>()   <span class="c"># turn off for remaining paragraphs</span></code></pre></div>
+<div class="tablewrap"><table><thead><tr><th><code>enableLineNumbers</code> option</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>:start</code></td><td>Number</td><td>First line number. Default: 1</td></tr><tr><td><code>:step</code></td><td>Number</td><td>Show number every N lines. Default: 1</td></tr><tr><td><code>:distance</code></td><td>Number</td><td>Gap from text margin in twips. Default: 360</td></tr><tr><td><code>:restart</code></td><td>String</td><td><code>"newPage"</code>, <code>"newSection"</code>, <code>"continuous"</code></td></tr></tbody></table></div>
+<div class="pager"><a href="images.html"><small>Previous</small>Images, watermarks and borders</a><a class="next" href="forms.html"><small>Next</small>Comments, forms, shapes and saving</a></div>
+<footer class="site">DOCXLib - Word documents for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

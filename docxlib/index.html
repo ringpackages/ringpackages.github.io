@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview · DOCXLib</title>
+<meta name="description" content="Generate and read Word documents in pure Ring.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">D</span>DOCXLib<small>Word documents for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html" class="cur">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="samples.html">Samples</a>
+<h4>Writer</h4>
+<a href="document.html">Document setup and text</a>
+<a href="tables.html">Tables</a>
+<a href="images.html">Images, watermarks and borders</a>
+<a href="navigation.html">Notes, links and navigation</a>
+<a href="forms.html">Comments, forms, shapes and saving</a>
+<a href="charts.html">Charts</a>
+<a href="mailmerge.html">Complete example and mail merge</a>
+<h4>Reader</h4>
+<a href="wordreader.html">WordReader</a>
+</nav>
+<main>
+<article>
+
+<h2 id="introduction">Introduction<a class="anchor" href="#introduction">#</a></h2>
+<p>DOCXLib is a <strong>pure-Ring</strong> library for generating and reading Word (<code>.docx</code>) documents.</p>
+<h2 id="features">Features<a class="anchor" href="#features">#</a></h2>
+<ul><li><strong>Zero dependencies</strong> — Pure Ring</li><li><strong>Fluent API</strong> — Every method returns <code>self</code>, enabling method chaining</li><li><strong>Rich tables</strong> — Cell merging, per-side borders, row heights, text direction, images, lists inside cells</li><li><strong>Full typography</strong> — Bold/italic/colour/font/size per run, language tags, character styles, custom paragraph styles</li><li><strong>Paragraph control</strong> — Widow/orphan control, hyphenation suppression, keep-together, contextual spacing</li><li><strong>Navigation</strong> — TOC, Table of Figures, Table of Tables, bookmarks, cross-refs</li><li><strong>Forms</strong> — Checkboxes, dropdowns, and text input content controls</li><li><strong>Shapes</strong> — Rectangle, ellipse, diamond, triangle, line (DrawingML)</li><li><strong>Themes</strong> — 8 built-in colour palettes applied to all heading levels</li><li><strong>Charts</strong> — 8 native OOXML chart types with axis formatting, data tables, and style presets</li><li><strong>Mail Merge</strong> — Template engine: <code>setMergeTemplate()</code>, <code>mergeRecord()</code>, <code>mergeAll()</code> with <code>{{FIELD}}</code> tokens</li><li><strong>Image cropping</strong> — Non-destructive <code>a:srcRect</code> crop by percentage on inline and floating images</li><li><strong>Rich notes</strong> — Footnote and endnote bodies with full per-run formatting (bold, italic, colour, size)</li><li><strong>WordReader</strong> — Parse <code>.docx</code> files — extract content and styles; full round-trip reconstruct and save </li></ul>
+<h2 id="where-to-go-next">Where to go next<a class="anchor" href="#where-to-go-next">#</a></h2>
+<ul><li><a href="getting-started.html">Getting started</a>: install and the first document.</li><li><a href="samples.html">Samples</a>: the 25 programs of the package.</li><li>The writer: <a href="document.html">Document setup and text</a>, <a href="tables.html">Tables</a>, <a href="images.html">Images, watermarks and borders</a>, <a href="navigation.html">Notes, links and navigation</a>, <a href="forms.html">Comments, forms, shapes and saving</a>, <a href="charts.html">Charts</a>, <a href="mailmerge.html">Complete example and mail merge</a>.</li><li>The reader: <a href="wordreader.html">WordReader</a>.</li></ul>
+<h2 id="license">License<a class="anchor" href="#license">#</a></h2>
+<p>MIT License.</p>
+<div class="pager"><span></span><a class="next" href="getting-started.html"><small>Next</small>Getting started</a></div>
+<footer class="site">DOCXLib - Word documents for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

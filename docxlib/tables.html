@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tables · DOCXLib</title>
+<meta name="description" content="Create tables, set options, merge cells, borders, rich cells and conditional formatting.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">D</span>DOCXLib<small>Word documents for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="samples.html">Samples</a>
+<h4>Writer</h4>
+<a href="document.html">Document setup and text</a>
+<a href="tables.html" class="cur">Tables</a>
+<a href="images.html">Images, watermarks and borders</a>
+<a href="navigation.html">Notes, links and navigation</a>
+<a href="forms.html">Comments, forms, shapes and saving</a>
+<a href="charts.html">Charts</a>
+<a href="mailmerge.html">Complete example and mail merge</a>
+<h4>Reader</h4>
+<a href="wordreader.html">WordReader</a>
+</nav>
+<main>
+<article>
+<h1>Tables</h1><p class="lead">Create tables, set options, merge cells, borders, rich cells and conditional formatting.</p>
+<h2 id="tables">Tables<a class="anchor" href="#tables">#</a></h2>
+<h3 id="table-creation-methods">Table Creation Methods<a class="anchor" href="#table-creation-methods">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Parameters</th><th>Description</th></tr></thead><tbody><tr><td><code>addTable()</code></td><td><code>data, options</code></td><td>Full-featured table with all formatting options</td></tr><tr><td><code>addSimpleTable()</code></td><td><code>data</code></td><td>Plain table with no header styling</td></tr><tr><td><code>addStyledTable()</code></td><td><code>data, headerBg, evenBg</code></td><td>Quick styled table with two colour parameters</td></tr></tbody></table></div>
+<h3 id="table-options">Table Options<a class="anchor" href="#table-options">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Option</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>:headerRow</code></td><td>true/false</td><td>First row is a header: bold, coloured background</td></tr><tr><td><code>:headerBgColor</code></td><td>String</td><td>Header row background colour hex</td></tr><tr><td><code>:headerTextColor</code></td><td>String</td><td>Header text colour. Default: <code>FFFFFF</code></td></tr><tr><td><code>:evenRowBgColor</code></td><td>String</td><td>Alternating even-row background colour</td></tr><tr><td><code>:borderStyle</code></td><td>String</td><td><code>"single"</code>, <code>"double"</code>, <code>"dashed"</code>, <code>"dotted"</code>, <code>"none"</code></td></tr><tr><td><code>:borderColor</code></td><td>String</td><td>Border colour hex. Default: <code>000000</code></td></tr><tr><td><code>:colWidths</code></td><td>List</td><td>Column widths in cm, e.g. <code>[2, 6, 3, 5.5]</code></td></tr><tr><td><code>:headerVAlign</code></td><td>String</td><td>Header vertical alignment: <code>"top"</code>, <code>"center"</code>, <code>"bottom"</code></td></tr><tr><td><code>:cellVAlign</code></td><td>String</td><td>Body cell vertical alignment</td></tr><tr><td><code>:repeatHeader</code></td><td>true/false</td><td>Repeat header row on each page when the table spans pages</td></tr><tr><td><code>:rowHeights</code></td><td>List</td><td>Per-row heights in cm — <code>0</code> means auto-size, e.g. <code>[1.5, 0, 2.0]</code></td></tr><tr><td><code>:rowHRule</code></td><td>String</td><td>Height rule for <code>:rowHeights</code>: <code>"atLeast"</code> (default) or <code>"exact"</code></td></tr><tr><td><code>:fontSize</code></td><td>Number</td><td>Font size for all cells in points</td></tr><tr><td><code>:conditionalRules</code></td><td>List</td><td>Conditional cell formatting rules (see §6.5)</td></tr></tbody></table></div>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>doc.<span class="f">addTable</span>([
+    [<span class="s">"ID"</span>, <span class="s">"Description"</span>,                  <span class="s">"Status"</span>,      <span class="s">"Owner"</span> ],
+    [<span class="s">"1"</span>,  <span class="s">"Design new dashboard"</span>,          <span class="s">"In Progress"</span>, <span class="s">"Ahmed"</span> ],
+    [<span class="s">"2"</span>,  <span class="s">"Fix login timeout on mobile"</span>,   <span class="s">"Done"</span>,        <span class="s">"Sara"</span>  ],
+    [<span class="s">"3"</span>,  <span class="s">"Write API documentation v2"</span>,    <span class="s">"Pending"</span>,     <span class="s">"Omar"</span>  ]
+], [
+    :headerRow      = <span class="k">true</span>,
+    :borderStyle    = <span class="s">"single"</span>,
+    :headerBgColor  = <span class="s">"1565C0"</span>,
+    :evenRowBgColor = <span class="s">"E3F2FD"</span>,
+    :headerVAlign   = <span class="s">"center"</span>,
+    :cellVAlign     = <span class="s">"center"</span>,
+    :colWidths      = [<span class="n">2</span>, <span class="n">6</span>, <span class="n">3</span>, <span class="n">5.5</span>]
+])
+
+<span class="c"># Per-row heights — header 1.5 cm tall, rows 2 &amp; 4 auto-height, row 3 is 2.5 cm</span>
+doc.<span class="f">addTable</span>(data, [
+    :headerRow  = <span class="k">true</span>,
+    :colWidths  = [<span class="n">5</span>, <span class="n">10</span>],
+    :rowHeights = [<span class="n">1.5</span>, <span class="n">0</span>, <span class="n">2.5</span>, <span class="n">0</span>],
+    :rowHRule   = <span class="s">"atLeast"</span>
+])</code></pre></div>
+<h3 id="rich-cell-content-wordcell">Rich Cell Content — <code>WordCell</code><a class="anchor" href="#rich-cell-content-wordcell">#</a></h3>
+<p>For cells needing mixed formatting, images, lists, or cell spanning:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Styled cell spanning 3 columns</span>
+titleCell = <span class="k">new</span> <span class="t">WordCell</span>()
+titleCell.<span class="f">setText</span>(<span class="s">"Status Report"</span>, [:bold=<span class="k">true</span>, :color=<span class="s">"1E6BB5"</span>])
+titleCell.<span class="f">setBgColor</span>(<span class="s">"DEEAF1"</span>)
+titleCell.<span class="f">setColSpan</span>(<span class="n">3</span>)
+titleCell.<span class="f">setVerticalAlign</span>(<span class="s">"center"</span>)
+
+<span class="c"># Row-spanning category cell</span>
+cat = <span class="k">new</span> <span class="t">WordCell</span>()
+cat.<span class="f">addRun</span>(<span class="s">"Electronics"</span>, [:bold=<span class="k">true</span>, :color=<span class="s">"1565C0"</span>])
+cat.<span class="f">setRowSpan</span>(<span class="n">3</span>)
+cat.<span class="f">setVerticalAlign</span>(<span class="s">"center"</span>)
+cat.<span class="f">setAlign</span>(<span class="s">"center"</span>)
+cat.<span class="f">setBgColor</span>(<span class="s">"E3F2FD"</span>)
+
+<span class="c"># Convenience function: wordCell(text, options)</span>
+hdr = wordCell(<span class="s">"Category"</span>, [:bold=<span class="k">true</span>, :color=<span class="s">"white"</span>, :bgColor=<span class="s">"37474F"</span>])</code></pre></div>
+<div class="tablewrap"><table><thead><tr><th><code>WordCell</code> method</th><th>Parameters</th><th>Description</th></tr></thead><tbody><tr><td><code>setText()</code></td><td><code>text, options</code></td><td>Set main text with formatting options</td></tr><tr><td><code>addRun()</code></td><td><code>text, options</code></td><td>Append an additional text run</td></tr><tr><td><code>addText()</code></td><td><code>text, options</code></td><td>Alias for <code>addRun()</code></td></tr><tr><td><code>addCellBulletList()</code></td><td><code>items, listId</code></td><td>Add a bullet list inside the cell</td></tr><tr><td><code>addCellNumberedList()</code></td><td><code>items, listId</code></td><td>Add a numbered list inside the cell</td></tr><tr><td><code>addCellImage()</code></td><td><code>path, widthCm, heightCm</code></td><td>Embed an image in the cell</td></tr><tr><td><code>addCellHyperlink()</code></td><td><code>text, relId</code></td><td>Add a hyperlink inside the cell</td></tr><tr><td><code>setBgColor()</code></td><td><code>color</code></td><td>Cell background colour hex</td></tr><tr><td><code>setColSpan()</code></td><td><code>n</code></td><td>Merge across n columns</td></tr><tr><td><code>setRowSpan()</code></td><td><code>n</code></td><td>Merge down n rows</td></tr><tr><td><code>setVerticalAlign()</code></td><td><code>align</code></td><td><code>"top"</code>, <code>"center"</code>, <code>"bottom"</code></td></tr><tr><td><code>setAlign()</code></td><td><code>align</code></td><td>Text alignment within the cell</td></tr><tr><td><code>setBorder()</code></td><td><code>style, color</code></td><td>All-sides border (legacy — prefer <code>setBorderSide</code>)</td></tr><tr><td><code>setBorderSide()</code></td><td><code>side, style, color, size</code></td><td>Per-side border — see §6.4</td></tr><tr><td><code>setTopBorder()</code></td><td><code>style, color, size</code></td><td>Top edge only</td></tr><tr><td><code>setBottomBorder()</code></td><td><code>style, color, size</code></td><td>Bottom edge only</td></tr><tr><td><code>setLeftBorder()</code></td><td><code>style, color, size</code></td><td>Left edge only</td></tr><tr><td><code>setRightBorder()</code></td><td><code>style, color, size</code></td><td>Right edge only</td></tr><tr><td><code>setNoBorder()</code></td><td>—</td><td>Remove all borders from this cell</td></tr><tr><td><code>setTextDir()</code></td><td><code>dir</code></td><td>Rotate cell text — see §6.4</td></tr><tr><td><code>setPadding()</code></td><td><code>top, bot, left, right</code></td><td>Cell padding in cm</td></tr><tr><td><code>setWidth()</code></td><td><code>widthCm</code></td><td>Override cell width in cm</td></tr></tbody></table></div>
+<div class="callout note"><span class="t">Note</span><p><strong>Tip:</strong> Use <code>wordCell(text, options)</code> as a shorthand to create a <code>WordCell</code> with a single text run in one line.</p></div>
+<h3 id="per-side-cell-borders-and-text-direction">Per-Side Cell Borders and Text Direction<a class="anchor" href="#per-side-cell-borders-and-text-direction">#</a></h3>
+<p><strong>Per-side borders</strong> give each cell edge an independent style, colour, and weight. This makes it easy to build accent-left sidebars, coloured header underlines, and borderless inner cells with only outer rules showing.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Left accent sidebar — only a thick teal left edge, everything else removed</span>
+sidebar = wordCell(<span class="s">"Note"</span>, [])
+sidebar.<span class="f">setLeftBorder</span>(<span class="s">"thick"</span>,  <span class="s">"1B998B"</span>, <span class="n">16</span>)
+sidebar.<span class="f">setTopBorder</span>(<span class="s">"none"</span>,    <span class="k">NULL</span>, <span class="k">NULL</span>)
+sidebar.<span class="f">setBottomBorder</span>(<span class="s">"none"</span>, <span class="k">NULL</span>, <span class="k">NULL</span>)
+sidebar.<span class="f">setRightBorder</span>(<span class="s">"none"</span>,  <span class="k">NULL</span>, <span class="k">NULL</span>)
+
+<span class="c"># Double outer box</span>
+boxed = wordCell(<span class="s">"Total"</span>, [:bold=<span class="k">true</span>])
+boxed.<span class="f">setTopBorder</span>(<span class="s">"double"</span>,    <span class="s">"000000"</span>, <span class="n">8</span>)
+boxed.<span class="f">setBottomBorder</span>(<span class="s">"double"</span>, <span class="s">"000000"</span>, <span class="n">8</span>)
+boxed.<span class="f">setLeftBorder</span>(<span class="s">"double"</span>,   <span class="s">"000000"</span>, <span class="n">8</span>)
+boxed.<span class="f">setRightBorder</span>(<span class="s">"double"</span>,  <span class="s">"000000"</span>, <span class="n">8</span>)
+
+<span class="c"># Header cell with a thick coloured bottom accent only</span>
+hdr = wordCell(<span class="s">"January"</span>, [:bold=<span class="k">true</span>, :align=<span class="s">"center"</span>])
+hdr.<span class="f">setBottomBorder</span>(<span class="s">"thick"</span>, <span class="s">"E94F37"</span>, <span class="n">12</span>)</code></pre></div>
+<p><code>setBorderSide(side, style, color, size)</code> parameter values:</p>
+<div class="tablewrap"><table><thead><tr><th>Parameter</th><th>Values</th></tr></thead><tbody><tr><td><code>side</code></td><td><code>"top"</code>, <code>"bottom"</code>, <code>"left"</code>, <code>"right"</code>, <code>"insideH"</code>, <code>"insideV"</code></td></tr><tr><td><code>style</code></td><td><code>"single"</code>, <code>"double"</code>, <code>"dashed"</code>, <code>"dotted"</code>, <code>"thick"</code>, <code>"none"</code></td></tr><tr><td><code>color</code></td><td>Hex string, or <code>NULL</code> for auto</td></tr><tr><td><code>size</code></td><td>Eighths-of-a-point: <code>4</code>=½pt, <code>8</code>=1pt, <code>16</code>=2pt, <code>24</code>=3pt — or <code>NULL</code> for default</td></tr></tbody></table></div>
+<p><strong>Text direction</strong> rotates the cell's text. Most commonly used for compact column headers in data tables where many narrow columns need rotated labels.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Text reads upward (BTL) — saves horizontal space for many columns</span>
+colHdr = wordCell(<span class="s">"January"</span>, [:bold=<span class="k">true</span>, :align=<span class="s">"center"</span>])
+colHdr.<span class="f">setTextDir</span>(<span class="s">"btLr"</span>)
+
+<span class="c"># Text reads downward (TBR)</span>
+colHdr2 = wordCell(<span class="s">"Q1 Target"</span>, [:bold=<span class="k">true</span>])
+colHdr2.<span class="f">setTextDir</span>(<span class="s">"tbRl"</span>)</code></pre></div>
+<div class="tablewrap"><table><thead><tr><th><code>setTextDir</code> value</th><th>Description</th></tr></thead><tbody><tr><td><code>"btLr"</code></td><td>Bottom-to-top: text rotated 90° CCW (reads upward)</td></tr><tr><td><code>"tbRl"</code></td><td>Top-to-bottom: text rotated 90° CW (reads downward)</td></tr><tr><td><code>"lrTb"</code></td><td>Normal horizontal (default — also clears a previous direction)</td></tr></tbody></table></div>
+<h3 id="conditional-table-formatting">Conditional Table Formatting<a class="anchor" href="#conditional-table-formatting">#</a></h3>
+<p>Conditional rules apply per-cell background colour, text colour, and bold weight based on the cell's value. Rules are evaluated in order; a later rule overrides an earlier one for the same cell. The header row is never subject to conditional formatting.</p>
+<p>Pass rules via the <code>:conditionalRules</code> option in <code>addTable()</code>:</p>
+<div class="tablewrap"><table><thead><tr><th>Rule key</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>:col</code></td><td>Number</td><td>1-based column index to test; <code>0</code> = test all columns</td></tr><tr><td><code>:condition</code></td><td>String</td><td><code>"lt"</code>, <code>"lte"</code>, <code>"gt"</code>, <code>"gte"</code>, <code>"eq"</code>, <code>"neq"</code>, <code>"between"</code>, <code>"contains"</code></td></tr><tr><td><code>:value</code></td><td>Number / String</td><td>Threshold or comparison value</td></tr><tr><td><code>:value2</code></td><td>Number</td><td>Upper bound for <code>"between"</code></td></tr><tr><td><code>:bgColor</code></td><td>String</td><td>Background colour hex applied when rule matches</td></tr><tr><td><code>:textColor</code></td><td>String</td><td>Text colour hex applied when rule matches (optional)</td></tr><tr><td><code>:bold</code></td><td>true/false</td><td>Bold weight applied when rule matches (optional)</td></tr></tbody></table></div>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>doc.<span class="f">addTable</span>(data, [
+    :headerRow   = <span class="k">true</span>,
+    :borderStyle = <span class="s">"single"</span>,
+    :colWidths   = [<span class="n">4</span>, <span class="n">3</span>, <span class="n">3</span>],
+    :conditionalRules = [
+        <span class="c"># Column 2 negative values → red background</span>
+        [:col=<span class="n">2</span>, :condition=<span class="s">"lt"</span>,       :value=<span class="n">0</span>,    :bgColor=<span class="s">"FDECEA"</span>, :textColor=<span class="s">"C00000"</span>],
+        <span class="c"># Column 2 high values → green background</span>
+        [:col=<span class="n">2</span>, :condition=<span class="s">"gte"</span>,      :value=<span class="n">90</span>,   :bgColor=<span class="s">"E2EFDA"</span>, :textColor=<span class="s">"375623"</span>],
+        <span class="c"># Any column containing "FAIL" → yellow + bold</span>
+        [:col=<span class="n">0</span>, :condition=<span class="s">"contains"</span>, :value=<span class="s">"FAIL"</span>, :bgColor=<span class="s">"FFF2CC"</span>, :bold=<span class="k">true</span>]
+    ]
+])</code></pre></div>
+<div class="pager"><a href="document.html"><small>Previous</small>Document setup and text</a><a class="next" href="images.html"><small>Next</small>Images, watermarks and borders</a></div>
+<footer class="site">DOCXLib - Word documents for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

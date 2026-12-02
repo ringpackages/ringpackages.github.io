@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Complete example and mail merge · DOCXLib</title>
+<meta name="description" content="A complete document, and the mail merge template engine.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">D</span>DOCXLib<small>Word documents for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="samples.html">Samples</a>
+<h4>Writer</h4>
+<a href="document.html">Document setup and text</a>
+<a href="tables.html">Tables</a>
+<a href="images.html">Images, watermarks and borders</a>
+<a href="navigation.html">Notes, links and navigation</a>
+<a href="forms.html">Comments, forms, shapes and saving</a>
+<a href="charts.html">Charts</a>
+<a href="mailmerge.html" class="cur">Complete example and mail merge</a>
+<h4>Reader</h4>
+<a href="wordreader.html">WordReader</a>
+</nav>
+<main>
+<article>
+<h1>Complete example and mail merge</h1><p class="lead">A complete document, and the mail merge template engine.</p>
+<h2 id="complete-example">Complete Example<a class="anchor" href="#complete-example">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"docxlib.ring"</span>
+
+doc = <span class="k">new</span> <span class="t">WordWriter</span>()
+doc.<span class="f">setTitle</span>(<span class="s">"Ring Language Performance Study"</span>)
+doc.<span class="f">setAuthor</span>(<span class="s">"Mahmoud"</span>)
+doc.<span class="f">setPageSize</span>(<span class="s">"a4"</span>)
+doc.<span class="f">setTheme</span>(<span class="s">"Blue"</span>)
+
+<span class="c"># Header / footer</span>
+doc.<span class="f">setFirstPageDifferent</span>(<span class="k">true</span>)
+doc.<span class="f">setFirstPageHeader</span>(<span class="s">""</span>)          <span class="c"># blank on cover</span>
+doc.<span class="f">setHeader</span>(<span class="s">"Ring Language Performance Study"</span>)
+doc.<span class="f">showPageNumbers</span>(<span class="s">"right"</span>)
+
+<span class="c"># Cover page</span>
+doc.<span class="f">addTitle</span>(<span class="s">"Ring Language Performance Study"</span>)
+doc.<span class="f">addSubtitle</span>(<span class="s">"A Comparative Analysis — v1.11.0 Edition"</span>)
+doc.<span class="f">addPageBreak</span>()
+
+<span class="c"># Front matter</span>
+doc.<span class="f">addTableOfContents</span>(<span class="s">"Table of Contents"</span>)
+doc.<span class="f">addTableOfFigures</span>(<span class="s">"List of Figures"</span>)
+doc.<span class="f">addTableOfTables</span>(<span class="s">"List of Tables"</span>)
+doc.<span class="f">addPageBreak</span>()
+
+<span class="c"># Chapter 1</span>
+doc.<span class="f">addHeading</span>(<span class="s">"1. Introduction"</span>, <span class="n">1</span>)
+doc.<span class="f">addParagraph</span>(<span class="s">"Ring is a multi-paradigm language designed for application development."</span>, <span class="k">NULL</span>)
+doc.<span class="f">addFootnote</span>(<span class="s">"See ring-lang.github.io"</span>, <span class="s">"Ring official website."</span>, <span class="k">NULL</span>)
+doc.<span class="f">addParagraph</span>(<span class="s">""</span>, <span class="k">NULL</span>)
+
+doc.<span class="f">addHeading</span>(<span class="s">"1.1 Methodology"</span>, <span class="n">2</span>)
+doc.<span class="f">addBulletList</span>([<span class="s">"Benchmark suite"</span>, <span class="s">"Reference VM"</span>, <span class="s">"Metrics collected"</span>])
+doc.<span class="f">addParagraph</span>(<span class="s">""</span>, <span class="k">NULL</span>)
+
+<span class="c"># Image + caption</span>
+doc.<span class="f">addImageCentered</span>(<span class="s">"chart.png"</span>, <span class="n">12</span>, <span class="n">7</span>)
+doc.<span class="f">addFigureCaption</span>(<span class="s">"Benchmark results across five test configurations"</span>)
+doc.<span class="f">addParagraph</span>(<span class="s">""</span>, <span class="k">NULL</span>)
+
+<span class="c"># Table + caption</span>
+doc.<span class="f">addTableCaption</span>(<span class="s">"Raw timing data in milliseconds"</span>)
+doc.<span class="f">addTable</span>([
+    [<span class="s">"Test Case"</span>,  <span class="s">"Ring"</span>, <span class="s">"Lang2"</span>, <span class="s">"Lang3"</span>],
+    [<span class="s">"Fibonacci"</span>,  <span class="s">"42"</span>,   <span class="s">"180"</span>,    <span class="s">"95"</span>     ],
+    [<span class="s">"Sort 10k"</span>,   <span class="s">"18"</span>,   <span class="s">"72"</span>,     <span class="s">"38"</span>     ],
+    [<span class="s">"File I/O"</span>,   <span class="s">"55"</span>,   <span class="s">"140"</span>,    <span class="s">"60"</span>     ]
+], [
+    :headerRow      = <span class="k">true</span>,
+    :borderStyle    = <span class="s">"single"</span>,
+    :headerBgColor  = <span class="s">"1E6BB5"</span>,
+    :evenRowBgColor = <span class="s">"DEEAF1"</span>
+])
+
+doc.<span class="f">save</span>(<span class="s">"report.docx"</span>)</code></pre></div>
+<h2 id="mail-merge-template-engine">Mail Merge Template Engine<a class="anchor" href="#mail-merge-template-engine">#</a></h2>
+<p>A full template-based mail merge engine. Define a template once with <code>setMergeTemplate()</code>, then call <code>mergeRecord()</code> or <code>mergeAll()</code> to produce personalised documents for any number of records.</p>
+<h3 id="api">API<a class="anchor" href="#api">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>setMergeTemplate(template)</code></td><td>Register a template definition (list of items)</td></tr><tr><td><code>clearMergeTemplate()</code></td><td>Remove the registered template</td></tr><tr><td><code>mergeRecord(data)</code></td><td>Render the template once, substituting <code>data</code> into all <code>{{FIELD}}</code> tokens</td></tr><tr><td><code>mergeAll(dataList, sep)</code></td><td>Render for every record in <code>dataList</code>; insert separator between records</td></tr></tbody></table></div>
+<p><strong><code>mergeAll</code> separator values:</strong> <code>"pagebreak"</code> (default) · <code>"emptyline"</code> · <code>"line"</code> · <code>"none"</code></p>
+<h3 id="template-item-types">Template Item Types<a class="anchor" href="#template-item-types">#</a></h3>
+<p>A template is a Ring list. Each item is either a plain string or an associative list:</p>
+<div class="tablewrap"><table><thead><tr><th>Item type</th><th>Description</th></tr></thead><tbody><tr><td><code>"Dear {{FirstName}},"</code></td><td>Plain string — rendered as a paragraph; <code>{{FIELD}}</code> tokens filled</td></tr><tr><td><code>[:type="heading", :level=N, :text="{{Field}} Report"]</code></td><td>Heading at level 1–6</td></tr><tr><td><code>[:type="paragraph", :text="...", :options=[...]]</code></td><td>Paragraph with full formatting options</td></tr><tr><td><code>[:type="table", :data=[...], :options=[...]]</code></td><td>Table — <code>{{FIELD}}</code> tokens in cells are filled</td></tr><tr><td><code>[:type="pagebreak"]</code></td><td>Page break</td></tr><tr><td><code>[:type="emptyline"]</code></td><td>Empty paragraph</td></tr></tbody></table></div>
+<p><code>{{FIELD}}</code> tokens work in all text fields including table cells. Unknown fields are left as-is.</p>
+<h3 id="data-record-format">Data Record Format<a class="anchor" href="#data-record-format">#</a></h3>
+<p>A data record is a Ring associative list:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>data = [
+    :FirstName = <span class="s">"Alice"</span>,
+    :LastName  = <span class="s">"Smith"</span>,
+    :Score     = <span class="s">"94"</span>
+]</code></pre></div>
+<p><code>mergeAll()</code> takes a list of such records:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>dataList = [
+    [:Name = <span class="s">"Alice"</span>, :Score = <span class="s">"94"</span>],
+    [:Name = <span class="s">"Bob"</span>,   :Score = <span class="s">"78"</span>]
+]</code></pre></div>
+<h3 id="code-examples">Code Examples<a class="anchor" href="#code-examples">#</a></h3>
+<p><strong>Simple letter — three recipients, page break between each:</strong></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>doc.<span class="f">setMergeTemplate</span>([
+    [:type = <span class="s">"paragraph"</span>, :text = <span class="s">"{{Date}}"</span>, :options = [:align = <span class="s">"right"</span>]],
+    [:type = <span class="s">"emptyline"</span>],
+    <span class="s">"Dear {{Salutation}} {{LastName}},"</span>,
+    [:type = <span class="s">"emptyline"</span>],
+    [:type = <span class="s">"paragraph"</span>,
+     :text = <span class="s">"Your application to {{ProgramName}} has been accepted. "</span> +
+             <span class="s">"Your enrolment number is {{EnrolmentNumber}}."</span>],
+    [:type = <span class="s">"emptyline"</span>],
+    [:type = <span class="s">"paragraph"</span>, :text = <span class="s">"Yours sincerely,"</span>],
+    [:type = <span class="s">"paragraph"</span>, :text = <span class="s">"Mahmoud"</span>, :options = [:bold = <span class="k">true</span>]]
+])
+
+recipients = [
+    [:Date = <span class="s">"1 March 2026"</span>, :Salutation = <span class="s">"Ms"</span>, :LastName = <span class="s">"Benali"</span>,
+     :ProgramName = <span class="s">"Ring MSc"</span>, :EnrolmentNumber = <span class="s">"MSC-2026-001"</span>],
+    [:Date = <span class="s">"1 March 2026"</span>, :Salutation = <span class="s">"Mr"</span>, :LastName = <span class="s">"Mendes"</span>,
+     :ProgramName = <span class="s">"Ring MSc"</span>, :EnrolmentNumber = <span class="s">"MSC-2026-002"</span>]
+]
+
+doc.<span class="f">mergeAll</span>(recipients, <span class="s">"pagebreak"</span>)
+doc.<span class="f">clearMergeTemplate</span>()</code></pre></div>
+<p><strong>Invoice template with an embedded table:</strong></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>doc.<span class="f">setMergeTemplate</span>([
+    [:type = <span class="s">"heading"</span>, :level = <span class="n">1</span>, :text = <span class="s">"INVOICE #{{InvoiceNum}}"</span>],
+    [:type = <span class="s">"table"</span>,
+     :data = [
+         [<span class="s">"Bill To"</span>,  <span class="s">"{{ClientName}}"</span>,  <span class="s">"Date"</span>,    <span class="s">"{{InvoiceDate}}"</span>],
+         [<span class="s">"Address"</span>,  <span class="s">"{{Address}}"</span>,     <span class="s">"Due"</span>,     <span class="s">"{{DueDate}}"</span>]
+     ],
+     :options = [:borderStyle = <span class="s">"single"</span>, :colWidths = [<span class="n">3.5</span>, <span class="n">5.0</span>, <span class="n">2.5</span>, <span class="n">5.0</span>]]],
+    [:type = <span class="s">"emptyline"</span>],
+    [:type = <span class="s">"paragraph"</span>,
+     :text = <span class="s">"Total Due: {{Total}}"</span>, :options = [:bold = <span class="k">true</span>, :align = <span class="s">"right"</span>]]
+])
+
+doc.<span class="f">mergeAll</span>(invoices, <span class="s">"pagebreak"</span>)</code></pre></div>
+<div class="pager"><a href="charts.html"><small>Previous</small>Charts</a><a class="next" href="wordreader.html"><small>Next</small>WordReader</a></div>
+<footer class="site">DOCXLib - Word documents for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

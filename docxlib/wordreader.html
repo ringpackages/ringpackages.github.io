@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WordReader · DOCXLib</title>
+<meta name="description" content="Read .docx files: content, styles, tables, images, layout, and rebuild a document with toWriter().">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">D</span>DOCXLib<small>Word documents for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="samples.html">Samples</a>
+<h4>Writer</h4>
+<a href="document.html">Document setup and text</a>
+<a href="tables.html">Tables</a>
+<a href="images.html">Images, watermarks and borders</a>
+<a href="navigation.html">Notes, links and navigation</a>
+<a href="forms.html">Comments, forms, shapes and saving</a>
+<a href="charts.html">Charts</a>
+<a href="mailmerge.html">Complete example and mail merge</a>
+<h4>Reader</h4>
+<a href="wordreader.html" class="cur">WordReader</a>
+</nav>
+<main>
+<article>
+<h1>WordReader</h1><p class="lead">Read .docx files: content, styles, tables, images, layout, and rebuild a document with toWriter().</p>
+<h2 id="introduction-to-wordreader">Introduction to WordReader<a class="anchor" href="#introduction-to-wordreader">#</a></h2>
+<p><code>WordReader</code> (<code>docxlib.ring</code>) parses <code>.docx</code> files and provides:</p>
+<ol><li><strong>Structured access</strong> to the document content as Ring lists</li><li><strong>Semantic query methods</strong> — <code>getHeadings()</code>, <code>getTables()</code>, <code>getSectionLayouts()</code>, etc.</li><li><strong>Full round-trip</strong> — <code>toWriter()</code> converts the parsed document back into a <code>WordWriter</code> that you can modify and re-save</li></ol>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"docxlib.ring"</span>
+
+reader = <span class="k">new</span> <span class="t">WordReader</span>(<span class="s">"report.docx"</span>)
+reader.<span class="f">loadDocx</span>()
+
+? reader.<span class="f">summary</span>()
+
+headings = reader.<span class="f">getHeadings</span>()
+<span class="k">for</span> h <span class="k">in</span> headings
+    ? string(h[:level]) + <span class="s">": "</span> + h[:text]
+<span class="k">next</span>
+
+reader.<span class="f">save</span>(<span class="s">"report_copy.docx"</span>)
+reader.<span class="f">cleanup</span>()</code></pre></div>
+<h2 id="loading-and-saving">Loading and Saving<a class="anchor" href="#loading-and-saving">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Parameters</th><th>Description</th></tr></thead><tbody><tr><td><code>new WordReader(filePath)</code></td><td><code>filePath : String</code></td><td>Constructor — sets the source <code>.docx</code> path</td></tr><tr><td><code>loadDocx()</code></td><td>—</td><td>Unzip and parse the document. Call once after construction</td></tr><tr><td><code>save(outputPath)</code></td><td><code>outputPath : String</code></td><td>Round-trip: parse → reconstruct → write</td></tr><tr><td><code>cleanup()</code></td><td>—</td><td>Delete the temporary extraction folder</td></tr><tr><td><code>toWriter()</code></td><td>—</td><td>Return a populated <code>WordWriter</code> from the parsed content</td></tr></tbody></table></div>
+<div class="callout note"><span class="t">Note</span><p><code>loadDocx()</code> resets all internal state each call, so one <code>WordReader</code> instance can be reused across multiple files.</p></div>
+<h2 id="document-properties">Document Properties<a class="anchor" href="#document-properties">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Returns</th><th>Description</th></tr></thead><tbody><tr><td><code>getFilePath()</code></td><td>String</td><td>Source file path</td></tr><tr><td><code>getTitle()</code></td><td>String</td><td>Document title from core.xml</td></tr><tr><td><code>getAuthor()</code></td><td>String</td><td>Document author</td></tr><tr><td><code>getDefaultFont()</code></td><td>String</td><td>Body font name</td></tr><tr><td><code>getDefaultFontSize()</code></td><td>Number</td><td>Body font size in points</td></tr><tr><td><code>getPageWidthCm()</code></td><td>Number</td><td>Page width in cm</td></tr><tr><td><code>getPageHeightCm()</code></td><td>Number</td><td>Page height in cm</td></tr><tr><td><code>getMarginTopCm()</code></td><td>Number</td><td>Top margin in cm</td></tr><tr><td><code>getMarginBottomCm()</code></td><td>Number</td><td>Bottom margin in cm</td></tr><tr><td><code>getMarginLeftCm()</code></td><td>Number</td><td>Left margin in cm</td></tr><tr><td><code>getMarginRightCm()</code></td><td>Number</td><td>Right margin in cm</td></tr><tr><td><code>getOrientation()</code></td><td>String</td><td><code>"portrait"</code> or <code>"landscape"</code></td></tr><tr><td><code>getHeaderText()</code></td><td>String</td><td>Default header text</td></tr><tr><td><code>getFooterText()</code></td><td>String</td><td>Default footer text</td></tr><tr><td><code>getEvenPageHeaderText()</code></td><td>String</td><td>Even-page header</td></tr><tr><td><code>getEvenPageFooterText()</code></td><td>String</td><td>Even-page footer</td></tr><tr><td><code>getFirstPageHeaderText()</code></td><td>String</td><td>First-page header</td></tr><tr><td><code>getFirstPageFooterText()</code></td><td>String</td><td>First-page footer</td></tr><tr><td><code>hasEvenAndOddHeaders()</code></td><td>Bool</td><td>Even/odd header mode enabled</td></tr><tr><td><code>hasFirstPageDifferent()</code></td><td>Bool</td><td>First-page-different mode enabled</td></tr><tr><td><code>hasPageBorder()</code></td><td>Bool</td><td>Page border present</td></tr><tr><td><code>getPageBorderStyle()</code></td><td>String</td><td>Page border style</td></tr><tr><td><code>getPageBorderColor()</code></td><td>String</td><td>Page border colour hex</td></tr><tr><td><code>getPageBorderSizePt()</code></td><td>Number</td><td>Page border width in points</td></tr><tr><td><code>getPageBgColor()</code></td><td>String</td><td>Page background colour hex</td></tr><tr><td><code>hasPageBackground()</code></td><td>Bool</td><td>Solid page background present</td></tr><tr><td><code>getColumnCount()</code></td><td>Number</td><td>Number of columns in the document</td></tr><tr><td><code>getColumnSpaceCm()</code></td><td>Number</td><td>Column gap in cm</td></tr><tr><td><code>getTOCTitle()</code></td><td>String</td><td>Table of contents title</td></tr><tr><td><code>hasTOC()</code></td><td>Bool</td><td>TOC field present</td></tr><tr><td><code>hasWatermark()</code></td><td>Bool</td><td>Text watermark present</td></tr><tr><td><code>getWatermarkText()</code></td><td>String</td><td>Watermark text</td></tr><tr><td><code>getWatermarkOptions()</code></td><td>List</td><td>Watermark properties</td></tr><tr><td><code>isDocumentRTL()</code></td><td>Bool</td><td>Document-wide RTL enabled</td></tr><tr><td><code>hasPageNumbers()</code></td><td>Bool</td><td>Page number field present</td></tr><tr><td><code>getPageNumberAlign()</code></td><td>String</td><td>Page number alignment</td></tr><tr><td><code>getCustomProperties()</code></td><td>List</td><td>All custom document properties</td></tr><tr><td><code>getCustomProperty(name)</code></td><td>String</td><td>A single custom property by name</td></tr></tbody></table></div>
+<h2 id="content-query-methods">Content Query Methods<a class="anchor" href="#content-query-methods">#</a></h2>
+<h3 id="summary-and-block-listing">Summary and Block Listing<a class="anchor" href="#summary-and-block-listing">#</a></h3>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>? reader.<span class="f">summary</span>()        <span class="c"># human-readable content overview</span>
+reader.<span class="f">listBlocks</span>()       <span class="c"># numbered block list with type + preview</span>
+blocks = reader.<span class="f">getBlocks</span>()  <span class="c"># raw list of all parsed blocks</span></code></pre></div>
+<h3 id="paragraphs-and-runs">Paragraphs and Runs<a class="anchor" href="#paragraphs-and-runs">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Returns</th><th>Description</th></tr></thead><tbody><tr><td><code>getHeadings()</code></td><td>List of <code>[:level, :text, :style]</code></td><td>All heading blocks (levels 1–6)</td></tr><tr><td><code>getParagraphs()</code></td><td>List of paragraph blocks</td><td>All body paragraphs with formatting</td></tr><tr><td><code>getRTLParagraphs()</code></td><td>List</td><td>Right-to-left paragraphs</td></tr><tr><td><code>getCommentedParagraphs()</code></td><td>List of <code>[:text, :commentText, :commentAuthor]</code></td><td>Paragraphs with attached comments</td></tr><tr><td><code>getKeepNextParagraphs()</code></td><td>List</td><td>Paragraphs with keep-with-next set</td></tr><tr><td><code>getPageBreakBeforeParagraphs()</code></td><td>List</td><td>Paragraphs preceded by a page break</td></tr><tr><td><code>getBorderedParagraphs()</code></td><td>List</td><td>Paragraphs with a border box</td></tr><tr><td><code>getNamedStyleParagraphs(name)</code></td><td>List</td><td>Paragraphs using a specific named paragraph style</td></tr><tr><td><code>getOutlinedParagraphs()</code></td><td>List</td><td>Paragraphs with an explicit outline level</td></tr><tr><td><code>getNumberedHeadings()</code></td><td>List</td><td>Headings that are part of a numbered list</td></tr><tr><td><code>getTabbedParagraphs()</code></td><td>List</td><td>Paragraphs containing tab characters</td></tr><tr><td><code>getHiddenRuns()</code></td><td>List of <code>[:text]</code></td><td>Runs with <code>vanish</code> (hidden text)</td></tr><tr><td><code>getCapsRuns()</code></td><td>List of <code>[:text, :type]</code></td><td>Runs with allCaps or smallCaps</td></tr><tr><td><code>getDStrikeRuns()</code></td><td>List of <code>[:text]</code></td><td>Runs with double-strikethrough</td></tr><tr><td><code>getRunBorderRuns()</code></td><td>List</td><td>Runs with a character-level border</td></tr><tr><td><code>getRunLanguages()</code></td><td>List of <code>[:lang, :text]</code></td><td>Runs with explicit language tags</td></tr><tr><td><code>getCharStyleRuns()</code></td><td>List of <code>[:styleName, :text]</code></td><td>Runs referencing a named character style</td></tr><tr><td><code>getCharStyles()</code></td><td>List</td><td>All character style names found in the document</td></tr><tr><td><code>getTextBoxes()</code></td><td>List of <code>[:text]</code></td><td>Floating text box content</td></tr></tbody></table></div>
+<h3 id="lists-hyperlinks-captions-bookmarks">Lists, Hyperlinks, Captions, Bookmarks<a class="anchor" href="#lists-hyperlinks-captions-bookmarks">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Returns</th><th>Description</th></tr></thead><tbody><tr><td><code>getListItems()</code></td><td>List of <code>[:text, :level, :isBullet]</code></td><td>All list items with nesting level</td></tr><tr><td><code>getListRestartPoints()</code></td><td>List</td><td>List items where numbering restarts</td></tr><tr><td><code>getHyperlinks()</code></td><td>List of <code>[:text, :url]</code></td><td>All external hyperlinks</td></tr><tr><td><code>getCaptions()</code></td><td>List of <code>[:text, :label, :seqNum]</code></td><td>SEQ figure/table captions</td></tr><tr><td><code>getBookmarks()</code></td><td>List of <code>[:name, :text]</code></td><td>Named bookmark anchors</td></tr></tbody></table></div>
+<h3 id="footnotes-and-endnotes">Footnotes and Endnotes<a class="anchor" href="#footnotes-and-endnotes">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Returns</th><th>Description</th></tr></thead><tbody><tr><td><code>getFootnotes()</code></td><td>List of note blocks</td><td>All footnotes</td></tr><tr><td><code>getEndnotes()</code></td><td>List of note blocks</td><td>All endnotes</td></tr></tbody></table></div>
+<p>Each note block contains:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>block[:id]       — note reference number
+block[:refText]  — anchor text in the document body
+block[:noteText] — plain concatenated note body text
+block[:runs]     — list of formatted runs, each: [:text, :bold, :italic,
+                    :underline, :color, :font, :size]</code></pre></div>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>footnotes = reader.<span class="f">getFootnotes</span>()
+<span class="k">for</span> fn <span class="k">in</span> footnotes
+    ? <span class="s">"Note "</span> + fn[:id] + <span class="s">": "</span> + fn[:noteText]
+    <span class="k">for</span> r <span class="k">in</span> fn[:runs]
+        <span class="k">if</span> r[:bold] = <span class="k">true</span>  ? <span class="s">"  BOLD: "</span> + r[:text]  <span class="k">ok</span>
+    <span class="k">next</span>
+<span class="k">next</span></code></pre></div>
+<h3 id="comments-fields-charts">Comments, Fields, Charts<a class="anchor" href="#comments-fields-charts">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Returns</th><th>Description</th></tr></thead><tbody><tr><td><code>getComments()</code></td><td>List of <code>[:id, :text, :author]</code></td><td>All comment entries</td></tr><tr><td><code>getMergeFields()</code></td><td>List of <code>[:name]</code></td><td>All MERGEFIELD entries</td></tr><tr><td><code>getMergeFieldNames()</code></td><td>List of Strings</td><td>MERGEFIELD names as a flat list</td></tr><tr><td><code>getFields()</code></td><td>List of <code>[:fieldType, :fieldResult]</code></td><td>All Word fields (DATE, PAGE, TOC, SEQ, …)</td></tr><tr><td><code>getCharts()</code></td><td>List of <code>[:type, :title, :widthCm, :heightCm]</code></td><td>Embedded chart metadata</td></tr><tr><td><code>getChartData()</code></td><td>List with full series data</td><td>Charts with categories and series values</td></tr></tbody></table></div>
+<h3 id="form-fields">Form Fields<a class="anchor" href="#form-fields">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Returns</th><th>Description</th></tr></thead><tbody><tr><td><code>getFormFields()</code></td><td>List</td><td>All form fields (any type)</td></tr><tr><td><code>getCheckboxes()</code></td><td>List of <code>[:label, :checked]</code></td><td>Checkbox controls</td></tr><tr><td><code>getDropdowns()</code></td><td>List of <code>[:label, :choices, :default]</code></td><td>Dropdown controls</td></tr><tr><td><code>getTextInputs()</code></td><td>List of <code>[:label, :value]</code></td><td>Text input controls</td></tr></tbody></table></div>
+<h2 id="table-query-methods">Table Query Methods<a class="anchor" href="#table-query-methods">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Returns</th><th>Description</th></tr></thead><tbody><tr><td><code>getTables()</code></td><td>List of table blocks</td><td>All tables with full row/cell data</td></tr><tr><td><code>getTableLayouts()</code></td><td>List of layout summaries</td><td>Dimension and style summary per table</td></tr><tr><td><code>getTableStyle(blockIndex)</code></td><td>List</td><td>Style info for a specific table</td></tr><tr><td><code>getTableRowProperties()</code></td><td>List</td><td>Row heights and header-repeat flags</td></tr><tr><td><code>getNestedTables()</code></td><td>List</td><td>Tables nested inside cell content</td></tr><tr><td><code>getCellsWithBorders()</code></td><td>List</td><td>Cells with explicit border overrides</td></tr><tr><td><code>getCellsWithPadding()</code></td><td>List</td><td>Cells with custom padding</td></tr></tbody></table></div>
+<p><strong>Table block structure:</strong></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>block[:rows]        — list of rows; each row is a list of cell dicts
+block[:colWidths]   — column widths in twips
+block[:rowHeights]  — per-row heights in twips (0 = auto)
+block[:rowHRules]   — per-row height rule strings ("atLeast" / "exact")
+block[:rowIsHeader] — per-row boolean (tblHeader repeat flag)
+block[:borderStyle] — table-level border style
+block[:headerBg]    — header background colour hex
+block[:evenRowBg]   — even-row stripe colour</code></pre></div>
+<p><strong>Cell dict structure:</strong></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>cell[:text]         — concatenated plain text
+cell[:runs]         — list of runs: [:text, :bold, :italic, :color, :font,
+                       :size, :lang, :styleName]
+cell[:bgColor]      — background colour hex
+cell[:align]        — text alignment
+cell[:vAlign]       — vertical alignment
+cell[:colspan]      — column span count
+cell[:rowspan]      — row span count
+cell[:borderStyle]  — legacy all-sides border style
+cell[:borderSides]  — list of per-side entries: [:side, :style, :color, :size]
+cell[:textDir]      — "btLr", "tbRl", or "" (normal)
+cell[:padTop/Bottom/Left/Right] — padding in twips</code></pre></div>
+<h2 id="image-query-methods">Image Query Methods<a class="anchor" href="#image-query-methods">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Returns</th><th>Description</th></tr></thead><tbody><tr><td><code>getImages()</code></td><td>List of image blocks</td><td>All inline and floating images</td></tr><tr><td><code>getImagesWithAlt()</code></td><td>List of <code>[:path, :altText, :widthCm, :heightCm]</code></td><td>Images with alt text</td></tr><tr><td><code>getFloatingImages()</code></td><td>List</td><td>Floating images with position and wrap data</td></tr><tr><td><code>getFloatingImageWrapTypes()</code></td><td>List of <code>[:wrapType, :wrapSide]</code></td><td>Wrap type summary</td></tr><tr><td><code>getLandscapeSections()</code></td><td>List</td><td>Sections using landscape orientation</td></tr></tbody></table></div>
+<p>Image blocks include crop data when present:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>block[:widthCm]   — display width in cm
+block[:heightCm]  — display height in cm
+block[:floating]  — true for floating images
+block[:altText]   — accessibility description
+block[:cropL]     — left crop in percent
+block[:cropR]     — right crop in percent
+block[:cropT]     — top crop in percent
+block[:cropB]     — bottom crop in percent</code></pre></div>
+<h2 id="section-and-layout-queries">Section and Layout Queries<a class="anchor" href="#section-and-layout-queries">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Returns</th><th>Description</th></tr></thead><tbody><tr><td><code>getSectionLayouts()</code></td><td>List</td><td>Per-section column, header/footer info</td></tr><tr><td><code>getSectionBreaks()</code></td><td>List</td><td>Section break points with type and column settings</td></tr><tr><td><code>getSectionHeaders()</code></td><td>List</td><td>Section-level header/footer text</td></tr></tbody></table></div>
+<p><code>getSectionLayouts()</code> entry structure:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>item[:breakType]     — "nextPage", "continuous", "evenPage", "oddPage"
+item[:numColumns]    — column count in this section
+item[:columnSpaceCm] — column gap in cm
+item[:sectHeader]    — section-specific header text
+item[:sectFooter]    — section-specific footer text</code></pre></div>
+<p><code>getSectionBreaks()</code> entry structure:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>item[:breakType]     — break type string
+item[:numColumns]    — column count after the break
+item[:columnSpaceCm] — column spacing in cm</code></pre></div>
+<h2 id="round-trip-towriter">Round-Trip: <code>toWriter()</code><a class="anchor" href="#round-trip-towriter">#</a></h2>
+<p><code>toWriter()</code> rebuilds the entire parsed document as a <code>WordWriter</code> instance. You can then add new content, modify page settings, or just call <code>save()</code> to produce a clean copy.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>reader = <span class="k">new</span> <span class="t">WordReader</span>(<span class="s">"template.docx"</span>)
+reader.<span class="f">loadDocx</span>()
+
+writer = reader.<span class="f">toWriter</span>()
+
+<span class="c"># Append new content</span>
+writer.<span class="f">addPageBreak</span>()
+writer.<span class="f">addHeading</span>(<span class="s">"Appendix"</span>, <span class="n">1</span>)
+writer.<span class="f">addParagraph</span>(<span class="s">"Content appended after round-trip reconstruction."</span>, [])
+
+writer.<span class="f">save</span>(<span class="s">"extended_output.docx"</span>)
+reader.<span class="f">cleanup</span>()</code></pre></div>
+<p><strong>Round-trip fidelity table:</strong></p>
+<div class="tablewrap"><table><thead><tr><th>Element</th><th>Preserved</th></tr></thead><tbody><tr><td>Paragraphs</td><td>Text, bold/italic/underline/strike, colour, font, size, alignment, indent, spacing</td></tr><tr><td>Run properties</td><td>Language (<code>:lang</code>), character style (<code>:charStyle</code>), superscript/subscript</td></tr><tr><td>Headings 1–6</td><td>Level and text</td></tr><tr><td>Lists</td><td>Bullet and numbered, nesting levels, restart points</td></tr><tr><td>Tables</td><td>All cells, merges, bg colours, per-side borders, row heights, text direction</td></tr><tr><td>Images</td><td>Inline and floating, dimensions, wrap type, alt text, crop percentages</td></tr><tr><td>Footnotes</td><td>Full run-level formatting (bold, italic, colour, size per run)</td></tr><tr><td>Endnotes</td><td>Full run-level formatting</td></tr><tr><td>Hyperlinks</td><td>URL and display text</td></tr><tr><td>Bookmarks</td><td>Name and position</td></tr><tr><td>Section breaks</td><td>Break type, column count, column spacing</td></tr><tr><td>Page properties</td><td>Size, margins, orientation, background, page border</td></tr><tr><td>Headers/Footers</td><td>Default, first-page, even-page</td></tr><tr><td>Paragraph control</td><td>keepNext, keepLines, <code>widowControl=false</code>, <code>noHyphenate=true</code></td></tr><tr><td>Comments</td><td>Text and author</td></tr><tr><td>Fields</td><td>DATE, PAGE, TOC, SEQ, and other auto-updating fields</td></tr><tr><td>Watermarks</td><td>Text and image</td></tr><tr><td>RTL</td><td>RTL paragraphs and document RTL mode</td></tr></tbody></table></div>
+<h2 id="reader-quick-reference">Reader Quick Reference<a class="anchor" href="#reader-quick-reference">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"docxlib.ring"</span>
+
+reader = <span class="k">new</span> <span class="t">WordReader</span>(<span class="s">"doc.docx"</span>)	<span class="c"># load a file generated by DOCXLib </span>
+reader.<span class="f">loadDocx</span>()
+
+<span class="c"># Metadata</span>
+? reader.<span class="f">getTitle</span>()  ? reader.<span class="f">getAuthor</span>()  ? reader.<span class="f">getPageWidthCm</span>()
+
+<span class="c"># Overview</span>
+? reader.<span class="f">summary</span>()
+reader.<span class="f">listBlocks</span>()
+
+<span class="c"># Content</span>
+headings   = reader.<span class="f">getHeadings</span>()
+tables     = reader.<span class="f">getTables</span>()
+images     = reader.<span class="f">getImages</span>()
+footnotes  = reader.<span class="f">getFootnotes</span>()
+charts     = reader.<span class="f">getCharts</span>()
+hyperlinks = reader.<span class="f">getHyperlinks</span>()
+listItems  = reader.<span class="f">getListItems</span>()
+
+<span class="c"># Run intelligence</span>
+langs    = reader.<span class="f">getRunLanguages</span>()
+styles   = reader.<span class="f">getCharStyleRuns</span>()
+hiddenTx = reader.<span class="f">getHiddenRuns</span>()
+
+<span class="c"># Table detail</span>
+layouts  = reader.<span class="f">getTableLayouts</span>()
+borders  = reader.<span class="f">getCellsWithBorders</span>()
+rowProps = reader.<span class="f">getTableRowProperties</span>()
+
+<span class="c"># Layout</span>
+sections = reader.<span class="f">getSectionLayouts</span>()
+breaks   = reader.<span class="f">getSectionBreaks</span>()
+
+<span class="c"># Form fields</span>
+boxes    = reader.<span class="f">getCheckboxes</span>()
+drops    = reader.<span class="f">getDropdowns</span>()
+inputs   = reader.<span class="f">getTextInputs</span>()
+
+<span class="c"># Round-trip</span>
+reader.<span class="f">save</span>(<span class="s">"output.docx"</span>)
+reader.<span class="f">cleanup</span>()</code></pre></div>
+<div class="pager"><a href="mailmerge.html"><small>Previous</small>Complete example and mail merge</a><span></span></div>
+<footer class="site">DOCXLib - Word documents for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

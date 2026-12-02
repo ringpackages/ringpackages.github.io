@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charts · DOCXLib</title>
+<meta name="description" content="Native OOXML charts and chart data tables.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">D</span>DOCXLib<small>Word documents for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="samples.html">Samples</a>
+<h4>Writer</h4>
+<a href="document.html">Document setup and text</a>
+<a href="tables.html">Tables</a>
+<a href="images.html">Images, watermarks and borders</a>
+<a href="navigation.html">Notes, links and navigation</a>
+<a href="forms.html">Comments, forms, shapes and saving</a>
+<a href="charts.html" class="cur">Charts</a>
+<a href="mailmerge.html">Complete example and mail merge</a>
+<h4>Reader</h4>
+<a href="wordreader.html">WordReader</a>
+</nav>
+<main>
+<article>
+<h1>Charts</h1><p class="lead">Native OOXML charts and chart data tables.</p>
+<h2 id="native-ooxml-charts">Native OOXML Charts<a class="anchor" href="#native-ooxml-charts">#</a></h2>
+<p>Chart types are stored as pure XML inside the DOCX package with inline data caches, so charts are completely self-contained with no linked spreadsheet.</p>
+<h3 id="chart-methods">Chart Methods<a class="anchor" href="#chart-methods">#</a></h3>
+<h4 id="category-based-charts-use-string-category-labels">Category-based charts (use string category labels)<a class="anchor" href="#category-based-charts-use-string-category-labels">#</a></h4>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Chart Type</th><th>Best Used For</th></tr></thead><tbody><tr><td><code>addColumnChart(title, cats, series, opts)</code></td><td>Vertical bars</td><td>Category comparisons across groups</td></tr><tr><td><code>addBarChart(title, cats, series, opts)</code></td><td>Horizontal bars</td><td>Long category labels</td></tr><tr><td><code>addLineChart(title, cats, series, opts)</code></td><td>Lines / trends</td><td>Time-series, continuous data</td></tr><tr><td><code>addAreaChart(title, cats, series, opts)</code></td><td>Filled areas</td><td>Cumulative or stacked trends</td></tr><tr><td><code>addPieChart(title, cats, series, opts)</code></td><td>Pie slices</td><td>Proportions — uses first series only</td></tr><tr><td><code>addDoughnutChart(title, cats, series, opts)</code></td><td>Hollow-centre pie</td><td>Proportions with inner space</td></tr><tr><td><code>addChart(type, title, cats, series, opts)</code></td><td>Any type above</td><td>Generic entry point</td></tr></tbody></table></div>
+<h4 id="numeric-axis-charts-no-category-labels-pass-null-for-cats">Numeric-axis charts (no category labels — pass <code>NULL</code> for <code>cats</code>)<a class="anchor" href="#numeric-axis-charts-no-category-labels-pass-null-for-cats">#</a></h4>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Chart Type</th><th>Best Used For</th></tr></thead><tbody><tr><td><code>addScatterChart(title, series, opts)</code></td><td>XY scatter</td><td>Correlation, scientific data, irregular X spacing</td></tr><tr><td><code>addBubbleChart(title, series, opts)</code></td><td>Bubble</td><td>Three-variable data — X, Y, and a size dimension</td></tr></tbody></table></div>
+<h3 id="series-format">Series Format<a class="anchor" href="#series-format">#</a></h3>
+<h4 id="category-based-series-column-bar-line-area-pie-doughnut">Category-based series (column, bar, line, area, pie, doughnut)<a class="anchor" href="#category-based-series-column-bar-line-area-pie-doughnut">#</a></h4>
+<div class="tablewrap"><table><thead><tr><th>Key</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>:name</code></td><td>String</td><td>Yes</td><td>Series label shown in the legend</td></tr><tr><td><code>:values</code></td><td>List</td><td>Yes</td><td>Numeric values, one per category</td></tr><tr><td><code>:color</code></td><td>String</td><td>No</td><td>Hex colour override, e.g. <code>"4472C4"</code></td></tr></tbody></table></div>
+<h4 id="scatter-series">Scatter series<a class="anchor" href="#scatter-series">#</a></h4>
+<div class="tablewrap"><table><thead><tr><th>Key</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>:name</code></td><td>String</td><td>Yes</td><td>Series label shown in the legend</td></tr><tr><td><code>:xValues</code></td><td>List</td><td>Yes</td><td>X-axis numeric values</td></tr><tr><td><code>:yValues</code></td><td>List</td><td>Yes</td><td>Y-axis numeric values (same length as <code>:xValues</code>)</td></tr><tr><td><code>:color</code></td><td>String</td><td>No</td><td>Hex colour override</td></tr></tbody></table></div>
+<h4 id="bubble-series">Bubble series<a class="anchor" href="#bubble-series">#</a></h4>
+<div class="tablewrap"><table><thead><tr><th>Key</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>:name</code></td><td>String</td><td>Yes</td><td>Series label shown in the legend</td></tr><tr><td><code>:xValues</code></td><td>List</td><td>Yes</td><td>X-axis numeric values</td></tr><tr><td><code>:yValues</code></td><td>List</td><td>Yes</td><td>Y-axis numeric values</td></tr><tr><td><code>:sizes</code></td><td>List</td><td>Yes</td><td>Bubble size values — positive numbers, relative scale</td></tr><tr><td><code>:color</code></td><td>String</td><td>No</td><td>Hex colour override</td></tr></tbody></table></div>
+<p>If <code>:color</code> is omitted for any series type the library cycles through an 8-colour Office palette automatically.</p>
+<h3 id="options-reference">Options Reference<a class="anchor" href="#options-reference">#</a></h3>
+<h4 id="layout-and-legend-options-all-chart-types">Layout and legend options (all chart types)<a class="anchor" href="#layout-and-legend-options-all-chart-types">#</a></h4>
+<div class="tablewrap"><table><thead><tr><th>Option</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>:widthCm</code></td><td>Number</td><td><code>14</code></td><td>Display width in centimetres</td></tr><tr><td><code>:heightCm</code></td><td>Number</td><td><code>9</code></td><td>Display height in centimetres</td></tr><tr><td><code>:centered</code></td><td>Bool</td><td><code>true</code></td><td>Centre chart horizontally on the page</td></tr><tr><td><code>:showLegend</code></td><td>Bool</td><td><code>true</code></td><td>Show or hide the legend</td></tr><tr><td><code>:legendPos</code></td><td>String</td><td><code>"r"</code></td><td>Legend position: <code>"r"</code> <code>"b"</code> <code>"t"</code> <code>"l"</code></td></tr><tr><td><code>:showDataLabels</code></td><td>Bool</td><td><code>false</code></td><td>Show value labels on each data point</td></tr></tbody></table></div>
+<h4 id="axis-formatting-options-all-non-piedoughnut-chart-types">Axis formatting options (all non-pie/doughnut chart types)<a class="anchor" href="#axis-formatting-options-all-non-piedoughnut-chart-types">#</a></h4>
+<div class="tablewrap"><table><thead><tr><th>Option</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>:yAxisMin</code></td><td>Number</td><td>auto</td><td>Force value axis lower bound (e.g. <code>0</code> to start at zero)</td></tr><tr><td><code>:yAxisMax</code></td><td>Number</td><td>auto</td><td>Force value axis upper bound</td></tr><tr><td><code>:yAxisFormat</code></td><td>String</td><td><code>"General"</code></td><td>Number format for value axis labels — see table below</td></tr><tr><td><code>:yAxisTitle</code></td><td>String</td><td><code>""</code></td><td>Rotated label alongside the value axis</td></tr><tr><td><code>:xAxisTitle</code></td><td>String</td><td><code>""</code></td><td>Label below the category axis (or X axis for scatter/bubble)</td></tr><tr><td><code>:showGridlines</code></td><td>Bool</td><td><code>true</code></td><td>Show major gridlines on the value axis</td></tr><tr><td><code>:showDataTable</code></td><td>Bool</td><td><code>false</code></td><td>Show source data in a table below the chart (column/bar/line/area only)</td></tr><tr><td><code>:dataTableShowKeys</code></td><td>Bool</td><td><code>true</code></td><td>Include colour legend keys in the data table</td></tr></tbody></table></div>
+<h4 id="axis-format-string-reference">Axis format string reference<a class="anchor" href="#axis-format-string-reference">#</a></h4>
+<div class="tablewrap"><table><thead><tr><th>Format string</th><th>Example output</th><th>Use case</th></tr></thead><tbody><tr><td><code>"General"</code></td><td><code>1234567</code></td><td>Default — no formatting</td></tr><tr><td><code>"#,##0"</code></td><td><code>1,234,567</code></td><td>Large integers with thousands separator</td></tr><tr><td><code>"$#,##0"</code></td><td><code>$1,234,567</code></td><td>Currency (whole dollars)</td></tr><tr><td><code>"$#,##0.00"</code></td><td><code>$1,234,567.89</code></td><td>Currency with cents</td></tr><tr><td><code>"0%"</code></td><td><code>32%</code></td><td>Percentage (value <code>0.32</code> → <code>32%</code>)</td></tr><tr><td><code>"0.0%"</code></td><td><code>32.5%</code></td><td>Percentage with one decimal</td></tr><tr><td><code>"0.00"</code></td><td><code>3.14</code></td><td>Two decimal places</td></tr><tr><td><code>"0.0"</code></td><td><code>3.1</code></td><td>One decimal place</td></tr><tr><td><code>"0.00E+00"</code></td><td><code>3.14E+06</code></td><td>Scientific notation</td></tr></tbody></table></div>
+<div class="callout note"><span class="t">Note</span><p><strong>Note:</strong> These are standard OOXML/Excel number format strings. Any Excel format string is accepted — the library passes it through verbatim to the XML.</p></div>
+<h4 id="category-chart-options">Category-chart options<a class="anchor" href="#category-chart-options">#</a></h4>
+<div class="tablewrap"><table><thead><tr><th>Option</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>:grouping</code></td><td>String</td><td><code>"clustered"</code></td><td>Bar/column/area: <code>"clustered"</code> <code>"stacked"</code> <code>"percentstacked"</code></td></tr><tr><td><code>:smooth</code></td><td>Bool</td><td><code>false</code></td><td>Line chart only — bezier curves</td></tr><tr><td><code>:colors</code></td><td>List</td><td><em>(palette)</em></td><td>Override full palette with a list of hex strings</td></tr></tbody></table></div>
+<h4 id="scatter-options">Scatter options<a class="anchor" href="#scatter-options">#</a></h4>
+<div class="tablewrap"><table><thead><tr><th>Option</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>:markerStyle</code></td><td>String</td><td><code>"circle"</code></td><td><code>"circle"</code> <code>"square"</code> <code>"diamond"</code> <code>"triangle"</code> <code>"x"</code> <code>"star"</code> <code>"dot"</code> <code>"dash"</code> <code>"none"</code></td></tr><tr><td><code>:markerSize</code></td><td>Number</td><td><code>7</code></td><td>Marker size in half-points</td></tr><tr><td><code>:lines</code></td><td>Bool</td><td><code>false</code></td><td>Connect points with lines</td></tr><tr><td><code>:smooth</code></td><td>Bool</td><td><code>false</code></td><td>Bezier curves on lines (requires <code>:lines = true</code>)</td></tr><tr><td><code>:xAxisMin</code></td><td>Number</td><td>auto</td><td>Force X axis lower bound</td></tr><tr><td><code>:xAxisMax</code></td><td>Number</td><td>auto</td><td>Force X axis upper bound</td></tr><tr><td><code>:xAxisFormat</code></td><td>String</td><td><code>"General"</code></td><td>Number format for X axis labels</td></tr><tr><td><code>:xAxisTitle</code></td><td>String</td><td><code>""</code></td><td>X axis label</td></tr><tr><td><code>:yAxisTitle</code></td><td>String</td><td><code>""</code></td><td>Y axis label</td></tr></tbody></table></div>
+<h4 id="bubble-options">Bubble options<a class="anchor" href="#bubble-options">#</a></h4>
+<div class="tablewrap"><table><thead><tr><th>Option</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>:bubble3D</code></td><td>Bool</td><td><code>false</code></td><td>Render bubbles with 3-D specular shading</td></tr><tr><td><code>:xAxisMin</code></td><td>Number</td><td>auto</td><td>Force X axis lower bound</td></tr><tr><td><code>:xAxisMax</code></td><td>Number</td><td>auto</td><td>Force X axis upper bound</td></tr><tr><td><code>:xAxisFormat</code></td><td>String</td><td><code>"General"</code></td><td>Number format for X axis labels</td></tr><tr><td><code>:xAxisTitle</code></td><td>String</td><td><code>""</code></td><td>X axis label</td></tr><tr><td><code>:yAxisTitle</code></td><td>String</td><td><code>""</code></td><td>Y axis label</td></tr></tbody></table></div>
+<h3 id="code-examples">Code Examples<a class="anchor" href="#code-examples">#</a></h3>
+<p><strong>Column chart — three series, data labels:</strong></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>doc.<span class="f">addColumnChart</span>(
+    <span class="s">"Quarterly Revenue vs Costs ($K)"</span>,
+    [<span class="s">"Q1 2024"</span>, <span class="s">"Q2 2024"</span>, <span class="s">"Q3 2024"</span>, <span class="s">"Q4 2024"</span>],
+    [
+        [:name = <span class="s">"Revenue"</span>,  :values = [<span class="n">320</span>, <span class="n">410</span>, <span class="n">380</span>, <span class="n">490</span>]],
+        [:name = <span class="s">"Costs"</span>,    :values = [<span class="n">210</span>, <span class="n">255</span>, <span class="n">230</span>, <span class="n">290</span>]],
+        [:name = <span class="s">"Profit"</span>,   :values = [<span class="n">110</span>, <span class="n">155</span>, <span class="n">150</span>, <span class="n">200</span>]]
+    ],
+    [:widthCm = <span class="n">14</span>, :heightCm = <span class="n">9</span>, :showDataLabels = <span class="k">true</span>, :legendPos = <span class="s">"b"</span>])</code></pre></div>
+<p><strong>Line chart — smooth curves:</strong></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>doc.<span class="f">addLineChart</span>(
+    <span class="s">"Monthly Website Traffic"</span>,
+    [<span class="s">"Jan"</span>, <span class="s">"Feb"</span>, <span class="s">"Mar"</span>, <span class="s">"Apr"</span>, <span class="s">"May"</span>, <span class="s">"Jun"</span>],
+    [
+        [:name = <span class="s">"2023"</span>, :values = [<span class="n">12000</span>, <span class="n">14500</span>, <span class="n">13200</span>, <span class="n">16800</span>, <span class="n">18000</span>, <span class="n">17400</span>]],
+        [:name = <span class="s">"2024"</span>, :values = [<span class="n">15000</span>, <span class="n">18200</span>, <span class="n">17500</span>, <span class="n">21000</span>, <span class="n">23500</span>, <span class="n">22800</span>]]
+    ],
+    [:smooth = <span class="k">true</span>, :legendPos = <span class="s">"r"</span>])</code></pre></div>
+<p><strong>Pie chart — percent labels:</strong></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>doc.<span class="f">addPieChart</span>(
+    <span class="s">"Product Revenue Share"</span>,
+    [<span class="s">"Ring"</span>, <span class="s">"PWCT"</span>, <span class="s">"Supernova"</span>, <span class="s">"PWCT2"</span>],
+    [[:name = <span class="s">"Revenue ($K)"</span>, :values = [<span class="n">450</span>, <span class="n">280</span>, <span class="n">160</span>, <span class="n">110</span>]]],
+    [:showDataLabels = <span class="k">true</span>])</code></pre></div>
+<p><strong>Stacked column — <code>:grouping</code> option:</strong></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>doc.<span class="f">addColumnChart</span>(
+    <span class="s">"Revenue by Product"</span>,
+    [<span class="s">"Q1 2024"</span>, <span class="s">"Q2 2024"</span>, <span class="s">"Q3 2024"</span>, <span class="s">"Q4 2024"</span>],
+    [
+        [:name = <span class="s">"Ring"</span>,      :values = [<span class="n">120</span>, <span class="n">155</span>, <span class="n">140</span>, <span class="n">180</span>]],
+        [:name = <span class="s">"PWCT"</span>,      :values = [<span class="n">80</span>,  <span class="n">95</span>,  <span class="n">90</span>,  <span class="n">110</span>]],
+        [:name = <span class="s">"Supernova"</span>, :values = [<span class="n">60</span>,  <span class="n">75</span>,  <span class="n">70</span>,   <span class="n">90</span>]]
+    ],
+    [:grouping = <span class="s">"stacked"</span>])</code></pre></div>
+<p><strong>Scatter chart — markers only (note: <code>NULL</code> for categories, <code>:xValues</code>/<code>:yValues</code> in series):</strong></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>doc.<span class="f">addScatterChart</span>(
+    <span class="s">"Study Hours vs Exam Score"</span>,
+    [
+        [:name = <span class="s">"Cohort A"</span>,
+         :xValues = [<span class="n">2</span>, <span class="n">3</span>, <span class="n">4</span>, <span class="n">5</span>, <span class="n">6</span>, <span class="n">7</span>, <span class="n">8</span>, <span class="n">9</span>, <span class="n">10</span>],
+         :yValues = [<span class="n">45</span>, <span class="n">52</span>, <span class="n">60</span>, <span class="n">67</span>, <span class="n">73</span>, <span class="n">79</span>, <span class="n">84</span>, <span class="n">88</span>, <span class="n">93</span>]],
+        [:name = <span class="s">"Cohort B"</span>,
+         :xValues = [<span class="n">1</span>, <span class="n">2</span>, <span class="n">4</span>, <span class="n">5</span>, <span class="n">7</span>, <span class="n">8</span>, <span class="n">9</span>, <span class="n">10</span>, <span class="n">11</span>],
+         :yValues = [<span class="n">38</span>, <span class="n">48</span>, <span class="n">55</span>, <span class="n">63</span>, <span class="n">70</span>, <span class="n">75</span>, <span class="n">81</span>, <span class="n">86</span>, <span class="n">90</span>]]
+    ],
+    [:markerStyle = <span class="s">"circle"</span>, :xAxisTitle = <span class="s">"Study Hours"</span>, :yAxisTitle = <span class="s">"Score (%)"</span>])</code></pre></div>
+<p><strong>Scatter chart — smooth lines + markers:</strong></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>doc.<span class="f">addScatterChart</span>(
+    <span class="s">"Algorithm Complexity"</span>,
+    [
+        [:name = <span class="s">"O(n log n)"</span>, :xValues = [<span class="n">100</span>, <span class="n">500</span>, <span class="n">1000</span>, <span class="n">5000</span>, <span class="n">10000</span>],
+         :yValues = [<span class="n">0.8</span>, <span class="n">5.2</span>, <span class="n">11.5</span>, <span class="n">68.3</span>, <span class="n">145.2</span>], :color = <span class="s">"4472C4"</span>],
+        [:name = <span class="s">"O(n^2)"</span>,     :xValues = [<span class="n">100</span>, <span class="n">500</span>, <span class="n">1000</span>, <span class="n">5000</span>, <span class="n">10000</span>],
+         :yValues = [<span class="n">1.2</span>, <span class="n">28.5</span>, <span class="n">112.4</span>, <span class="n">2802.5</span>, <span class="n">11210.0</span>], :color = <span class="s">"C00000"</span>]
+    ],
+    [:lines = <span class="k">true</span>, :smooth = <span class="k">true</span>, :markerStyle = <span class="s">"diamond"</span>,
+     :xAxisTitle = <span class="s">"Input Size (n)"</span>, :yAxisTitle = <span class="s">"Time (ms)"</span>])</code></pre></div>
+<p><strong>Scatter chart — lines only, no markers:</strong></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>doc.<span class="f">addScatterChart</span>(
+    <span class="s">"Sine vs Cosine Wave"</span>,
+    [
+        [:name = <span class="s">"sin(x)"</span>, :xValues = aX, :yValues = aSin, :color = <span class="s">"2E75B6"</span>],
+        [:name = <span class="s">"cos(x)"</span>, :xValues = aX, :yValues = aCos, :color = <span class="s">"70AD47"</span>]
+    ],
+    [:lines = <span class="k">true</span>, :smooth = <span class="k">true</span>, :markerStyle = <span class="s">"none"</span>])</code></pre></div>
+<p><strong>Bubble chart — flat shading (each product is its own series for distinct colours):</strong></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>doc.<span class="f">addBubbleChart</span>(
+    <span class="s">"Product Portfolio — Share / Growth / Revenue"</span>,
+    [
+        [:name = <span class="s">"Ring"</span>,      :xValues = [<span class="n">35</span>], :yValues = [<span class="n">22</span>], :sizes = [<span class="n">450</span>], :color = <span class="s">"4472C4"</span>],
+        [:name = <span class="s">"PWCT"</span>,      :xValues = [<span class="n">28</span>], :yValues = [<span class="n">15</span>], :sizes = [<span class="n">280</span>], :color = <span class="s">"ED7D31"</span>],
+        [:name = <span class="s">"Supernova"</span>, :xValues = [<span class="n">18</span>], :yValues = [<span class="n">31</span>], :sizes = [<span class="n">160</span>], :color = <span class="s">"70AD47"</span>]
+    ],
+    [:xAxisTitle = <span class="s">"Market Share (%)"</span>, :yAxisTitle = <span class="s">"Growth (%)"</span>])</code></pre></div>
+<p><strong>Bubble chart — 3-D shading, bubble-size labels, multiple points per series:</strong></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>doc.<span class="f">addBubbleChart</span>(
+    <span class="s">"Research Projects — Team / Duration / Impact"</span>,
+    [
+        [:name = <span class="s">"Project Alpha"</span>,
+         :xValues = [<span class="n">3</span>, <span class="n">5</span>, <span class="n">8</span>, <span class="n">12</span>], :yValues = [<span class="n">6</span>, <span class="n">9</span>, <span class="n">14</span>, <span class="n">18</span>],
+         :sizes = [<span class="n">45</span>, <span class="n">120</span>, <span class="n">280</span>, <span class="n">500</span>], :color = <span class="s">"1F3864"</span>],
+        [:name = <span class="s">"Project Beta"</span>,
+         :xValues = [<span class="n">2</span>, <span class="n">4</span>, <span class="n">7</span>, <span class="n">10</span>], :yValues = [<span class="n">4</span>, <span class="n">7</span>, <span class="n">11</span>, <span class="n">15</span>],
+         :sizes = [<span class="n">30</span>, <span class="n">90</span>, <span class="n">200</span>, <span class="n">380</span>], :color = <span class="s">"C00000"</span>]
+    ],
+    [:bubble3D = <span class="k">true</span>, :showDataLabels = <span class="k">true</span>,
+     :xAxisTitle = <span class="s">"Team Size"</span>, :yAxisTitle = <span class="s">"Months"</span>])</code></pre></div>
+<p><strong>Column chart — fixed axis bounds and currency format:</strong></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>doc.<span class="f">addColumnChart</span>(
+    <span class="s">"Regional Revenue vs Target"</span>,
+    [<span class="s">"North"</span>, <span class="s">"South"</span>, <span class="s">"East"</span>, <span class="s">"West"</span>, <span class="s">"Central"</span>],
+    [
+        [:name = <span class="s">"Actual"</span>,  :values = [<span class="n">1250000</span>, <span class="n">980000</span>, <span class="n">1420000</span>, <span class="n">1100000</span>, <span class="n">870000</span>]],
+        [:name = <span class="s">"Target"</span>,  :values = [<span class="n">1200000</span>, <span class="n">1050000</span>, <span class="n">1350000</span>, <span class="n">1150000</span>, <span class="n">950000</span>]]
+    ],
+    [:yAxisMin = <span class="n">0</span>, :yAxisMax = <span class="n">1800000</span>,
+     :yAxisFormat = <span class="s">"$#,##0"</span>,
+     :yAxisTitle = <span class="s">"Revenue (USD)"</span>, :xAxisTitle = <span class="s">"Region"</span>,
+     :showGridlines = <span class="k">false</span>, :legendPos = <span class="s">"b"</span>])</code></pre></div>
+<p><strong>Line chart — percentage format on value axis:</strong></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>doc.<span class="f">addLineChart</span>(
+    <span class="s">"Gross Margin Trend"</span>,
+    [<span class="s">"Q1"</span>, <span class="s">"Q2"</span>, <span class="s">"Q3"</span>, <span class="s">"Q4"</span>],
+    [
+        [:name = <span class="s">"2023"</span>, :values = [<span class="n">0.38</span>, <span class="n">0.41</span>, <span class="n">0.39</span>, <span class="n">0.43</span>]],
+        [:name = <span class="s">"2024"</span>, :values = [<span class="n">0.41</span>, <span class="n">0.44</span>, <span class="n">0.42</span>, <span class="n">0.46</span>]]
+    ],
+    [:yAxisMin = <span class="n">0</span>, :yAxisMax = <span class="n">0.6</span>,
+     :yAxisFormat = <span class="s">"0.0%"</span>,
+     :yAxisTitle = <span class="s">"Gross Margin"</span>, :xAxisTitle = <span class="s">"Quarter"</span>])</code></pre></div>
+<p><strong>Scatter chart — fixed bounds with formatted numeric axes:</strong></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>doc.<span class="f">addScatterChart</span>(
+    <span class="s">"Ad Spend vs Revenue"</span>,
+    [
+        [:name = <span class="s">"2024"</span>,
+         :xValues = [<span class="n">50000</span>, <span class="n">100000</span>, <span class="n">200000</span>, <span class="n">350000</span>],
+         :yValues = [<span class="n">210000</span>, <span class="n">430000</span>, <span class="n">870000</span>, <span class="n">1500000</span>]]
+    ],
+    [:xAxisMin = <span class="n">0</span>, :xAxisMax = <span class="n">400000</span>,
+     :yAxisMin = <span class="n">0</span>, :yAxisMax = <span class="n">2000000</span>,
+     :xAxisFormat = <span class="s">"$#,##0"</span>, :yAxisFormat = <span class="s">"$#,##0"</span>,
+     :xAxisTitle = <span class="s">"Ad Spend (USD)"</span>, :yAxisTitle = <span class="s">"Revenue (USD)"</span>,
+     :markerStyle = <span class="s">"circle"</span>, :lines = <span class="k">true</span>, :smooth = <span class="k">true</span>])</code></pre></div>
+<h3 id="pie-and-doughnut-single-series-only">Pie and Doughnut: Single Series Only<a class="anchor" href="#pie-and-doughnut-single-series-only">#</a></h3>
+<p>Pie and doughnut charts render <strong>only the first series</strong>. If more than one series is passed, DOCXLib prints a warning to the console and silently discards the extra series. Use a column or bar chart when you need to compare multiple series.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># WRONG — triggers warning; only "2023" series will appear in the chart</span>
+doc.<span class="f">addPieChart</span>(<span class="s">"Sales"</span>, cats, [
+    [:name = <span class="s">"2023"</span>, :values = [<span class="n">380</span>, <span class="n">240</span>, <span class="n">140</span>, <span class="n">90</span>]],
+    [:name = <span class="s">"2024"</span>, :values = [<span class="n">450</span>, <span class="n">280</span>, <span class="n">160</span>, <span class="n">110</span>]]   <span class="c"># ignored</span>
+], [])
+
+<span class="c"># CORRECT — grouped column for side-by-side comparison</span>
+doc.<span class="f">addColumnChart</span>(<span class="s">"Sales 2023 vs 2024"</span>, cats, [
+    [:name = <span class="s">"2023"</span>, :values = [<span class="n">380</span>, <span class="n">240</span>, <span class="n">140</span>, <span class="n">90</span>]],
+    [:name = <span class="s">"2024"</span>, :values = [<span class="n">450</span>, <span class="n">280</span>, <span class="n">160</span>, <span class="n">110</span>]]
+], [:legendPos = <span class="s">"b"</span>])</code></pre></div>
+<h3 id="ooxml-internals">OOXML Internals<a class="anchor" href="#ooxml-internals">#</a></h3>
+<p>Each chart adds three components to the DOCX package automatically:</p>
+<div class="tablewrap"><table><thead><tr><th>File</th><th>Purpose</th></tr></thead><tbody><tr><td><code>word/charts/chartN.xml</code></td><td>Full chart definition — data stored inline as XML caches; no spreadsheet needed</td></tr><tr><td><code>word/charts/_rels/chartN.xml.rels</code></td><td>Chart relationship manifest (no external dependencies)</td></tr><tr><td>Drawing reference in <code>document.xml</code></td><td><code>&lt;c:chart r:id="rIdN"/&gt;</code> anchors the chart in the document body</td></tr></tbody></table></div>
+<p><code>[Content_Types].xml</code> receives one <code>Override</code> entry per chart automatically.</p>
+<p>Category-based charts use <code>&lt;c:cat&gt;</code> + <code>&lt;c:val&gt;</code> for series data. Scatter and bubble charts use <code>&lt;c:xVal&gt;</code> + <code>&lt;c:yVal&gt;</code> (and <code>&lt;c:bubbleSize&gt;</code> for bubble) instead — both axes are <code>&lt;c:valAx&gt;</code> rather than <code>&lt;c:catAx&gt;</code> + <code>&lt;c:valAx&gt;</code>.</p>
+<div class="callout note"><span class="t">Note</span><p><strong>Compatibility:</strong> Charts render in Word 2016+, Microsoft 365, and LibreOffice 7+. The DrawingML chart schema (<code>http://schemas.openxmlformats.org/drawingml/2006/chart</code>) is part of the ECMA-376 standard.</p></div>
+<h2 id="chart-data-tables">Chart Data Tables<a class="anchor" href="#chart-data-tables">#</a></h2>
+<p>The <code>:showDataTable = true</code> option renders the chart's source data in a compact bordered table directly beneath the plot area — useful for printed reports where readers need exact values.</p>
+<h3 id="options">Options<a class="anchor" href="#options">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Option</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>:showDataTable</code></td><td>Bool</td><td><code>false</code></td><td>Render source data table beneath the chart</td></tr><tr><td><code>:dataTableShowKeys</code></td><td>Bool</td><td><code>true</code></td><td>Include colour legend keys in the leftmost column</td></tr></tbody></table></div>
+<p><strong>Supported chart types:</strong> column, bar, line, area <strong>Not applicable to:</strong> pie, doughnut, scatter, bubble</p>
+<h3 id="code-examples">Code Examples<a class="anchor" href="#code-examples">#</a></h3>
+<p><strong>Column chart with data table and legend keys:</strong></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>doc.<span class="f">addColumnChart</span>(
+    <span class="s">"Quarterly Revenue"</span>,
+    [<span class="s">"Q1"</span>, <span class="s">"Q2"</span>, <span class="s">"Q3"</span>, <span class="s">"Q4"</span>],
+    [
+        [:name = <span class="s">"Ring"</span>, :values = [<span class="n">320000</span>, <span class="n">410000</span>, <span class="n">380000</span>, <span class="n">490000</span>]],
+        [:name = <span class="s">"PWCT"</span>, :values = [<span class="n">210000</span>, <span class="n">265000</span>, <span class="n">245000</span>, <span class="n">305000</span>]]
+    ],
+    [:yAxisFormat = <span class="s">"$#,##0"</span>, :legendPos = <span class="s">"b"</span>,
+     :showDataTable = <span class="k">true</span>, :dataTableShowKeys = <span class="k">true</span>])</code></pre></div>
+<p><strong>Line chart — data table without colour keys:</strong></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>doc.<span class="f">addLineChart</span>(
+    <span class="s">"Monthly Active Users"</span>,
+    [<span class="s">"Jan"</span>, <span class="s">"Feb"</span>, <span class="s">"Mar"</span>, <span class="s">"Apr"</span>, <span class="s">"May"</span>, <span class="s">"Jun"</span>],
+    [[:name = <span class="s">"Web"</span>,    :values = [<span class="n">142</span>, <span class="n">158</span>, <span class="n">171</span>, <span class="n">185</span>, <span class="n">201</span>, <span class="n">218</span>]],
+     [:name = <span class="s">"Mobile"</span>, :values = [<span class="n">89</span>,  <span class="n">104</span>, <span class="n">118</span>, <span class="n">135</span>, <span class="n">152</span>, <span class="n">171</span>]]],
+    [:smooth = <span class="k">true</span>, :showDataTable = <span class="k">true</span>, :dataTableShowKeys = <span class="k">false</span>])</code></pre></div>
+<p><strong>Combined with chart style presets:</strong></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>doc.<span class="f">setChartDefaults</span>([
+    :widthCm       = <span class="n">14</span>,
+    :legendPos     = <span class="s">"b"</span>,
+    :showDataTable = <span class="k">true</span>,
+    :dataTableShowKeys = <span class="k">true</span>,
+    :yAxisFormat   = <span class="s">"#,##0"</span>
+])
+
+<span class="c"># Every subsequent chart automatically gets a data table</span>
+doc.<span class="f">addColumnChart</span>(<span class="s">"Revenue"</span>, quarters, series, [])
+doc.<span class="f">addLineChart</span>(<span class="s">"Trend"</span>, months, trendSeries, [:smooth = <span class="k">true</span>])
+
+<span class="c"># Remove all chart defaults</span>
+doc.<span class="f">clearChartDefaults</span>()</code></pre></div>
+<div class="pager"><a href="forms.html"><small>Previous</small>Comments, forms, shapes and saving</a><a class="next" href="mailmerge.html"><small>Next</small>Complete example and mail merge</a></div>
+<footer class="site">DOCXLib - Word documents for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

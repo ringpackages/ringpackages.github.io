@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comments, forms, shapes and saving · DOCXLib</title>
+<meta name="description" content="Comments, mail merge fields, content controls, shapes, text boxes, right-to-left text and saving the document.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">D</span>DOCXLib<small>Word documents for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="samples.html">Samples</a>
+<h4>Writer</h4>
+<a href="document.html">Document setup and text</a>
+<a href="tables.html">Tables</a>
+<a href="images.html">Images, watermarks and borders</a>
+<a href="navigation.html">Notes, links and navigation</a>
+<a href="forms.html" class="cur">Comments, forms, shapes and saving</a>
+<a href="charts.html">Charts</a>
+<a href="mailmerge.html">Complete example and mail merge</a>
+<h4>Reader</h4>
+<a href="wordreader.html">WordReader</a>
+</nav>
+<main>
+<article>
+<h1>Comments, forms, shapes and saving</h1><p class="lead">Comments, mail merge fields, content controls, shapes, text boxes, right-to-left text and saving the document.</p>
+<h2 id="comments">Comments<a class="anchor" href="#comments">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Parameters</th><th>Description</th></tr></thead><tbody><tr><td><code>addCommentedParagraph()</code></td><td><code>text, commentText, options</code></td><td>Paragraph with a comment balloon attached</td></tr><tr><td><code>addComment()</code></td><td><code>text, commentText, author</code></td><td>Shortcut with explicit author name</td></tr></tbody></table></div>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>doc.<span class="f">addCommentedParagraph</span>(
+    <span class="s">"The Ring VM is stack-based and written in C."</span>,
+    <span class="s">"Please verify against the source"</span>,
+    [:commentAuthor = <span class="s">"Mahmoud"</span>,
+     :commentDate   = <span class="s">"2026-03-15T09:00:00Z"</span>]
+)
+
+<span class="c"># Shortcut form:</span>
+doc.<span class="f">addComment</span>(<span class="s">"See Table 3 for benchmark data."</span>,
+               <span class="s">"Check these numbers against the latest run."</span>,
+               <span class="s">"Reviewer"</span>)</code></pre></div>
+<h2 id="mail-merge-fields">Mail Merge Fields<a class="anchor" href="#mail-merge-fields">#</a></h2>
+<p>Mail merge fields create <code>.docx</code> templates that Word merges with data sources. Each <code>MERGEFIELD</code> placeholder is replaced with a real value during the merge.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Formal letter template</span>
+doc.<span class="f">addMergeFieldParagraph</span>([[:field=<span class="s">"RecipientName"</span>]], [:bold=<span class="k">true</span>, :size=<span class="n">13</span>])
+doc.<span class="f">addMergeFieldParagraph</span>([[:field=<span class="s">"CompanyName"</span>]], <span class="k">NULL</span>)
+doc.<span class="f">addMergeFieldParagraph</span>([[:field=<span class="s">"Address"</span>]], <span class="k">NULL</span>)
+doc.<span class="f">addMergeFieldParagraph</span>([[:field=<span class="s">"City"</span>], <span class="s">", "</span>, [:field=<span class="s">"Country"</span>]], <span class="k">NULL</span>)
+doc.<span class="f">addParagraph</span>(<span class="s">""</span>, <span class="k">NULL</span>)
+doc.<span class="f">addMergeFieldParagraph</span>([<span class="s">"Dear "</span>, [:field=<span class="s">"Salutation"</span>], <span class="s">" "</span>, [:field=<span class="s">"LastName"</span>], <span class="s">","</span>], <span class="k">NULL</span>)
+
+<span class="c"># Batch template for invoice fields:</span>
+doc.<span class="f">addMergeTemplate</span>([
+    [<span class="s">"Invoice #: "</span>,   [:field=<span class="s">"InvoiceNo"</span>]],
+    [<span class="s">"Date: "</span>,        [:field=<span class="s">"InvoiceDate"</span>]],
+    [<span class="s">"Client: "</span>,      [:field=<span class="s">"ClientName"</span>]],
+    [<span class="s">"Amount Due: $"</span>, [:field=<span class="s">"TotalAmount"</span>]]
+])</code></pre></div>
+<div class="callout note"><span class="t">Note</span><p><strong>Note:</strong> In <code>addMergeFieldParagraph()</code>, pass a plain string for literal text and <code>[:field="Name"]</code> for a <code>MERGEFIELD</code> placeholder. They can be freely mixed.</p></div>
+<h2 id="content-controls">Content Controls<a class="anchor" href="#content-controls">#</a></h2>
+<p>Content controls embed interactive form elements in the DOCX. Users can fill in the form without enabling macros.</p>
+<h3 id="checkbox">Checkbox<a class="anchor" href="#checkbox">#</a></h3>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>doc.<span class="f">addCheckbox</span>(<span class="s">"I accept the Terms and Conditions"</span>,      <span class="k">true</span>)   <span class="c"># pre-checked</span>
+doc.<span class="f">addCheckbox</span>(<span class="s">"Subscribe to the Ring newsletter"</span>,       <span class="k">false</span>)  <span class="c"># unchecked</span>
+doc.<span class="f">addCheckbox</span>(<span class="s">"Enable two-factor authentication"</span>,       <span class="k">true</span>)
+doc.<span class="f">addCheckbox</span>(<span class="s">"Allow anonymous usage statistics"</span>,       <span class="k">false</span>)</code></pre></div>
+<h3 id="dropdown-list">Dropdown List<a class="anchor" href="#dropdown-list">#</a></h3>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>doc.<span class="f">addDropdown</span>(<span class="s">"Country"</span>,
+    [<span class="s">"Saudi Arabia"</span>, <span class="s">"Egypt"</span>, <span class="s">"UAE"</span>, <span class="s">"Kuwait"</span>, <span class="s">"Jordan"</span>, <span class="s">"Morocco"</span>, <span class="s">"Other"</span>],
+    <span class="s">"Saudi Arabia"</span>    <span class="c"># default selection</span>
+)
+
+doc.<span class="f">addDropdown</span>(<span class="s">"Experience Level"</span>,
+    [<span class="s">"Beginner"</span>, <span class="s">"Intermediate"</span>, <span class="s">"Advanced"</span>, <span class="s">"Expert"</span>],
+    <span class="s">"Intermediate"</span>
+)</code></pre></div>
+<h3 id="text-input">Text Input<a class="anchor" href="#text-input">#</a></h3>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>doc.<span class="f">addTextInput</span>(<span class="s">"Full Name"</span>,    <span class="s">""</span>,                    <span class="s">"Enter your full name"</span>)
+doc.<span class="f">addTextInput</span>(<span class="s">"Email"</span>,        <span class="s">""</span>,                    <span class="s">"name@example.com"</span>)
+doc.<span class="f">addTextInput</span>(<span class="s">"Organisation"</span>, <span class="s">""</span>,                    <span class="s">"Company or university"</span>)
+doc.<span class="f">addTextInput</span>(<span class="s">"Comments"</span>,     <span class="s">"Pre-filled default"</span>,  <span class="k">NULL</span>)</code></pre></div>
+<h2 id="drawing-shapes">Drawing Shapes<a class="anchor" href="#drawing-shapes">#</a></h2>
+<p>Inline DrawingML shapes embedded in the document flow. All shapes support fill colour, border, and an optional text label.</p>
+<h3 id="shape-methods">Shape Methods<a class="anchor" href="#shape-methods">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Shape type</th><th>Notes</th></tr></thead><tbody><tr><td><code>addRect(options)</code></td><td>Rectangle</td><td>Use <code>:rounded=true</code> for rounded corners</td></tr><tr><td><code>addEllipse(options)</code></td><td>Ellipse / circle</td><td>Equal width and height for a circle</td></tr><tr><td><code>addDiamond(options)</code></td><td>Diamond / rhombus</td><td>Useful for flowchart decision nodes</td></tr><tr><td><code>addShape("triangle", options)</code></td><td>Right triangle</td><td></td></tr><tr><td><code>addLine(options)</code></td><td>Horizontal rule</td><td>Thin coloured rect; use <code>:height</code> for thickness</td></tr><tr><td><code>addShape(type, options)</code></td><td>Any of the above</td><td>Generic form</td></tr></tbody></table></div>
+<h3 id="shape-options">Shape Options<a class="anchor" href="#shape-options">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Option</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>:width</code></td><td>Number</td><td>Width in cm. Default: 5</td></tr><tr><td><code>:height</code></td><td>Number</td><td>Height in cm. Default: 3 (line: 0.1)</td></tr><tr><td><code>:fillColor</code></td><td>String</td><td>Fill colour hex. Default: <code>4472C4</code></td></tr><tr><td><code>:lineColor</code></td><td>String</td><td>Border colour hex. Default: <code>2E4E7E</code></td></tr><tr><td><code>:lineWidth</code></td><td>Number</td><td>Border width in pt. Default: 1</td></tr><tr><td><code>:noFill</code></td><td>true/false</td><td>Transparent shape (no fill)</td></tr><tr><td><code>:noBorder</code></td><td>true/false</td><td>No border</td></tr><tr><td><code>:rounded</code></td><td>true/false</td><td>Rounded corners (rect only)</td></tr><tr><td><code>:text</code></td><td>String</td><td>Label text inside the shape</td></tr><tr><td><code>:textColor</code></td><td>String</td><td>Text colour hex. Default: <code>FFFFFF</code></td></tr><tr><td><code>:textBold</code></td><td>true/false</td><td>Bold text label. Default: true</td></tr><tr><td><code>:textSize</code></td><td>Number</td><td>Text size in pt. Default: 11</td></tr><tr><td><code>:align</code></td><td>String</td><td>Outer paragraph alignment: <code>"left"</code>, <code>"center"</code>, <code>"right"</code></td></tr></tbody></table></div>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Solid rectangle with white text</span>
+doc.<span class="f">addRect</span>([:width=<span class="n">8</span>, :height=<span class="n">1.8</span>, :fillColor=<span class="s">"1E6BB5"</span>,
+             :text=<span class="s">"Section Header"</span>, :textColor=<span class="s">"FFFFFF"</span>])
+
+<span class="c"># Rounded border-only box</span>
+doc.<span class="f">addRect</span>([:width=<span class="n">6</span>, :height=<span class="n">1.4</span>, :noFill=<span class="k">true</span>,
+             :lineColor=<span class="s">"C00000"</span>, :lineWidth=<span class="n">2</span>,
+             :text=<span class="s">"Border Only"</span>, :textColor=<span class="s">"C00000"</span>, :rounded=<span class="k">true</span>])
+
+<span class="c"># Thin horizontal rule</span>
+doc.<span class="f">addLine</span>([:width=<span class="n">14</span>, :height=<span class="n">0.08</span>, :fillColor=<span class="s">"4472C4"</span>, :noBorder=<span class="k">true</span>])
+
+<span class="c"># Circle with text</span>
+doc.<span class="f">addEllipse</span>([:width=<span class="n">3</span>, :height=<span class="n">3</span>, :fillColor=<span class="s">"7030A0"</span>,
+               :text=<span class="s">"75%"</span>, :textSize=<span class="n">18</span>])</code></pre></div>
+<h2 id="text-boxes">Text Boxes<a class="anchor" href="#text-boxes">#</a></h2>
+<p><code>addTextBox()</code> inserts a floating VML text box positioned absolutely relative to the page.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>doc.<span class="f">addTextBox</span>(<span class="s">"This content floats beside the main body text."</span>, [
+    :width       = <span class="n">6</span>,       <span class="c"># cm</span>
+    :height      = <span class="n">4</span>,       <span class="c"># cm</span>
+    :top         = <span class="n">2</span>,       <span class="c"># cm from top of page</span>
+    :left        = <span class="n">10.5</span>,    <span class="c"># cm from left of page</span>
+    :bgColor     = <span class="s">"F0F4FF"</span>,
+    :borderColor = <span class="s">"1E6BB5"</span>,
+    :bold        = <span class="k">true</span>,
+    :fontSize    = <span class="n">11</span>,
+    :align       = <span class="s">"left"</span>
+])</code></pre></div>
+<h2 id="rtl-support">RTL Support<a class="anchor" href="#rtl-support">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Parameters</th><th>Description</th></tr></thead><tbody><tr><td><code>setDocumentRTL()</code></td><td><code>bEnable</code></td><td>Enable document-wide RTL — flips paragraph alignment and list indents</td></tr><tr><td><code>addRTLParagraph()</code></td><td><code>text, options</code></td><td>Single RTL paragraph in an otherwise LTR document</td></tr></tbody></table></div>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Full RTL document (Arabic)</span>
+doc.<span class="f">setDocumentRTL</span>(<span class="k">true</span>)
+doc.<span class="f">addHeading</span>(<span class="s">"مرحباً بكم في DOCXLib"</span>, <span class="n">1</span>)
+doc.<span class="f">addParagraph</span>(<span class="s">"هذا مستند منشأ باستخدام لغة Ring."</span>, <span class="k">NULL</span>)
+
+<span class="c"># Single RTL paragraph inside an LTR document</span>
+doc.<span class="f">addRTLParagraph</span>(<span class="s">"النص العربي هنا"</span>, <span class="k">NULL</span>)</code></pre></div>
+<h2 id="saving-the-document">Saving the Document<a class="anchor" href="#saving-the-document">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">if</span> doc.<span class="f">save</span>(<span class="s">"output.docx"</span>)
+    ? <span class="s">"Document saved successfully."</span>
+<span class="k">else</span>
+    ? <span class="s">"Error: save() failed."</span>
+<span class="k">ok</span></code></pre></div>
+<p><code>save()</code> returns <code>true</code> on success. It automatically:</p>
+<ol><li>Creates a temporary working directory</li><li>Writes all XML parts: <code>document.xml</code>, <code>styles.xml</code>, <code>settings.xml</code>, <code>numbering.xml</code>, <code>fontTable.xml</code>, <code>footnotes.xml</code>, <code>endnotes.xml</code>, <code>comments.xml</code>, header/footer files, and <code>theme/theme1.xml</code> (when a theme is set)</li><li>Copies all referenced image files into <code>word/media/</code></li><li>Assembles <code>[Content_Types].xml</code> and all <code>.rels</code> relationship files</li><li>Creates the ZIP archive (DOCX format) using Ring's built-in zip functions</li><li>Cleans up the temporary directory</li></ol>
+<div class="pager"><a href="navigation.html"><small>Previous</small>Notes, links and navigation</a><a class="next" href="charts.html"><small>Next</small>Charts</a></div>
+<footer class="site">DOCXLib - Word documents for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

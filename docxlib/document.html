@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Document setup and text · DOCXLib</title>
+<meta name="description" content="Metadata, page size, columns, themes, styles, headers and footers, paragraphs, rich text and lists.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">D</span>DOCXLib<small>Word documents for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="samples.html">Samples</a>
+<h4>Writer</h4>
+<a href="document.html" class="cur">Document setup and text</a>
+<a href="tables.html">Tables</a>
+<a href="images.html">Images, watermarks and borders</a>
+<a href="navigation.html">Notes, links and navigation</a>
+<a href="forms.html">Comments, forms, shapes and saving</a>
+<a href="charts.html">Charts</a>
+<a href="mailmerge.html">Complete example and mail merge</a>
+<h4>Reader</h4>
+<a href="wordreader.html">WordReader</a>
+</nav>
+<main>
+<article>
+<h1>Document setup and text</h1><p class="lead">Metadata, page size, columns, themes, styles, headers and footers, paragraphs, rich text and lists.</p>
+<h2 id="document-setup">Document Setup<a class="anchor" href="#document-setup">#</a></h2>
+<p>Setup methods configure global document properties and should be called <strong>before</strong> adding content.</p>
+<h3 id="document-metadata">Document Metadata<a class="anchor" href="#document-metadata">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Parameters</th><th>Description</th></tr></thead><tbody><tr><td><code>setTitle()</code></td><td><code>title : String</code></td><td>Sets the document title (written to core.xml)</td></tr><tr><td><code>setAuthor()</code></td><td><code>author : String</code></td><td>Sets the document author (written to core.xml)</td></tr><tr><td><code>setDefaultFont()</code></td><td><code>fontName, fontSize</code></td><td>Body font and size in pt. Defaults: Calibri, 11pt</td></tr><tr><td><code>addCustomProperty()</code></td><td><code>name, value</code></td><td>Add a custom document property (written to custom.xml)</td></tr></tbody></table></div>
+<h3 id="page-size-and-orientation">Page Size and Orientation<a class="anchor" href="#page-size-and-orientation">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Parameters</th><th>Description</th></tr></thead><tbody><tr><td><code>setPageSize()</code></td><td><code>size : String</code></td><td><code>"letter"</code>, <code>"a4"</code>, <code>"legal"</code>, <code>"a3"</code>, <code>"b5"</code>. Default: <code>letter</code></td></tr><tr><td><code>setCustomPageSize()</code></td><td><code>widthCm, heightCm</code></td><td>Exact page dimensions in centimetres</td></tr><tr><td><code>setOrientation()</code></td><td><code>orientation</code></td><td><code>"portrait"</code> or <code>"landscape"</code></td></tr><tr><td><code>setMargins()</code></td><td><code>top, bottom, left, right</code></td><td>Page margins in centimetres</td></tr><tr><td><code>setMarginsInches()</code></td><td><code>top, bottom, left, right</code></td><td>Page margins in inches</td></tr><tr><td><code>setNarrowMargins()</code></td><td>—</td><td>0.5" margins on all four sides</td></tr><tr><td><code>setWideMargins()</code></td><td>—</td><td>1.5" margins on all four sides</td></tr></tbody></table></div>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>doc.<span class="f">setPageSize</span>(<span class="s">"a4"</span>)
+doc.<span class="f">setMargins</span>(<span class="n">2.54</span>, <span class="n">2.54</span>, <span class="n">2.54</span>, <span class="n">2.54</span>)   <span class="c"># 1 inch all sides</span></code></pre></div>
+<h3 id="multi-column-layouts">Multi-Column Layouts<a class="anchor" href="#multi-column-layouts">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Parameters</th><th>Description</th></tr></thead><tbody><tr><td><code>setColumns()</code></td><td><code>numColumns, spaceCm</code></td><td>Set column count and gap in cm</td></tr><tr><td><code>setTwoColumns()</code></td><td>—</td><td>Two equal columns, 0.5 cm gap</td></tr><tr><td><code>setThreeColumns()</code></td><td>—</td><td>Three equal columns, 0.5 cm gap</td></tr><tr><td><code>addColumnBreak()</code></td><td>—</td><td>Insert a column break at the current position</td></tr><tr><td><code>addSectionBreak()</code></td><td><code>breakType, options</code></td><td>Insert a section break with optional layout</td></tr><tr><td><code>addLandscapeStart()</code></td><td>—</td><td>Begin a landscape section</td></tr><tr><td><code>addLandscapeEnd()</code></td><td>—</td><td>End the landscape section</td></tr></tbody></table></div>
+<p><code>addSectionBreak()</code> break types: <code>"continuous"</code>, <code>"nextPage"</code>, <code>"evenPage"</code>, <code>"oddPage"</code>. The second argument is an <strong>options list</strong> — pass <code>[]</code> when no options are needed:</p>
+<div class="tablewrap"><table><thead><tr><th>Option</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>:numColumns</code></td><td>Number</td><td>Column count for the new section (<code>2</code> or more enables multi-column)</td></tr><tr><td><code>:columnSpaceCm</code></td><td>Number</td><td>Gap between columns in cm</td></tr></tbody></table></div>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Two-column newsletter — begin on same page</span>
+doc.<span class="f">addSectionBreak</span>(<span class="s">"continuous"</span>, [:numColumns=<span class="n">2</span>, :columnSpaceCm=<span class="n">0.6</span>])
+doc.<span class="f">addParagraph</span>(<span class="s">"Left column content..."</span>, [])
+doc.<span class="f">addColumnBreak</span>()
+doc.<span class="f">addParagraph</span>(<span class="s">"Right column content..."</span>, [])
+
+<span class="c"># Return to single-column on the next page</span>
+doc.<span class="f">addSectionBreak</span>(<span class="s">"nextPage"</span>, [])
+
+<span class="c"># Landscape page within a portrait document</span>
+doc.<span class="f">addLandscapeStart</span>()
+doc.<span class="f">addTable</span>(wideData, options)
+doc.<span class="f">addLandscapeEnd</span>()</code></pre></div>
+<h3 id="document-themes">Document Themes<a class="anchor" href="#document-themes">#</a></h3>
+<p><code>setTheme()</code> applies a colour palette to all heading levels and writes <code>word/theme/theme1.xml</code>. Call it before <code>save()</code>.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>doc.<span class="f">setTheme</span>(<span class="s">"Blue"</span>)</code></pre></div>
+<div class="tablewrap"><table><thead><tr><th>Theme</th><th>Accent 1 (H1/H2)</th><th>Accent 2 (H3/H4)</th></tr></thead><tbody><tr><td><code>Office</code></td><td>#4472C4 Blue</td><td>#ED7D31 Orange</td></tr><tr><td><code>Blue</code></td><td>#1E6BB5 Deep Blue</td><td>#2E75B6 Mid Blue</td></tr><tr><td><code>Dark</code></td><td>#88C0D0 Ice Blue</td><td>#81A1C1 Steel Blue</td></tr><tr><td><code>Green</code></td><td>#375623 Forest</td><td>#70AD47 Lime</td></tr><tr><td><code>Red</code></td><td>#C00000 Dark Red</td><td>#FF0000 Red</td></tr><tr><td><code>Purple</code></td><td>#7030A0 Purple</td><td>#9B59B6 Violet</td></tr><tr><td><code>Teal</code></td><td>#00796B Teal</td><td>#009688 Medium Teal</td></tr><tr><td><code>Warm</code></td><td>#E65100 Deep Orange</td><td>#F57C00 Orange</td></tr></tbody></table></div>
+<h3 id="custom-paragraph-styles">Custom Paragraph Styles<a class="anchor" href="#custom-paragraph-styles">#</a></h3>
+<p><code>defineStyle()</code> registers a named paragraph style. Use the style name via <code>:style</code> in <code>addParagraph()</code>.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>doc.<span class="f">defineStyle</span>(<span class="s">"CalloutBox"</span>, [
+    :basedOn     = <span class="s">"Normal"</span>,
+    :bold        = <span class="k">true</span>,
+    :size        = <span class="n">11</span>,
+    :color       = <span class="s">"1E6BB5"</span>,
+    :bgColor     = <span class="s">"DEEAF1"</span>,
+    :align       = <span class="s">"center"</span>,
+    :spaceBefore = <span class="n">120</span>,
+    :spaceAfter  = <span class="n">120</span>
+])
+
+doc.<span class="f">addParagraph</span>(<span class="s">"This uses the custom style."</span>, [:style = <span class="s">"CalloutBox"</span>])</code></pre></div>
+<div class="tablewrap"><table><thead><tr><th><code>defineStyle</code> option</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>:basedOn</code></td><td>String</td><td>Parent style ID, e.g. <code>"Normal"</code>, <code>"Heading1"</code></td></tr><tr><td><code>:bold</code></td><td>true/false</td><td>Bold text</td></tr><tr><td><code>:italic</code></td><td>true/false</td><td>Italic text</td></tr><tr><td><code>:underline</code></td><td>true/false</td><td>Underlined text</td></tr><tr><td><code>:font</code></td><td>String</td><td>Font family name</td></tr><tr><td><code>:size</code></td><td>Number</td><td>Font size in points</td></tr><tr><td><code>:color</code></td><td>String</td><td>Text colour hex without <code>#</code></td></tr><tr><td><code>:align</code></td><td>String</td><td><code>"left"</code>, <code>"center"</code>, <code>"right"</code>, <code>"both"</code></td></tr><tr><td><code>:bgColor</code></td><td>String</td><td>Paragraph background fill colour hex</td></tr><tr><td><code>:spaceBefore</code></td><td>Number</td><td>Space before in twips (20 twips = 1 pt)</td></tr><tr><td><code>:spaceAfter</code></td><td>Number</td><td>Space after in twips</td></tr><tr><td><code>:lineSpacing</code></td><td>Number</td><td>Line spacing multiplier: 1.5, 2.0, etc.</td></tr><tr><td><code>:indent</code></td><td>Number</td><td>Left indent in twips</td></tr><tr><td><code>:keepNext</code></td><td>true/false</td><td>Keep with the next paragraph</td></tr><tr><td><code>:keepLines</code></td><td>true/false</td><td>Prevent splitting across pages</td></tr></tbody></table></div>
+<h2 id="headers-footers-and-page-numbers">Headers, Footers, and Page Numbers<a class="anchor" href="#headers-footers-and-page-numbers">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Parameters</th><th>Description</th></tr></thead><tbody><tr><td><code>setHeader()</code></td><td><code>text</code></td><td>Default header text (centred)</td></tr><tr><td><code>setFooter()</code></td><td><code>text</code></td><td>Default footer text</td></tr><tr><td><code>setHeaderFooter()</code></td><td><code>headerText, footerText</code></td><td>Set both in one call</td></tr><tr><td><code>showPageNumbers()</code></td><td><code>align</code></td><td>Add page numbers: <code>"left"</code>, <code>"center"</code>, <code>"right"</code></td></tr><tr><td><code>setFirstPageDifferent()</code></td><td><code>bEnable</code></td><td>Enable a different header/footer on page 1</td></tr><tr><td><code>setFirstPageHeader()</code></td><td><code>text</code></td><td>Header text for the first page only</td></tr><tr><td><code>setFirstPageFooter()</code></td><td><code>text</code></td><td>Footer text for the first page only</td></tr><tr><td><code>setEvenAndOddHeaders()</code></td><td><code>bEnable</code></td><td>Enable separate headers for even/odd pages</td></tr><tr><td><code>setEvenPageHeader()</code></td><td><code>text</code></td><td>Header text for even-numbered (left) pages</td></tr><tr><td><code>setEvenPageFooter()</code></td><td><code>text</code></td><td>Footer text for even-numbered pages</td></tr></tbody></table></div>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Standard header with page numbers</span>
+doc.<span class="f">setHeader</span>(<span class="s">"Annual Report 2026"</span>)
+doc.<span class="f">showPageNumbers</span>(<span class="s">"right"</span>)
+
+<span class="c"># Cover page — no header, subsequent pages with header</span>
+doc.<span class="f">setFirstPageDifferent</span>(<span class="k">true</span>)
+doc.<span class="f">setFirstPageHeader</span>(<span class="s">""</span>)          <span class="c"># blank on cover</span>
+doc.<span class="f">setHeader</span>(<span class="s">"Chapter 1 — Introduction"</span>)
+
+<span class="c"># Book-style even/odd headers</span>
+doc.<span class="f">setEvenAndOddHeaders</span>(<span class="k">true</span>)
+doc.<span class="f">setHeader</span>(<span class="s">"Ring Language Study"</span>)           <span class="c"># odd pages (right side)</span>
+doc.<span class="f">setEvenPageHeader</span>(<span class="s">"Mahmoud, 2026"</span>)   <span class="c"># even pages (left side)</span></code></pre></div>
+<h2 id="text-and-paragraphs">Text and Paragraphs<a class="anchor" href="#text-and-paragraphs">#</a></h2>
+<h3 id="addparagraph"><code>addParagraph()</code><a class="anchor" href="#addparagraph">#</a></h3>
+<p>The primary content method. Pass <code>[]</code> or <code>NULL</code> as the second argument to use all defaults.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>doc.<span class="f">addParagraph</span>(<span class="s">"Plain text paragraph."</span>, [])
+doc.<span class="f">addParagraph</span>(<span class="s">"Bold red heading"</span>, [:bold=<span class="k">true</span>, :color=<span class="s">"C00000"</span>, :size=<span class="n">14</span>])
+doc.<span class="f">addParagraph</span>(<span class="s">"Centred note"</span>,     [:align=<span class="s">"center"</span>, :italic=<span class="k">true</span>])
+doc.<span class="f">addParagraph</span>(<span class="s">"Custom style"</span>,     [:style=<span class="s">"CalloutBox"</span>])</code></pre></div>
+<div class="tablewrap"><table><thead><tr><th>Option</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>:bold</code></td><td>true/false</td><td>Bold text</td></tr><tr><td><code>:italic</code></td><td>true/false</td><td>Italic text</td></tr><tr><td><code>:underline</code></td><td>true/false</td><td>Underlined text</td></tr><tr><td><code>:size</code></td><td>Number</td><td>Font size in points</td></tr><tr><td><code>:font</code></td><td>String</td><td>Font family name</td></tr><tr><td><code>:color</code></td><td>String</td><td>Text colour hex, e.g. <code>"C00000"</code></td></tr><tr><td><code>:charStyle</code></td><td>String</td><td>Named character style, e.g. <code>"Strong"</code>, <code>"Emphasis"</code></td></tr><tr><td><code>:lang</code></td><td>String</td><td>BCP 47 language tag, e.g. <code>"ar-SA"</code>, <code>"fr-FR"</code>, <code>"de-DE"</code></td></tr><tr><td><code>:align</code></td><td>String</td><td><code>"left"</code>, <code>"center"</code>, <code>"right"</code>, <code>"both"</code></td></tr><tr><td><code>:style</code></td><td>String</td><td>Named paragraph style</td></tr><tr><td><code>:bgColor</code></td><td>String</td><td>Paragraph background colour hex</td></tr><tr><td><code>:spaceBefore</code></td><td>Number</td><td>Space before in twips (20 twips = 1 pt)</td></tr><tr><td><code>:spaceAfter</code></td><td>Number</td><td>Space after in twips</td></tr><tr><td><code>:lineSpacing</code></td><td>Number</td><td>Line spacing multiplier, e.g. <code>1.5</code></td></tr><tr><td><code>:indent</code></td><td>Number</td><td>Left indent in twips</td></tr><tr><td><code>:keepNext</code></td><td>true/false</td><td>Keep this paragraph on the same page as the next</td></tr><tr><td><code>:keepLines</code></td><td>true/false</td><td>Prevent the paragraph from splitting across pages</td></tr><tr><td><code>:suppressLineNumbers</code></td><td>true/false</td><td>Exclude from line numbering</td></tr><tr><td><code>:contextualSpacing</code></td><td>true/false</td><td>Suppress spacing between same-style paragraphs</td></tr><tr><td><code>:widowControl</code></td><td>false</td><td>Set <code>false</code> to disable widow/orphan protection (Word default is on)</td></tr><tr><td><code>:noHyphenate</code></td><td>true</td><td>Suppress automatic hyphenation on this paragraph</td></tr></tbody></table></div>
+<h3 id="headings-and-titles">Headings and Titles<a class="anchor" href="#headings-and-titles">#</a></h3>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>doc.<span class="f">addHeading</span>(<span class="s">"Chapter 1 — Introduction"</span>, <span class="n">1</span>)   <span class="c"># Heading 1</span>
+doc.<span class="f">addHeading</span>(<span class="s">"1.1 Background"</span>, <span class="n">2</span>)              <span class="c"># Heading 2</span>
+doc.<span class="f">addHeading</span>(<span class="s">"Sub-section detail"</span>, <span class="n">3</span>)          <span class="c"># Heading 3  (levels 1–6)</span>
+doc.<span class="f">addTitle</span>(<span class="s">"Document Title"</span>)                   <span class="c"># Title style</span>
+doc.<span class="f">addSubtitle</span>(<span class="s">"A subtitle line"</span>)               <span class="c"># Subtitle style</span></code></pre></div>
+<h3 id="addrichparagraph-mixed-formatting"><code>addRichParagraph()</code> — Mixed Formatting<a class="anchor" href="#addrichparagraph-mixed-formatting">#</a></h3>
+<p>Build a paragraph from an explicit list of <code>[text, options]</code> run pairs. Each run can carry its own bold, italic, colour, size, font, language, and character style.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>doc.<span class="f">addRichParagraph</span>([
+    [<span class="s">"Status: "</span>,  []],
+    [<span class="s">"Passed"</span>,    [:bold=<span class="k">true</span>, :color=<span class="s">"375623"</span>]],
+    [<span class="s">"  —  Score: "</span>, []],
+    [<span class="s">"98/100"</span>,    [:bold=<span class="k">true</span>, :color=<span class="s">"1E6BB5"</span>, :size=<span class="n">14</span>]]
+], [:align=<span class="s">"center"</span>])
+
+<span class="c"># Language-tagged runs (Arabic + English in one paragraph)</span>
+doc.<span class="f">addRichParagraph</span>([
+    [<span class="s">"مرحبا"</span>,    [:font=<span class="s">"Arial"</span>, :lang=<span class="s">"ar-SA"</span>]],
+    [<span class="s">" — Hello"</span>, [:lang=<span class="s">"en-US"</span>]]
+], [])
+
+<span class="c"># Character styles</span>
+doc.<span class="f">addRichParagraph</span>([
+    [<span class="s">"See "</span>,         []],
+    [<span class="s">"ring-lang.github.io"</span>, [:charStyle=<span class="s">"Hyperlink"</span>]]
+], [])</code></pre></div>
+<p>Run-level option keys: <code>:text</code>, <code>:bold</code>, <code>:italic</code>, <code>:underline</code>, <code>:color</code>, <code>:size</code>, <code>:font</code>, <code>:bgColor</code>, <code>:charStyle</code>, <code>:lang</code>.</p>
+<h3 id="shorthand-methods">Shorthand Methods<a class="anchor" href="#shorthand-methods">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>bold(text)</code></td><td>Bold paragraph</td></tr><tr><td><code>italic(text)</code></td><td>Italic paragraph</td></tr><tr><td><code>underline(text)</code></td><td>Underlined paragraph</td></tr><tr><td><code>colored(text, color)</code></td><td>Coloured text (hex colour)</td></tr><tr><td><code>styled(text, font, size, color)</code></td><td>Single-call full style</td></tr><tr><td><code>centered(text)</code></td><td>Centre-aligned paragraph</td></tr><tr><td><code>rightAligned(text)</code></td><td>Right-aligned paragraph</td></tr><tr><td><code>justified(text)</code></td><td>Justified paragraph</td></tr><tr><td><code>addBlockQuote(text)</code></td><td>Indented block-quote paragraph</td></tr><tr><td><code>addCaption(text)</code></td><td>Small centred italic caption</td></tr><tr><td><code>addAbstract(text)</code></td><td>Indented abstract block with bold "Abstract" heading</td></tr><tr><td><code>addKeywords(text)</code></td><td>Keywords line with bold "Keywords:" prefix</td></tr><tr><td><code>addEmptyParagraph()</code></td><td>One blank line</td></tr><tr><td><code>addHorizontalLine()</code></td><td>Full-width horizontal rule</td></tr><tr><td><code>addPageBreak()</code></td><td>Hard page break</td></tr><tr><td><code>addLineBreak()</code></td><td>Soft line break within a paragraph</td></tr></tbody></table></div>
+<h3 id="shaded-and-bordered-paragraphs">Shaded and Bordered Paragraphs<a class="anchor" href="#shaded-and-bordered-paragraphs">#</a></h3>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Solid background colour</span>
+doc.<span class="f">addShadedParagraph</span>(<span class="s">"Important note"</span>, <span class="s">"FFF3CD"</span>, [:bold=<span class="k">true</span>])
+
+<span class="c"># Full border box with optional background</span>
+doc.<span class="f">addBorderedParagraph</span>(<span class="s">"Critical warning"</span>, [
+    :borderStyle = <span class="s">"single"</span>,
+    :borderColor = <span class="s">"C00000"</span>,
+    :bgColor     = <span class="s">"FDECEA"</span>,
+    :spaceBefore = <span class="n">80</span>,
+    :spaceAfter  = <span class="n">80</span>,
+    :indent      = <span class="n">240</span>
+])</code></pre></div>
+<h3 id="widoworphan-control-and-auto-hyphenation">Widow/Orphan Control and Auto-Hyphenation<a class="anchor" href="#widoworphan-control-and-auto-hyphenation">#</a></h3>
+<p>Word protects against widows (last line stranded on the next page) and orphans (first line stranded at the bottom) by default. You can also suppress automatic hyphenation per paragraph — useful for technical terms, URLs, and headings.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Disable widow/orphan protection for a data-dense paragraph</span>
+doc.<span class="f">addParagraph</span>(denseText, [:align=<span class="s">"both"</span>, :widowControl=<span class="k">false</span>])
+
+<span class="c"># Suppress auto-hyphenation (useful for URLs, product codes, headings)</span>
+doc.<span class="f">addParagraph</span>(longTechnicalTerm, [:noHyphenate=<span class="k">true</span>])
+
+<span class="c"># Both together — dense justified paragraph that must not be hyphenated</span>
+doc.<span class="f">addParagraph</span>(body, [:align=<span class="s">"both"</span>, :widowControl=<span class="k">false</span>, :noHyphenate=<span class="k">true</span>])</code></pre></div>
+<h2 id="lists">Lists<a class="anchor" href="#lists">#</a></h2>
+<p>DOCXLib generates proper Word OOXML list numbering — not manually inserted bullet characters.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Simple bullet list</span>
+doc.<span class="f">addBulletList</span>([<span class="s">"Ring language"</span>, <span class="s">"Python"</span>, <span class="s">"JavaScript"</span>])
+
+<span class="c"># Numbered list</span>
+doc.<span class="f">addNumberedList</span>([<span class="s">"Install Ring"</span>, <span class="s">"Load docxlib.ring"</span>, <span class="s">"Call save()"</span>])
+
+<span class="c"># Nested bullet list — inner list items are sub-lists</span>
+doc.<span class="f">addNestedBulletList</span>([
+    <span class="s">"Programming Languages"</span>,
+    [<span class="s">"Ring"</span>, <span class="s">"Python"</span>, <span class="s">"Java"</span>],
+    <span class="s">"Databases"</span>,
+    [<span class="s">"SQLite"</span>, <span class="s">"MySQL"</span>]
+])
+
+<span class="c"># Nested numbered list</span>
+doc.<span class="f">addNestedNumberedList</span>([
+    <span class="s">"Phase 1 — Design"</span>,
+    [<span class="s">"Requirements"</span>, <span class="s">"Architecture"</span>],
+    <span class="s">"Phase 2 — Development"</span>
+])</code></pre></div>
+<div class="pager"><a href="samples.html"><small>Previous</small>Samples</a><a class="next" href="tables.html"><small>Next</small>Tables</a></div>
+<footer class="site">DOCXLib - Word documents for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>
