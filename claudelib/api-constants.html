@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Constants · ClaudeLib</title>
+<meta name="description" content="The models, content types, media types, roles and stop reasons.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">C</span>ClaudeLib<small>The Claude API for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="samples.html">Samples</a>
+<h4>API reference</h4>
+<a href="api-client.html">ClaudeClient</a>
+<a href="api-chat.html">ClaudeChat, messages and responses</a>
+<a href="api-constants.html" class="cur">Constants</a>
+</nav>
+<main>
+<article>
+<h1>Constants</h1><p class="lead">The models, content types, media types, roles and stop reasons.</p>
+<h2 id="models">Models<a class="anchor" href="#models">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Constant</th><th>Model ID</th><th>Notes</th></tr></thead><tbody><tr><td><code>CLAUDELIB_MODEL_FABLE_51</code></td><td><code>claude-fable-5-1</code></td><td>Most capable model</td></tr><tr><td><code>CLAUDELIB_MODEL_FABLE_5</code></td><td><code>claude-fable-5</code></td><td></td></tr><tr><td><code>CLAUDELIB_MODEL_OPUS_55</code></td><td><code>claude-opus-5-5</code></td><td>Current Opus</td></tr><tr><td><code>CLAUDELIB_MODEL_OPUS_5</code></td><td><code>claude-opus-5</code></td><td></td></tr><tr><td><code>CLAUDELIB_MODEL_OPUS_48</code></td><td><code>claude-opus-4-8</code></td><td></td></tr><tr><td><code>CLAUDELIB_MODEL_OPUS_47</code></td><td><code>claude-opus-4-7</code></td><td></td></tr><tr><td><code>CLAUDELIB_MODEL_OPUS_46</code></td><td><code>claude-opus-4-6</code></td><td></td></tr><tr><td><code>CLAUDELIB_MODEL_OPUS_45</code></td><td><code>claude-opus-4-5-20251101</code></td><td></td></tr><tr><td><code>CLAUDELIB_MODEL_SONNET_55</code></td><td><code>claude-sonnet-5-5</code></td><td>Current Sonnet</td></tr><tr><td><code>CLAUDELIB_MODEL_SONNET_5</code></td><td><code>claude-sonnet-5</code></td><td></td></tr><tr><td><code>CLAUDELIB_MODEL_SONNET_46</code></td><td><code>claude-sonnet-4-6</code></td><td></td></tr><tr><td><code>CLAUDELIB_MODEL_SONNET_45</code></td><td><code>claude-sonnet-4-5-20250929</code></td><td></td></tr><tr><td><code>CLAUDELIB_MODEL_SONNET_4</code></td><td><code>claude-sonnet-4-20250514</code></td><td>Deprecated by Anthropic</td></tr><tr><td><code>CLAUDELIB_MODEL_HAIKU_55</code></td><td><code>claude-haiku-5-5</code></td><td>Current Haiku</td></tr><tr><td><code>CLAUDELIB_MODEL_HAIKU_45</code></td><td><code>claude-haiku-4-5-20251001</code></td><td></td></tr><tr><td><code>CLAUDELIB_MODEL_DEFAULT</code></td><td>Same as <code>CLAUDELIB_MODEL_SONNET_45</code></td><td>Used by new clients</td></tr></tbody></table></div>
+<h2 id="content-types">Content Types<a class="anchor" href="#content-types">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Constant</th><th>Value</th></tr></thead><tbody><tr><td><code>CLAUDELIB_CONTENT_TEXT</code></td><td><code>"text"</code></td></tr><tr><td><code>CLAUDELIB_CONTENT_IMAGE</code></td><td><code>"image"</code></td></tr><tr><td><code>CLAUDELIB_CONTENT_DOCUMENT</code></td><td><code>"document"</code></td></tr></tbody></table></div>
+<h2 id="media-types">Media Types<a class="anchor" href="#media-types">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Constant</th><th>Value</th></tr></thead><tbody><tr><td><code>CLAUDELIB_MEDIA_JPEG</code></td><td><code>"image/jpeg"</code></td></tr><tr><td><code>CLAUDELIB_MEDIA_PNG</code></td><td><code>"image/png"</code></td></tr><tr><td><code>CLAUDELIB_MEDIA_GIF</code></td><td><code>"image/gif"</code></td></tr><tr><td><code>CLAUDELIB_MEDIA_WEBP</code></td><td><code>"image/webp"</code></td></tr><tr><td><code>CLAUDELIB_MEDIA_PDF</code></td><td><code>"application/pdf"</code></td></tr><tr><td><code>CLAUDELIB_MEDIA_TXT</code></td><td><code>"text/plain"</code></td></tr></tbody></table></div>
+<h2 id="roles">Roles<a class="anchor" href="#roles">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Constant</th><th>Value</th></tr></thead><tbody><tr><td><code>CLAUDELIB_ROLE_USER</code></td><td><code>"user"</code></td></tr><tr><td><code>CLAUDELIB_ROLE_ASSISTANT</code></td><td><code>"assistant"</code></td></tr></tbody></table></div>
+<h2 id="stop-reasons">Stop Reasons<a class="anchor" href="#stop-reasons">#</a></h2>
+<p>Compare these with <code>ClaudeResponse.getStopReason()</code>.</p>
+<div class="tablewrap"><table><thead><tr><th>Constant</th><th>Value</th><th>Meaning</th></tr></thead><tbody><tr><td><code>CLAUDELIB_STOP_END_TURN</code></td><td><code>"end_turn"</code></td><td>Claude finished its answer</td></tr><tr><td><code>CLAUDELIB_STOP_MAX_TOKENS</code></td><td><code>"max_tokens"</code></td><td>The answer reached the max tokens limit</td></tr><tr><td><code>CLAUDELIB_STOP_SEQUENCE</code></td><td><code>"stop_sequence"</code></td><td>The answer reached one of the stop sequences</td></tr></tbody></table></div>
+<div class="pager"><a href="api-chat.html"><small>Previous</small>ClaudeChat, messages and responses</a><span></span></div>
+<footer class="site">ClaudeLib - The Claude API for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

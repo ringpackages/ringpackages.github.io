@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samples · ClaudeLib</title>
+<meta name="description" content="The sample programs of the package.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">C</span>ClaudeLib<small>The Claude API for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="samples.html" class="cur">Samples</a>
+<h4>API reference</h4>
+<a href="api-client.html">ClaudeClient</a>
+<a href="api-chat.html">ClaudeChat, messages and responses</a>
+<a href="api-constants.html">Constants</a>
+</nav>
+<main>
+<article>
+<h1>Samples</h1><p class="lead">The sample programs of the package.</p>
+<p>See the folder <code>samples/UsingClaudeLib</code>. The samples read the API key from the file <code>claude_api_key.txt</code> in the same folder. Each sample name links to its source code in this documentation (below the table) and to the file on GitHub.</p>
+<div class="tablewrap"><table><thead><tr><th>Sample</th><th>Description</th><th>Code</th></tr></thead><tbody><tr><td><a href="#sample1basicring"><code>sample1_basic.ring</code></a></td><td>Questions, system prompt, model selection, conversation, response details, error handling</td><td><a href="https://github.com/ringpackages/claudelib/blob/main/samples/UsingClaudeLib/sample1_basic.ring">GitHub</a></td></tr><tr><td><a href="#sample2advancedring"><code>sample2_advanced.ring</code></a></td><td>Multiple chats, temperature, max tokens, stop sequences, thinking, debug mode, building messages, top_p/top_k</td><td><a href="https://github.com/ringpackages/claudelib/blob/main/samples/UsingClaudeLib/sample2_advanced.ring">GitHub</a></td></tr><tr><td><a href="#sample3filesring"><code>sample3_files.ring</code></a></td><td>Images (file and URL), PDF and text documents, auto-detected files, multi-modal messages</td><td><a href="https://github.com/ringpackages/claudelib/blob/main/samples/UsingClaudeLib/sample3_files.ring">GitHub</a></td></tr><tr><td><a href="#sample4chatbotring"><code>sample4_chatbot.ring</code></a></td><td>Interactive console chatbot with commands</td><td><a href="https://github.com/ringpackages/claudelib/blob/main/samples/UsingClaudeLib/sample4_chatbot.ring">GitHub</a></td></tr></tbody></table></div>
+<h2 id="source-code">Source code<a class="anchor" href="#source-code">#</a></h2>
+<h3 id="sample1basicring">sample1_basic.ring<a class="anchor" href="#sample1basicring">#</a></h3>
+<details class="src"><summary>samples/UsingClaudeLib/sample1_basic.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingClaudeLib/sample1_basic.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"claudelib.ring"</span>
+
+<span class="k">func</span> <span class="f">main</span>
+
+	<span class="c"># ====================================================================</span>
+	<span class="c">#  Example 1: Quick Question (Simplest Usage)</span>
+	<span class="c"># ====================================================================</span>
+
+	<span class="k">see</span> <span class="s">"=== Example 1: Quick Question ==="</span> + nl + nl
+
+	oClient = <span class="k">new</span> <span class="t">ClaudeClient</span>(read(<span class="s">"claude_api_key.txt"</span>))
+
+	cAnswer = oClient.<span class="f">ask</span>(<span class="s">"What is the Ring programming language?"</span>)
+	<span class="k">see</span> <span class="s">"Answer: "</span> + cAnswer + nl + nl
+
+	<span class="c"># ====================================================================</span>
+	<span class="c">#  Example 2: Question with System Prompt</span>
+	<span class="c"># ====================================================================</span>
+
+	<span class="k">see</span> <span class="s">"=== Example 2: System Prompt ==="</span> + nl + nl
+
+	cAnswer = oClient.<span class="f">askWithSystem</span>(
+		<span class="s">"Explain closures in simple terms."</span>,
+		<span class="s">"You are a programming tutor. Keep answers under 100 words."</span>
+	)
+	<span class="k">see</span> <span class="s">"Answer: "</span> + cAnswer + nl + nl
+
+	<span class="c"># ====================================================================</span>
+	<span class="c">#  Example 3: Selecting a Specific Model</span>
+	<span class="c"># ====================================================================</span>
+
+	<span class="k">see</span> <span class="s">"=== Example 3: Model Selection ==="</span> + nl + nl
+
+	<span class="c"># Use Haiku for faster, cheaper responses</span>
+	oClient.<span class="f">setModel</span>(CLAUDELIB_MODEL_HAIKU_45)
+	cAnswer = oClient.<span class="f">ask</span>(<span class="s">"What is 42 * 7?"</span>)
+	<span class="k">see</span> <span class="s">"Haiku says: "</span> + cAnswer + nl + nl
+
+	<span class="c"># Switch to Opus for complex reasoning</span>
+	oClient.<span class="f">setModel</span>(CLAUDELIB_MODEL_OPUS_46)
+	cAnswer = oClient.<span class="f">ask</span>(<span class="s">"Explain the P vs NP problem briefly."</span>)
+	<span class="k">see</span> <span class="s">"Opus says: "</span> + cAnswer + nl + nl
+
+	<span class="c"># Switch back to Sonnet (balanced)</span>
+	oClient.<span class="f">setModel</span>(CLAUDELIB_MODEL_SONNET_45)
+
+	<span class="c"># ====================================================================</span>
+	<span class="c">#  Example 4: Multi-turn Conversation</span>
+	<span class="c"># ====================================================================</span>
+
+	<span class="k">see</span> <span class="s">"=== Example 4: Multi-turn Conversation ==="</span> + nl + nl
+
+	<span class="c"># Create a named chat session</span>
+	<span class="c"># createChat() stores by ref(), so oChat and the stored copy</span>
+	<span class="c"># are the same object - modifications are shared.</span>
+	oChat = oClient.<span class="f">createChat</span>(<span class="s">"math-tutor"</span>)
+	oChat.<span class="f">setSystem</span>(<span class="s">"You are a math tutor. Be concise."</span>)
+
+	<span class="c"># First question</span>
+	oChat.<span class="f">addUserText</span>(<span class="s">"What is the Pythagorean theorem?"</span>)
+	oResponse = oClient.<span class="f">sendChat</span>(oChat)
+	<span class="k">see</span> <span class="s">"Turn 1: "</span> + oResponse.<span class="f">getText</span>() + nl + nl
+
+	<span class="c"># Follow-up (context is maintained)</span>
+	oChat.<span class="f">addUserText</span>(<span class="s">"Can you give me a real-world example?"</span>)
+	oResponse = oClient.<span class="f">sendChat</span>(oChat)
+	<span class="k">see</span> <span class="s">"Turn 2: "</span> + oResponse.<span class="f">getText</span>() + nl + nl
+
+	<span class="c"># Check conversation history</span>
+	<span class="k">see</span> <span class="s">"Messages in chat: "</span> + oChat.<span class="f">getMessageCount</span>() + nl + nl
+
+	<span class="c"># ====================================================================</span>
+	<span class="c">#  Example 5: Response Metadata</span>
+	<span class="c"># ====================================================================</span>
+
+	<span class="k">see</span> <span class="s">"=== Example 5: Response Metadata ==="</span> + nl + nl
+
+	oChat2 = oClient.<span class="f">createChat</span>(<span class="s">"meta-test"</span>)
+	oChat2.<span class="f">addUserText</span>(<span class="s">"Hello Claude!"</span>)
+	oResponse = oClient.<span class="f">sendChat</span>(oChat2)
+
+	<span class="k">see</span> <span class="s">"Response ID    : "</span> + oResponse.<span class="f">getID</span>() + nl
+	<span class="k">see</span> <span class="s">"Model Used     : "</span> + oResponse.<span class="f">getModel</span>() + nl
+	<span class="k">see</span> <span class="s">"Stop Reason    : "</span> + oResponse.<span class="f">getStopReason</span>() + nl
+	<span class="k">see</span> <span class="s">"Input Tokens   : "</span> + oResponse.<span class="f">getInputTokens</span>() + nl
+	<span class="k">see</span> <span class="s">"Output Tokens  : "</span> + oResponse.<span class="f">getOutputTokens</span>() + nl
+	<span class="k">see</span> <span class="s">"Total Tokens   : "</span> + oResponse.<span class="f">getTotalTokens</span>() + nl
+	<span class="k">see</span> <span class="s">"Text           : "</span> + oResponse.<span class="f">getText</span>() + nl + nl
+
+	<span class="c"># ====================================================================</span>
+	<span class="c">#  Example 6: Error Handling</span>
+	<span class="c"># ====================================================================</span>
+
+	<span class="k">see</span> <span class="s">"=== Example 6: Error Handling ==="</span> + nl + nl
+
+	oBadClient = <span class="k">new</span> <span class="t">ClaudeClient</span>(<span class="s">"invalid-key"</span>)
+	cAnswer = oBadClient.<span class="f">ask</span>(<span class="s">"Hello?"</span>)
+	<span class="k">if</span> cAnswer = <span class="s">""</span>
+		<span class="k">see</span> <span class="s">"Error occurred: "</span> + oBadClient.<span class="f">getLastError</span>() + nl + nl
+	<span class="k">ok</span>
+
+	<span class="k">see</span> <span class="s">"=== All Basic Examples Complete ==="</span> + nl</code></pre></div></details>
+<h3 id="sample2advancedring">sample2_advanced.ring<a class="anchor" href="#sample2advancedring">#</a></h3>
+<details class="src"><summary>samples/UsingClaudeLib/sample2_advanced.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingClaudeLib/sample2_advanced.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"claudelib.ring"</span>
+
+<span class="k">func</span> <span class="f">main</span>
+
+	oClient = <span class="k">new</span> <span class="t">ClaudeClient</span>(read(<span class="s">"claude_api_key.txt"</span>))
+
+	<span class="c"># ====================================================================</span>
+	<span class="c">#  Example 1: Managing Multiple Chat Sessions</span>
+	<span class="c"># ====================================================================</span>
+
+	<span class="k">see</span> <span class="s">"=== Example 1: Multiple Chat Sessions ==="</span> + nl + nl
+
+	<span class="c"># Create different chats for different purposes</span>
+
+	oChatCode = oClient.<span class="f">createChat</span>(<span class="s">"coding-help"</span>)
+	oChatCode.<span class="f">setSystem</span>(<span class="s">"You are an expert Ring programming language developer."</span>)
+
+	oChatWrite = oClient.<span class="f">createChat</span>(<span class="s">"writing-help"</span>)
+	oChatWrite.<span class="f">setSystem</span>(<span class="s">"You are a creative writing assistant."</span>)
+
+	oChatMath = oClient.<span class="f">createChat</span>(<span class="s">"math-help"</span>)
+	oChatMath.<span class="f">setSystem</span>(<span class="s">"You are a math professor. Show your work step by step."</span>)
+
+	<span class="c"># List all active chats (index-based loop, index starts from 1)</span>
+	<span class="k">see</span> <span class="s">"Active chats: "</span> + nl
+	aChats = oClient.<span class="f">getChatList</span>()
+	nCount = len(aChats)
+	<span class="k">for</span> nIdx = <span class="n">1</span> <span class="k">to</span> nCount
+		<span class="k">see</span> <span class="s">"  - "</span> + aChats[nIdx] + nl
+	<span class="k">next</span>
+	<span class="k">see</span> <span class="s">"Total: "</span> + oClient.<span class="f">getChatCount</span>() + <span class="s">" chats"</span> + nl + nl
+
+	<span class="c"># Send messages to different chats using their IDs</span>
+	oResp1 = oClient.<span class="f">sendToChat</span>(<span class="s">"coding-help"</span>, 
+		<span class="s">"How do I create a class in Ring?"</span>)
+	<span class="k">see</span> <span class="s">"Coding chat: "</span> + oResp1.<span class="f">getText</span>() + nl + nl
+
+	oResp2 = oClient.<span class="f">sendToChat</span>(<span class="s">"writing-help"</span>, 
+		<span class="s">"Give me an opening line for a mystery novel."</span>)
+	<span class="k">see</span> <span class="s">"Writing chat: "</span> + oResp2.<span class="f">getText</span>() + nl + nl
+
+	oResp3 = oClient.<span class="f">sendToChat</span>(<span class="s">"math-help"</span>, 
+		<span class="s">"Solve: 2x + 5 = 17"</span>)
+	<span class="k">see</span> <span class="s">"Math chat: "</span> + oResp3.<span class="f">getText</span>() + nl + nl
+
+	<span class="c"># Continue a specific conversation (history is preserved)</span>
+	oResp4 = oClient.<span class="f">sendToChat</span>(<span class="s">"coding-help"</span>, 
+		<span class="s">"How do I add methods to that class?"</span>)
+	<span class="k">see</span> <span class="s">"Coding follow-up: "</span> + oResp4.<span class="f">getText</span>() + nl + nl
+
+	<span class="c"># Delete a chat when done</span>
+	oClient.<span class="f">deleteChat</span>(<span class="s">"writing-help"</span>)
+	<span class="k">see</span> <span class="s">"After deleting writing-help, chats: "</span> + 
+		oClient.<span class="f">getChatCount</span>() + nl + nl
+
+	<span class="c"># ====================================================================</span>
+	<span class="c">#  Example 2: Temperature Control</span>
+	<span class="c"># ====================================================================</span>
+
+	<span class="k">see</span> <span class="s">"=== Example 2: Temperature Control ==="</span> + nl + nl
+
+	<span class="c"># Note: Claude 4.7 and later models accept only the default sampling,</span>
+	<span class="c"># so the library skips temperature/top_p/top_k for these models</span>
+	<span class="k">if</span> ! oClient.<span class="f">supportsSampling</span>()
+		<span class="k">see</span> <span class="s">"("</span> + oClient.<span class="f">getModel</span>() + <span class="s">" ignores temperature)"</span> + nl + nl
+	<span class="k">ok</span>
+
+	<span class="c"># Low temperature = more deterministic/focused</span>
+	oClient.<span class="f">setTemperature</span>(<span class="n">0.1</span>)
+	oChat = oClient.<span class="f">createChat</span>(<span class="s">"temp-low"</span>)
+	oChat.<span class="f">addUserText</span>(<span class="s">"List 3 prime numbers."</span>)
+	oResponse = oClient.<span class="f">sendChat</span>(oChat)
+	<span class="k">see</span> <span class="s">"Low temp (0.1): "</span> + oResponse.<span class="f">getText</span>() + nl + nl
+
+	<span class="c"># High temperature = more creative/varied</span>
+	oClient.<span class="f">setTemperature</span>(<span class="n">0.9</span>)
+	oChatHigh = oClient.<span class="f">createChat</span>(<span class="s">"temp-high"</span>)
+	oChatHigh.<span class="f">addUserText</span>(<span class="s">"Write a haiku about programming."</span>)
+	oResponse = oClient.<span class="f">sendChat</span>(oChatHigh)
+	<span class="k">see</span> <span class="s">"High temp (0.9): "</span> + oResponse.<span class="f">getText</span>() + nl + nl
+
+	<span class="c"># Reset temperature to default</span>
+	oClient.<span class="f">setTemperature</span>(-<span class="n">1</span>)
+
+	<span class="c"># ====================================================================</span>
+	<span class="c">#  Example 3: Max Tokens Control</span>
+	<span class="c"># ====================================================================</span>
+
+	<span class="k">see</span> <span class="s">"=== Example 3: Max Tokens Control ==="</span> + nl + nl
+
+	oClient.<span class="f">setMaxTokens</span>(<span class="n">50</span>)
+	oShortChat = oClient.<span class="f">createChat</span>(<span class="s">"short-response"</span>)
+	oShortChat.<span class="f">addUserText</span>(<span class="s">"Explain quantum computing."</span>)
+	oResponse = oClient.<span class="f">sendChat</span>(oShortChat)
+	<span class="k">see</span> <span class="s">"Short response: "</span> + oResponse.<span class="f">getText</span>() + nl
+	<span class="k">see</span> <span class="s">"Stop reason: "</span> + oResponse.<span class="f">getStopReason</span>() + nl + nl
+
+	<span class="c"># Restore default</span>
+	oClient.<span class="f">setMaxTokens</span>(<span class="n">4096</span>)
+
+	<span class="c"># ====================================================================</span>
+	<span class="c">#  Example 4: Stop Sequences</span>
+	<span class="c"># ====================================================================</span>
+
+	<span class="k">see</span> <span class="s">"=== Example 4: Stop Sequences ==="</span> + nl + nl
+
+	oClient.<span class="f">addStopSequence</span>(<span class="s">"END"</span>)
+	oClient.<span class="f">addStopSequence</span>(<span class="s">"STOP"</span>)
+
+	oStopChat = oClient.<span class="f">createChat</span>(<span class="s">"stop-test"</span>)
+	oStopChat.<span class="f">setSystem</span>(<span class="s">"When you finish your answer, write END on a new line."</span>)
+	oStopChat.<span class="f">addUserText</span>(<span class="s">"Name 3 colors."</span>)
+	oResponse = oClient.<span class="f">sendChat</span>(oStopChat)
+	<span class="k">see</span> <span class="s">"With stop sequence: "</span> + oResponse.<span class="f">getText</span>() + nl
+	<span class="k">see</span> <span class="s">"Stop reason: "</span> + oResponse.<span class="f">getStopReason</span>() + nl + nl
+
+	oClient.<span class="f">clearStopSequences</span>()
+
+	<span class="c"># ====================================================================</span>
+	<span class="c">#  Example 5: Extended Thinking</span>
+	<span class="c"># ====================================================================</span>
+
+	<span class="k">see</span> <span class="s">"=== Example 5: Extended Thinking ==="</span> + nl + nl
+
+	<span class="c"># Older models (like Sonnet 4.5) use the thinking budget (tokens)</span>
+	<span class="c"># Newer models (4.6 and later) use adaptive thinking and ignore it</span>
+	oClient.<span class="f">setBudgetTokens</span>(<span class="n">2000</span>)
+	oClient.<span class="f">setModel</span>(CLAUDELIB_MODEL_SONNET_55)
+
+	oThinkChat = oClient.<span class="f">createChat</span>(<span class="s">"thinking-test"</span>)
+	oThinkChat.<span class="f">addUserText</span>(<span class="s">"What is 127 * 389? Think step by step."</span>)
+	oResponse = oClient.<span class="f">sendChat</span>(oThinkChat)
+
+	<span class="k">if</span> oResponse.<span class="f">getThinking</span>() != <span class="s">""</span>
+		<span class="k">see</span> <span class="s">"Thinking: "</span> + oResponse.<span class="f">getThinking</span>() + nl + nl
+	<span class="k">ok</span>
+	<span class="k">see</span> <span class="s">"Answer: "</span> + oResponse.<span class="f">getText</span>() + nl + nl
+
+	oClient.<span class="f">setBudgetTokens</span>(<span class="n">0</span>)
+	oClient.<span class="f">setModel</span>(CLAUDELIB_MODEL_DEFAULT)
+
+	<span class="c"># ====================================================================</span>
+	<span class="c">#  Example 6: Verbose / Debug Mode</span>
+	<span class="c"># ====================================================================</span>
+
+	<span class="k">see</span> <span class="s">"=== Example 6: Debug Mode ==="</span> + nl + nl
+
+	oClient.<span class="f">setVerbose</span>(<span class="k">true</span>)
+
+	oDebugChat = oClient.<span class="f">createChat</span>(<span class="s">"debug-test"</span>)
+	oDebugChat.<span class="f">addUserText</span>(<span class="s">"Say hello."</span>)
+	oResponse = oClient.<span class="f">sendChat</span>(oDebugChat)
+
+	<span class="k">see</span> nl + <span class="s">"Debug response: "</span> + oResponse.<span class="f">getText</span>() + nl + nl
+
+	oClient.<span class="f">setVerbose</span>(<span class="k">false</span>)
+
+	<span class="c"># ====================================================================</span>
+	<span class="c">#  Example 7: Building Messages Manually</span>
+	<span class="c"># ====================================================================</span>
+
+	<span class="k">see</span> <span class="s">"=== Example 7: Manual Message Building ==="</span> + nl + nl
+
+	oManualChat = oClient.<span class="f">createChat</span>(<span class="s">"manual-build"</span>)
+	oManualChat.<span class="f">setSystem</span>(<span class="s">"You are a translator. Translate to French."</span>)
+
+	<span class="c"># Build a message with multiple content blocks</span>
+	oMsg = <span class="k">new</span> <span class="t">ClaudeMessage</span>(CLAUDELIB_ROLE_USER)
+	oMsg.<span class="f">addText</span>(<span class="s">"Translate the following:"</span>)
+	oMsg.<span class="f">addText</span>(<span class="s">"Hello, how are you today?"</span>)
+	oManualChat.<span class="f">addMessage</span>(oMsg)
+
+	oResponse = oClient.<span class="f">sendChat</span>(oManualChat)
+	<span class="k">see</span> <span class="s">"Translation: "</span> + oResponse.<span class="f">getText</span>() + nl + nl
+
+	<span class="c"># Inject synthetic assistant messages for context</span>
+	oManualChat.<span class="f">addAssistantText</span>(<span class="s">"Bonjour, comment allez-vous aujourd'hui?"</span>)
+	oManualChat.<span class="f">addUserText</span>(<span class="s">"Now translate: Goodbye, see you tomorrow."</span>)
+	oResponse = oClient.<span class="f">sendChat</span>(oManualChat)
+	<span class="k">see</span> <span class="s">"Follow-up: "</span> + oResponse.<span class="f">getText</span>() + nl + nl
+
+	<span class="c"># ====================================================================</span>
+	<span class="c">#  Example 8: Using Top P and Top K</span>
+	<span class="c"># ====================================================================</span>
+
+	<span class="k">see</span> <span class="s">"=== Example 8: Top P and Top K ==="</span> + nl + nl
+
+	<span class="c"># Like temperature, these are skipped for Claude 4.7 and later models</span>
+	<span class="k">if</span> ! oClient.<span class="f">supportsSampling</span>()
+		<span class="k">see</span> <span class="s">"("</span> + oClient.<span class="f">getModel</span>() + <span class="s">" ignores top_p/top_k)"</span> + nl + nl
+	<span class="k">ok</span>
+
+	oClient.<span class="f">setTopP</span>(<span class="n">0.9</span>)
+	oClient.<span class="f">setTopK</span>(<span class="n">40</span>)
+
+	oSampChat = oClient.<span class="f">createChat</span>(<span class="s">"sampling-test"</span>)
+	oSampChat.<span class="f">addUserText</span>(<span class="s">"Tell me a fun fact about space."</span>)
+	oResponse = oClient.<span class="f">sendChat</span>(oSampChat)
+	<span class="k">see</span> <span class="s">"Fun fact: "</span> + oResponse.<span class="f">getText</span>() + nl + nl
+
+	<span class="c"># Reset</span>
+	oClient.<span class="f">setTopP</span>(-<span class="n">1</span>)
+	oClient.<span class="f">setTopK</span>(-<span class="n">1</span>)
+
+	<span class="k">see</span> <span class="s">"=== All Advanced Examples Complete ==="</span> + nl</code></pre></div></details>
+<h3 id="sample3filesring">sample3_files.ring<a class="anchor" href="#sample3filesring">#</a></h3>
+<details class="src"><summary>samples/UsingClaudeLib/sample3_files.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingClaudeLib/sample3_files.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"claudelib.ring"</span>
+
+<span class="k">func</span> <span class="f">main</span>
+
+	oClient = <span class="k">new</span> <span class="t">ClaudeClient</span>(read(<span class="s">"claude_api_key.txt"</span>))
+
+	<span class="c"># ====================================================================</span>
+	<span class="c">#  Example 1: Send an Image File (Base64)</span>
+	<span class="c"># ====================================================================</span>
+
+	<span class="k">see</span> <span class="s">"=== Example 1: Upload Image File ==="</span> + nl + nl
+
+	oChat = oClient.<span class="f">createChat</span>(<span class="s">"image-chat"</span>)
+
+	cBase64 = oClient.<span class="f">fileToBase64</span>(<span class="s">"resources/photo.jpg"</span>)
+	<span class="k">if</span> cBase64 != <span class="s">""</span>
+		oChat.<span class="f">addUserImageBase64</span>(
+			<span class="s">"What do you see in this image? Describe it in detail."</span>,
+			cBase64,
+			CLAUDELIB_MEDIA_JPEG
+		)
+		oResponse = oClient.<span class="f">sendChat</span>(oChat)
+		<span class="k">see</span> <span class="s">"Image description: "</span> + oResponse.<span class="f">getText</span>() + nl + nl
+	<span class="k">else</span>
+		<span class="k">see</span> <span class="s">"Could not read image file."</span> + nl
+		<span class="k">see</span> <span class="s">"Error: "</span> + oClient.<span class="f">getLastError</span>() + nl + nl
+	<span class="k">ok</span>
+
+	<span class="c"># ====================================================================</span>
+	<span class="c">#  Example 2: Send an Image from URL</span>
+	<span class="c"># ====================================================================</span>
+
+	<span class="k">see</span> <span class="s">"=== Example 2: Image from URL ==="</span> + nl + nl
+
+	oChat2 = oClient.<span class="f">createChat</span>(<span class="s">"url-image-chat"</span>)
+	oChat2.<span class="f">addUserImageURL</span>(
+		<span class="s">"What animal is shown in this image?"</span>,
+		<span class="s">"https://upload.wikimedia.org/wikipedia/commons/a/a7/Camponotus_flavomarginatus_ant.jpg"</span>
+	)
+	oResponse = oClient.<span class="f">sendChat</span>(oChat2)
+	<span class="k">see</span> <span class="s">"URL image: "</span> + oResponse.<span class="f">getText</span>() + nl + nl
+
+	<span class="c"># ====================================================================</span>
+	<span class="c">#  Example 3: Send a PDF Document</span>
+	<span class="c"># ====================================================================</span>
+
+	<span class="k">see</span> <span class="s">"=== Example 3: Upload PDF ==="</span> + nl + nl
+
+	oChat3 = oClient.<span class="f">createChat</span>(<span class="s">"pdf-chat"</span>)
+
+	cPDFBase64 = oClient.<span class="f">fileToBase64</span>(<span class="s">"resources/document.pdf"</span>)
+	<span class="k">if</span> cPDFBase64 != <span class="s">""</span>
+		oChat3.<span class="f">addUserDocument</span>(
+			<span class="s">"Please summarize this PDF document."</span>,
+			cPDFBase64,
+			CLAUDELIB_MEDIA_PDF
+		)
+		oResponse = oClient.<span class="f">sendChat</span>(oChat3)
+		<span class="k">see</span> <span class="s">"PDF Summary: "</span> + oResponse.<span class="f">getText</span>() + nl + nl
+	<span class="k">else</span>
+		<span class="k">see</span> <span class="s">"Could not read PDF file (expected if file does not exist)."</span> + nl + nl
+	<span class="k">ok</span>
+
+	<span class="c"># ====================================================================</span>
+	<span class="c">#  Example 4: Send a Plain Text Document</span>
+	<span class="c"># ====================================================================</span>
+
+	<span class="k">see</span> <span class="s">"=== Example 4: Plain Text Document ==="</span> + nl + nl
+
+	oChat4 = oClient.<span class="f">createChat</span>(<span class="s">"text-doc-chat"</span>)
+
+	cDocContent = <span class="s">"Ring Programming Language"</span> + nl +
+		<span class="s">"========================="</span> + nl +
+		<span class="s">"Ring is a practical general-purpose multi-paradigm language."</span> + nl +
+		<span class="s">"It supports procedural, object-oriented, functional,"</span> + nl +
+		<span class="s">"and natural programming paradigms."</span> + nl + nl +
+		<span class="s">"Key Features:"</span> + nl +
+		<span class="s">"- Dynamic typing"</span> + nl +
+		<span class="s">"- Garbage collection"</span> + nl +
+		<span class="s">"- Classes and objects"</span> + nl +
+		<span class="s">"- Natural language programming"</span> + nl +
+		<span class="s">"- Comprehensive standard library"</span>
+
+	oChat4.<span class="f">addUserTextDocument</span>(
+		<span class="s">"Based on this document, what are the key features of Ring?"</span>,
+		cDocContent,
+		<span class="s">"Ring Language Overview"</span>
+	)
+
+	oResponse = oClient.<span class="f">sendChat</span>(oChat4)
+	<span class="k">see</span> <span class="s">"Document analysis: "</span> + oResponse.<span class="f">getText</span>() + nl + nl
+
+	<span class="c"># ====================================================================</span>
+	<span class="c">#  Example 5: Auto-detect and Upload Any File</span>
+	<span class="c"># ====================================================================</span>
+
+	<span class="k">see</span> <span class="s">"=== Example 5: Auto-detect File Upload ==="</span> + nl + nl
+
+	oChat5 = oClient.<span class="f">createChat</span>(<span class="s">"auto-upload"</span>)
+
+	<span class="c"># sendFileToChat auto-detects the file type from extension</span>
+	oResp = oClient.<span class="f">sendFileToChat</span>(<span class="s">"auto-upload"</span>, 
+		<span class="s">"Describe this image."</span>, <span class="s">"resources/screenshot.png"</span>)
+	<span class="k">if</span> oResp != <span class="k">NULL</span>
+		<span class="k">see</span> <span class="s">"Auto-upload result: "</span> + oResp.<span class="f">getText</span>() + nl + nl
+	<span class="k">else</span>
+		<span class="k">see</span> <span class="s">"Auto-upload: "</span> + oClient.<span class="f">getLastError</span>() + nl + nl
+	<span class="k">ok</span>
+
+	<span class="c"># ====================================================================</span>
+	<span class="c">#  Example 6: Multi-modal Message (Text + Image + Document)</span>
+	<span class="c"># ====================================================================</span>
+
+	<span class="k">see</span> <span class="s">"=== Example 6: Multi-modal Message ==="</span> + nl + nl
+
+	oChat6 = oClient.<span class="f">createChat</span>(<span class="s">"multimodal"</span>)
+	oChat6.<span class="f">setSystem</span>(<span class="s">"You are a helpful assistant that can analyze both text and images."</span>)
+
+	<span class="c"># Build a complex message with multiple content types</span>
+	oMsg = <span class="k">new</span> <span class="t">ClaudeMessage</span>(CLAUDELIB_ROLE_USER)
+	oMsg.<span class="f">addText</span>(<span class="s">"I have two items to show you:"</span>)
+	oMsg.<span class="f">addImageURL</span>(<span class="s">"https://upload.wikimedia.org/wikipedia/commons/a/a7/Camponotus_flavomarginatus_ant.jpg"</span>)
+	oMsg.<span class="f">addDocumentPlainText</span>(
+		<span class="s">"Ants are social insects that live in colonies. "</span> +
+		<span class="s">"They are known for their organized behavior and teamwork."</span>,
+		<span class="s">"Ant Facts"</span>
+	)
+	oMsg.<span class="f">addText</span>(<span class="s">"Does the image match the document content? Explain."</span>)
+
+	oChat6.<span class="f">addMessage</span>(oMsg)
+	oResponse = oClient.<span class="f">sendChat</span>(oChat6)
+	<span class="k">see</span> <span class="s">"Multi-modal: "</span> + oResponse.<span class="f">getText</span>() + nl + nl
+
+	<span class="c"># ====================================================================</span>
+	<span class="c">#  Example 7: Follow-up Questions About Uploaded Content</span>
+	<span class="c"># ====================================================================</span>
+
+	<span class="k">see</span> <span class="s">"=== Example 7: Follow-up on Uploads ==="</span> + nl + nl
+
+	oChat7 = oClient.<span class="f">createChat</span>(<span class="s">"follow-up-upload"</span>)
+
+	cCodeSample = <span class="s">'load "stdlib.ring"'</span> + nl +
+		<span class="s">"func main"</span> + nl +
+		<span class="s">"    aList = 1:10"</span> + nl +
+		<span class="s">'    aResult = filter(aList, func x { return x % 2 = 0 })'</span> + nl +
+		<span class="s">"    see aResult"</span>
+
+	oChat7.<span class="f">addUserTextDocument</span>(
+		<span class="s">"Read this code and explain what it does."</span>,
+		cCodeSample,
+		<span class="s">"Ring Code Sample"</span>
+	)
+
+	oResponse = oClient.<span class="f">sendChat</span>(oChat7)
+	<span class="k">see</span> <span class="s">"Code explanation: "</span> + oResponse.<span class="f">getText</span>() + nl + nl
+
+	<span class="c"># Follow-up about the same document (history preserved via ref)</span>
+	oChat7.<span class="f">addUserText</span>(<span class="s">"How could I modify this to find odd numbers instead?"</span>)
+	oResponse = oClient.<span class="f">sendChat</span>(oChat7)
+	<span class="k">see</span> <span class="s">"Follow-up: "</span> + oResponse.<span class="f">getText</span>() + nl + nl
+
+	<span class="k">see</span> <span class="s">"=== All File Upload Examples Complete ==="</span> + nl</code></pre></div></details>
+<h3 id="sample4chatbotring">sample4_chatbot.ring<a class="anchor" href="#sample4chatbotring">#</a></h3>
+<details class="src"><summary>samples/UsingClaudeLib/sample4_chatbot.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingClaudeLib/sample4_chatbot.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"claudelib.ring"</span>
+
+<span class="k">func</span> <span class="f">main</span>
+
+	<span class="k">see</span> nl
+	<span class="k">see</span> <span class="s">"========================================"</span> + nl
+	<span class="k">see</span> <span class="s">"     ClaudeLib  Interactive Chat        "</span> + nl
+	<span class="k">see</span> <span class="s">"     Powered by Anthropic Claude        "</span> + nl
+	<span class="k">see</span> <span class="s">"========================================"</span> + nl
+	<span class="k">see</span> nl
+
+	cAPIKey = read(<span class="s">"claude_api_key.txt"</span>)
+
+	<span class="k">if</span> cAPIKey = <span class="s">""</span> <span class="k">or</span> len(cAPIKey) &lt; <span class="n">10</span>
+		<span class="k">see</span> <span class="s">"Invalid API key. Exiting."</span> + nl
+		<span class="k">return</span>
+	<span class="k">ok</span>
+
+	<span class="c"># Initialize client</span>
+	oClient = <span class="k">new</span> <span class="t">ClaudeClient</span>(cAPIKey)
+
+	<span class="c"># Create default chat</span>
+	cCurrentChat = <span class="s">"default"</span>
+	oClient.<span class="f">createChat</span>(cCurrentChat)
+
+	<span class="k">see</span> nl + <span class="s">"Chat session '"</span> + cCurrentChat + <span class="s">"' created."</span> + nl
+	<span class="k">see</span> <span class="s">"Type /help for available commands, or just type your message."</span> + nl + nl
+
+	<span class="c"># Main loop</span>
+	<span class="k">while</span> <span class="k">true</span>
+		<span class="k">see</span> <span class="s">"["</span> + cCurrentChat + <span class="s">"] You: "</span>
+		<span class="k">give</span> cInput
+		cInput = trim(cInput)
+
+		<span class="k">if</span> cInput = <span class="s">""</span>
+			<span class="k">loop</span>
+		<span class="k">ok</span>
+
+		<span class="c"># Process commands</span>
+		<span class="k">if</span> left(cInput, <span class="n">1</span>) = <span class="s">"/"</span>
+			cCmd = lower(cInput)
+
+			<span class="c"># /quit</span>
+			<span class="k">if</span> cCmd = <span class="s">"/quit"</span> <span class="k">or</span> cCmd = <span class="s">"/exit"</span>
+				<span class="k">see</span> nl + <span class="s">"Goodbye!"</span> + nl
+				<span class="k">exit</span>
+
+			<span class="c"># /help</span>
+			<span class="k">but</span> cCmd = <span class="s">"/help"</span>
+				showHelp()
+
+			<span class="c"># /new &lt;name&gt;</span>
+			<span class="k">but</span> left(cCmd, <span class="n">5</span>) = <span class="s">"/new "</span>
+				cName = trim(substr(cInput, <span class="n">6</span>))
+				<span class="k">if</span> cName != <span class="s">""</span>
+					oClient.<span class="f">createChat</span>(cName)
+					cCurrentChat = cName
+					<span class="k">see</span> <span class="s">"Created and switched to chat: "</span> + cName + nl
+				<span class="k">else</span>
+					<span class="k">see</span> <span class="s">"Usage: /new &lt;chat_name&gt;"</span> + nl
+				<span class="k">ok</span>
+
+			<span class="c"># /switch &lt;name&gt;</span>
+			<span class="k">but</span> left(cCmd, <span class="n">8</span>) = <span class="s">"/switch "</span>
+				cName = trim(substr(cInput, <span class="n">9</span>))
+				<span class="k">if</span> oClient.<span class="f">getChat</span>(cName) != <span class="k">NULL</span>
+					cCurrentChat = cName
+					<span class="k">see</span> <span class="s">"Switched to chat: "</span> + cName + nl
+				<span class="k">else</span>
+					<span class="k">see</span> <span class="s">"Chat not found: "</span> + cName + nl
+				<span class="k">ok</span>
+
+			<span class="c"># /list</span>
+			<span class="k">but</span> cCmd = <span class="s">"/list"</span>
+				aChats = oClient.<span class="f">getChatList</span>()
+				nCount = len(aChats)
+				<span class="k">see</span> <span class="s">"Active chats ("</span> + nCount + <span class="s">"):"</span> + nl
+				<span class="k">for</span> nIdx = <span class="n">1</span> <span class="k">to</span> nCount
+					cID = aChats[nIdx]
+					cMarker = <span class="s">"  "</span>
+					<span class="k">if</span> cID = cCurrentChat
+						cMarker = <span class="s">"&gt; "</span>
+					<span class="k">ok</span>
+					oChat = oClient.<span class="f">getChat</span>(cID)
+					<span class="k">see</span> cMarker + cID + <span class="s">" ("</span> + 
+						oChat.<span class="f">getMessageCount</span>() + <span class="s">" messages)"</span> + nl
+				<span class="k">next</span>
+
+			<span class="c"># /system &lt;text&gt;</span>
+			<span class="k">but</span> left(cCmd, <span class="n">8</span>) = <span class="s">"/system "</span>
+				cPrompt = trim(substr(cInput, <span class="n">9</span>))
+				oChat = oClient.<span class="f">getChat</span>(cCurrentChat)
+				oChat.<span class="f">setSystem</span>(cPrompt)
+				<span class="k">see</span> <span class="s">"System prompt set for '"</span> + cCurrentChat + <span class="s">"'"</span> + nl
+
+			<span class="c"># /model &lt;name&gt;</span>
+			<span class="k">but</span> left(cCmd, <span class="n">7</span>) = <span class="s">"/model "</span>
+				cModelName = trim(lower(substr(cInput, <span class="n">8</span>)))
+				<span class="k">if</span> cModelName = <span class="s">"fable"</span> <span class="k">or</span> cModelName = <span class="s">"fable51"</span>
+					oClient.<span class="f">setModel</span>(CLAUDELIB_MODEL_FABLE_51)
+					<span class="k">see</span> <span class="s">"Model set to: Claude Fable 5.1"</span> + nl
+				<span class="k">but</span> cModelName = <span class="s">"opus55"</span>
+					oClient.<span class="f">setModel</span>(CLAUDELIB_MODEL_OPUS_55)
+					<span class="k">see</span> <span class="s">"Model set to: Claude Opus 5.5"</span> + nl
+				<span class="k">but</span> cModelName = <span class="s">"sonnet55"</span>
+					oClient.<span class="f">setModel</span>(CLAUDELIB_MODEL_SONNET_55)
+					<span class="k">see</span> <span class="s">"Model set to: Claude Sonnet 5.5"</span> + nl
+				<span class="k">but</span> cModelName = <span class="s">"haiku55"</span>
+					oClient.<span class="f">setModel</span>(CLAUDELIB_MODEL_HAIKU_55)
+					<span class="k">see</span> <span class="s">"Model set to: Claude Haiku 5.5"</span> + nl
+				<span class="k">but</span> cModelName = <span class="s">"opus"</span> <span class="k">or</span> cModelName = <span class="s">"opus46"</span>
+					oClient.<span class="f">setModel</span>(CLAUDELIB_MODEL_OPUS_46)
+					<span class="k">see</span> <span class="s">"Model set to: Claude Opus 4.6"</span> + nl
+				<span class="k">but</span> cModelName = <span class="s">"opus45"</span>
+					oClient.<span class="f">setModel</span>(CLAUDELIB_MODEL_OPUS_45)
+					<span class="k">see</span> <span class="s">"Model set to: Claude Opus 4.5"</span> + nl
+				<span class="k">but</span> cModelName = <span class="s">"sonnet"</span> <span class="k">or</span> cModelName = <span class="s">"sonnet45"</span>
+					oClient.<span class="f">setModel</span>(CLAUDELIB_MODEL_SONNET_45)
+					<span class="k">see</span> <span class="s">"Model set to: Claude Sonnet 4.5"</span> + nl
+				<span class="k">but</span> cModelName = <span class="s">"sonnet4"</span>
+					oClient.<span class="f">setModel</span>(CLAUDELIB_MODEL_SONNET_4)
+					<span class="k">see</span> <span class="s">"Model set to: Claude Sonnet 4"</span> + nl
+				<span class="k">but</span> cModelName = <span class="s">"haiku"</span> <span class="k">or</span> cModelName = <span class="s">"haiku45"</span>
+					oClient.<span class="f">setModel</span>(CLAUDELIB_MODEL_HAIKU_45)
+					<span class="k">see</span> <span class="s">"Model set to: Claude Haiku 4.5"</span> + nl
+				<span class="k">else</span>
+					<span class="k">see</span> <span class="s">"Unknown model. Use: fable, opus55, sonnet55, "</span> +
+						<span class="s">"haiku55, opus, sonnet, haiku"</span> + nl
+				<span class="k">ok</span>
+
+			<span class="c"># /tokens &lt;n&gt;</span>
+			<span class="k">but</span> left(cCmd, <span class="n">8</span>) = <span class="s">"/tokens "</span>
+				nTokens = <span class="n">0</span> + trim(substr(cInput, <span class="n">9</span>))
+				<span class="k">if</span> nTokens &gt; <span class="n">0</span>
+					oClient.<span class="f">setMaxTokens</span>(nTokens)
+					<span class="k">see</span> <span class="s">"Max tokens set to: "</span> + nTokens + nl
+				<span class="k">else</span>
+					<span class="k">see</span> <span class="s">"Usage: /tokens &lt;number&gt;"</span> + nl
+				<span class="k">ok</span>
+
+			<span class="c"># /temp &lt;n&gt;</span>
+			<span class="k">but</span> left(cCmd, <span class="n">6</span>) = <span class="s">"/temp "</span>
+				cVal = trim(substr(cInput, <span class="n">7</span>))
+				<span class="k">if</span> cVal = <span class="s">"default"</span>
+					oClient.<span class="f">setTemperature</span>(-<span class="n">1</span>)
+					<span class="k">see</span> <span class="s">"Temperature reset to default."</span> + nl
+				<span class="k">else</span>
+					nTemp = <span class="n">0</span> + cVal
+					oClient.<span class="f">setTemperature</span>(nTemp)
+					<span class="k">see</span> <span class="s">"Temperature set to: "</span> + nTemp + nl
+				<span class="k">ok</span>
+				<span class="k">if</span> ! oClient.<span class="f">supportsSampling</span>()
+					<span class="k">see</span> <span class="s">"Note: "</span> + oClient.<span class="f">getModel</span>() +
+						<span class="s">" ignores temperature (default sampling only)"</span> + nl
+				<span class="k">ok</span>
+
+			<span class="c"># /info</span>
+			<span class="k">but</span> cCmd = <span class="s">"/info"</span>
+				<span class="k">see</span> <span class="s">"Current Settings:"</span> + nl
+				<span class="k">see</span> <span class="s">"  Chat      : "</span> + cCurrentChat + nl
+				<span class="k">see</span> <span class="s">"  Model     : "</span> + oClient.<span class="f">getModel</span>() + nl
+				<span class="k">see</span> <span class="s">"  Max Tokens: "</span> + oClient.<span class="f">getMaxTokens</span>() + nl
+				nT = oClient.<span class="f">getTemperature</span>()
+				<span class="k">if</span> nT &gt;= <span class="n">0</span>
+					<span class="k">see</span> <span class="s">"  Temperature: "</span> + nT + nl
+				<span class="k">else</span>
+					<span class="k">see</span> <span class="s">"  Temperature: (default)"</span> + nl
+				<span class="k">ok</span>
+				oChat = oClient.<span class="f">getChat</span>(cCurrentChat)
+				cSys = oChat.<span class="f">getSystem</span>()
+				<span class="k">if</span> cSys != <span class="s">""</span>
+					<span class="k">see</span> <span class="s">"  System    : "</span> + cSys + nl
+				<span class="k">else</span>
+					<span class="k">see</span> <span class="s">"  System    : (none)"</span> + nl
+				<span class="k">ok</span>
+
+			<span class="c"># /clear</span>
+			<span class="k">but</span> cCmd = <span class="s">"/clear"</span>
+				oChat = oClient.<span class="f">getChat</span>(cCurrentChat)
+				oChat.<span class="f">clearMessages</span>()
+				<span class="k">see</span> <span class="s">"Chat history cleared for '"</span> + cCurrentChat + <span class="s">"'"</span> + nl
+
+			<span class="c"># /history</span>
+			<span class="k">but</span> cCmd = <span class="s">"/history"</span>
+				oChat = oClient.<span class="f">getChat</span>(cCurrentChat)
+				<span class="k">see</span> <span class="s">"Messages in '"</span> + cCurrentChat + <span class="s">"': "</span> + 
+					oChat.<span class="f">getMessageCount</span>() + nl
+
+			<span class="c"># Unknown command</span>
+			<span class="k">else</span>
+				<span class="k">see</span> <span class="s">"Unknown command. Type /help for available commands."</span> + nl
+			<span class="k">ok</span>
+
+		<span class="k">else</span>
+			<span class="c"># Regular message - send to Claude</span>
+			oResponse = oClient.<span class="f">sendToChat</span>(cCurrentChat, cInput)
+			<span class="k">if</span> oResponse = <span class="k">NULL</span>
+				<span class="k">see</span> <span class="s">"Error: "</span> + oClient.<span class="f">getLastError</span>() + nl
+			<span class="k">but</span> oResponse.<span class="f">isError</span>()
+				<span class="k">see</span> <span class="s">"API Error: "</span> + oResponse.<span class="f">getErrorMessage</span>() + nl
+			<span class="k">else</span>
+				<span class="k">see</span> nl + <span class="s">"Claude: "</span> + oResponse.<span class="f">getText</span>() + nl
+				<span class="k">see</span> <span class="s">"  ["</span> + oResponse.<span class="f">getInputTokens</span>() + <span class="s">" in / "</span> + 
+					oResponse.<span class="f">getOutputTokens</span>() + <span class="s">" out tokens]"</span> + nl
+			<span class="k">ok</span>
+		<span class="k">ok</span>
+		<span class="k">see</span> nl
+	<span class="k">end</span>
+
+<span class="k">func</span> <span class="f">showHelp</span>
+	<span class="k">see</span> nl
+	<span class="k">see</span> <span class="s">"Available Commands:"</span> + nl
+	<span class="k">see</span> <span class="s">"  /new &lt;name&gt;     Create a new chat session"</span> + nl
+	<span class="k">see</span> <span class="s">"  /switch &lt;name&gt;  Switch to an existing chat"</span> + nl
+	<span class="k">see</span> <span class="s">"  /list           List all chat sessions"</span> + nl
+	<span class="k">see</span> <span class="s">"  /system &lt;text&gt;  Set system prompt for current chat"</span> + nl
+	<span class="k">see</span> <span class="s">"  /model &lt;name&gt;   Change model (fable/opus55/sonnet55/haiku55/"</span> +
+		<span class="s">"opus/sonnet/haiku)"</span> + nl
+	<span class="k">see</span> <span class="s">"  /tokens &lt;n&gt;     Set max tokens"</span> + nl
+	<span class="k">see</span> <span class="s">"  /temp &lt;n&gt;       Set temperature (or 'default')"</span> + nl
+	<span class="k">see</span> <span class="s">"  /info           Show current settings"</span> + nl
+	<span class="k">see</span> <span class="s">"  /clear          Clear current chat history"</span> + nl
+	<span class="k">see</span> <span class="s">"  /history        Show message count"</span> + nl
+	<span class="k">see</span> <span class="s">"  /help           Show this help"</span> + nl
+	<span class="k">see</span> <span class="s">"  /quit           Exit the chatbot"</span> + nl
+	<span class="k">see</span> nl
+	<span class="k">see</span> <span class="s">"Just type your message to chat with Claude!"</span> + nl</code></pre></div></details>
+<div class="pager"><a href="getting-started.html"><small>Previous</small>Getting started</a><a class="next" href="api-client.html"><small>Next</small>ClaudeClient</a></div>
+<footer class="site">ClaudeLib - The Claude API for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

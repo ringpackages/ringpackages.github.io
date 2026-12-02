@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClaudeClient · ClaudeLib</title>
+<meta name="description" content="The client of the API: questions, conversations, models, options and helper functions.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">C</span>ClaudeLib<small>The Claude API for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="samples.html">Samples</a>
+<h4>API reference</h4>
+<a href="api-client.html" class="cur">ClaudeClient</a>
+<a href="api-chat.html">ClaudeChat, messages and responses</a>
+<a href="api-constants.html">Constants</a>
+</nav>
+<main>
+<article>
+<h1>ClaudeClient</h1><p class="lead">The client of the API: questions, conversations, models, options and helper functions.</p>
+<h2 id="claudeclient">ClaudeClient<a class="anchor" href="#claudeclient">#</a></h2>
+<p>The main class. It stores the settings, manages the chats and sends the requests.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>oClient = <span class="k">new</span> <span class="t">ClaudeClient</span>(cAPIKey)</code></pre></div>
+<p>Most setter methods return the object, so calls can be chained.</p>
+<p><strong>Settings</strong></p>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>setAPIKey(cKey)</code> / <code>getAPIKey()</code></td><td>Set or get the API key</td></tr><tr><td><code>setModel(cModel)</code> / <code>getModel()</code></td><td>Set or get the model (use the model constants)</td></tr><tr><td><code>setMaxTokens(nTokens)</code> / <code>getMaxTokens()</code></td><td>Set or get the max tokens in the answer (default: 4096)</td></tr><tr><td><code>setTemperature(nTemp)</code> / <code>getTemperature()</code></td><td>Set or get the temperature (-1 = default)</td></tr><tr><td><code>setTopP(nValue)</code></td><td>Set top_p (-1 = default)</td></tr><tr><td><code>setTopK(nValue)</code></td><td>Set top_k (-1 = default)</td></tr><tr><td><code>addStopSequence(cSeq)</code></td><td>Add a stop sequence</td></tr><tr><td><code>clearStopSequences()</code></td><td>Remove all stop sequences</td></tr><tr><td><code>setBudgetTokens(nTokens)</code></td><td>Enable thinking when nTokens &gt; 0, disable it with 0</td></tr><tr><td><code>setVerbose(lValue)</code></td><td>Print the request and response JSON (debug mode)</td></tr><tr><td><code>setAPIURL(cURL)</code></td><td>Change the API URL</td></tr><tr><td><code>setAPIVersion(cVersion)</code></td><td>Change the API version</td></tr><tr><td><code>getLastError()</code></td><td>Get the last error message</td></tr></tbody></table></div>
+<p><strong>Model Capabilities</strong></p>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>supportsSampling()</code></td><td>False for Claude 4.7 and later models (they accept only the default sampling)</td></tr><tr><td><code>supportsAdaptiveThinking()</code></td><td>True for Claude 4.6 and later models</td></tr><tr><td><code>isNewModel()</code></td><td>True for Claude 4.7 and later models</td></tr></tbody></table></div>
+<p><strong>Chats</strong></p>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>createChat(cChatID)</code></td><td>Create a new chat and return it (ClaudeChat object)</td></tr><tr><td><code>getChat(cChatID)</code></td><td>Return the chat, or NULL if not found</td></tr><tr><td><code>deleteChat(cChatID)</code></td><td>Delete the chat (returns true/false)</td></tr><tr><td><code>getChatList()</code></td><td>Return a list of the chat IDs</td></tr><tr><td><code>getChatCount()</code></td><td>Return the number of chats</td></tr></tbody></table></div>
+<p><strong>Sending</strong></p>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>ask(cQuestion)</code></td><td>Send one question and return the answer text ("" on error)</td></tr><tr><td><code>askWithSystem(cQuestion, cSystemPrompt)</code></td><td>Like <code>ask()</code> but with a system prompt</td></tr><tr><td><code>sendChat(oChat)</code></td><td>Send the chat messages and return a ClaudeResponse object</td></tr><tr><td><code>sendToChat(cChatID, cMessage)</code></td><td>Add a user message to the chat, then send it</td></tr><tr><td><code>sendImageToChat(cChatID, cText, cBase64Data, cMediaType)</code></td><td>Send text with a base64 image</td></tr><tr><td><code>sendImageURLToChat(cChatID, cText, cImageURL)</code></td><td>Send text with an image URL</td></tr><tr><td><code>sendDocumentToChat(cChatID, cText, cBase64Data, cMediaType)</code></td><td>Send text with a base64 document</td></tr><tr><td><code>sendFileToChat(cChatID, cText, cFilePath)</code></td><td>Send text with a file (image or document, detected from the extension)</td></tr></tbody></table></div>
+<p><strong>Files</strong></p>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>fileToBase64(cFilePath)</code></td><td>Read a file and return its base64 content ("" on error)</td></tr><tr><td><code>detectMediaType(cFilePath)</code></td><td>Return the media type from the file extension (jpg, jpeg, png, gif, webp, pdf, txt) or ""</td></tr></tbody></table></div>
+<div class="pager"><a href="samples.html"><small>Previous</small>Samples</a><a class="next" href="api-chat.html"><small>Next</small>ClaudeChat, messages and responses</a></div>
+<footer class="site">ClaudeLib - The Claude API for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

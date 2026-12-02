@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClaudeChat, messages and responses · ClaudeLib</title>
+<meta name="description" content="A conversation, the messages in it and the responses of Claude.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">C</span>ClaudeLib<small>The Claude API for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="samples.html">Samples</a>
+<h4>API reference</h4>
+<a href="api-client.html">ClaudeClient</a>
+<a href="api-chat.html" class="cur">ClaudeChat, messages and responses</a>
+<a href="api-constants.html">Constants</a>
+</nav>
+<main>
+<article>
+<h1>ClaudeChat, messages and responses</h1><p class="lead">A conversation, the messages in it and the responses of Claude.</p>
+<h2 id="claudechat">ClaudeChat<a class="anchor" href="#claudechat">#</a></h2>
+<p>A conversation: a system prompt and a list of messages. Usually created using <code>ClaudeClient.createChat()</code>.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>oChat = <span class="k">new</span> <span class="t">ClaudeChat</span>(cChatID)</code></pre></div>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>getID()</code></td><td>Return the chat ID</td></tr><tr><td><code>setSystem(cPrompt)</code> / <code>getSystem()</code></td><td>Set or get the system prompt</td></tr><tr><td><code>addMessage(oMsg)</code></td><td>Add a ClaudeMessage object</td></tr><tr><td><code>addUserText(cText)</code></td><td>Add a user text message</td></tr><tr><td><code>addAssistantText(cText)</code></td><td>Add an assistant text message</td></tr><tr><td><code>addUserImageBase64(cText, cBase64Data, cMediaType)</code></td><td>Add a user message with text and a base64 image</td></tr><tr><td><code>addUserImageURL(cText, cImageURL)</code></td><td>Add a user message with text and an image URL</td></tr><tr><td><code>addUserDocument(cText, cBase64Data, cMediaType)</code></td><td>Add a user message with text and a base64 document</td></tr><tr><td><code>addUserTextDocument(cText, cDocText, cTitle)</code></td><td>Add a user message with text and a plain text document</td></tr><tr><td><code>getMessages()</code></td><td>Return the list of ClaudeMessage objects</td></tr><tr><td><code>clearMessages()</code></td><td>Remove all messages</td></tr><tr><td><code>getMessageCount()</code></td><td>Return the number of messages</td></tr><tr><td><code>getLastResponse()</code></td><td>Return the last raw JSON response</td></tr><tr><td><code>getLastText()</code></td><td>Return the last answer text</td></tr><tr><td><code>messagesToJSON()</code></td><td>Return the messages as a JSON array (used by the client)</td></tr></tbody></table></div>
+<h2 id="claudemessage">ClaudeMessage<a class="anchor" href="#claudemessage">#</a></h2>
+<p>One message with a role and one or more content blocks (text, images and documents).</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>oMsg = <span class="k">new</span> <span class="t">ClaudeMessage</span>(CLAUDELIB_ROLE_USER)
+oMsg.<span class="f">addText</span>(<span class="s">"Translate the following:"</span>)
+oMsg.<span class="f">addText</span>(<span class="s">"Hello, how are you today?"</span>)
+oChat.<span class="f">addMessage</span>(oMsg)</code></pre></div>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>setRole(cRole)</code> / <code>getRole()</code></td><td>Set or get the role (use the role constants)</td></tr><tr><td><code>addText(cText)</code></td><td>Add a text block</td></tr><tr><td><code>addImageBase64(cBase64Data, cMediaType)</code></td><td>Add a base64 image block</td></tr><tr><td><code>addImageURL(cImageURL)</code></td><td>Add an image block from a URL</td></tr><tr><td><code>addDocumentBase64(cBase64Data, cMediaType)</code></td><td>Add a base64 document block (like PDF)</td></tr><tr><td><code>addDocumentPlainText(cText, cTitle)</code></td><td>Add a plain text document block</td></tr><tr><td><code>getContent()</code></td><td>Return the list of content blocks</td></tr><tr><td><code>toJSON()</code></td><td>Return the message as JSON (used by the chat)</td></tr></tbody></table></div>
+<h2 id="clauderesponse">ClaudeResponse<a class="anchor" href="#clauderesponse">#</a></h2>
+<p>The result of a request, returned by the send methods.</p>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>getText()</code></td><td>Return the answer text</td></tr><tr><td><code>getThinking()</code></td><td>Return the thinking text (when thinking is enabled)</td></tr><tr><td><code>getStopReason()</code></td><td>Return the stop reason (see the stop reason constants)</td></tr><tr><td><code>getModel()</code></td><td>Return the model used</td></tr><tr><td><code>getID()</code></td><td>Return the message ID</td></tr><tr><td><code>getInputTokens()</code></td><td>Return the number of input tokens</td></tr><tr><td><code>getOutputTokens()</code></td><td>Return the number of output tokens</td></tr><tr><td><code>getTotalTokens()</code></td><td>Return the input + output tokens</td></tr><tr><td><code>isError()</code></td><td>Return true if the API returned an error</td></tr><tr><td><code>getErrorType()</code></td><td>Return the error type</td></tr><tr><td><code>getErrorMessage()</code></td><td>Return the error message</td></tr><tr><td><code>getRaw()</code></td><td>Return the raw JSON response</td></tr></tbody></table></div>
+<div class="pager"><a href="api-client.html"><small>Previous</small>ClaudeClient</a><a class="next" href="api-constants.html"><small>Next</small>Constants</a></div>
+<footer class="site">ClaudeLib - The Claude API for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>
