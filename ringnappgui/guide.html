@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide · RingNAppGUI</title>
+<meta name="description" content="How the library works, drawing, tables, timers and some tips.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">N</span>RingNAppGUI<small>NAppGUI for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="guide.html" class="cur">Guide</a>
+<a href="samples.html">Samples</a>
+<h4>API reference</h4>
+<a href="api-app.html">Application and dialogs</a>
+<a href="api-windows.html">Windows and layouts</a>
+<a href="api-controls.html">Controls</a>
+<a href="api-drawing.html">Drawing, menus and events</a>
+<a href="source.html">Source reference</a>
+</nav>
+<main>
+<article>
+<h1>Guide</h1><p class="lead">How the library works, drawing, tables, timers and some tips.</p>
+<h2 id="how-it-works">How It Works<a class="anchor" href="#how-it-works">#</a></h2>
+<ol><li><code>nappRun("createGUI()")</code> starts NAppGUI. It runs <code>createGUI()</code> and then waits for the events. It returns when the application ends.</li><li>The controls are put in the cells of an <code>NLayout</code> (columns and rows start from 1). A layout can contain other layouts.</li><li>The window shows the layout. Closing the first window (the main window) ends the application.</li><li>The events (like <code>setClickEvent()</code>) take Ring code as a string. The code runs in the global scope, so the controls that the events use are global variables (like <code>oAppText</code>).</li><li>Inside an event, <code>nappEvent()</code> returns an <code>NEvent</code> object with the parameters of the event (the mouse position, the key, the selected item, ...).</li></ol>
+<h2 id="drawing">Drawing<a class="anchor" href="#drawing">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"nappguilib.ring"</span>
+
+<span class="k">func</span> <span class="f">main</span>
+	nappRun(<span class="s">"createGUI()"</span>)
+
+<span class="k">func</span> <span class="f">createGUI</span>
+	oView = <span class="k">new</span> <span class="t">NView</span> { setSize(<span class="n">300</span>, <span class="n">200</span>) setDrawEvent(<span class="s">"draw()"</span>) }
+	oLayout = <span class="k">new</span> <span class="t">NLayout</span>(<span class="n">1</span>, <span class="n">1</span>) { add(oView, <span class="n">1</span>, <span class="n">1</span>) }
+	<span class="k">new</span> <span class="t">NWindow</span>(<span class="s">"Drawing"</span>) { setLayout(oLayout) show() }
+
+<span class="k">func</span> <span class="f">draw</span>
+	oCanvas = nappCanvas()
+	oCanvas.<span class="f">clear</span>(NAPP_COLOR_WHITE)
+	oCanvas.<span class="f">fillCircle</span>(<span class="n">150</span>, <span class="n">100</span>, <span class="n">60</span>, NAPP_COLOR_ORANGE)
+	oCanvas.<span class="f">setTextAlign</span>(ekCENTER, ekCENTER)
+	oCanvas.<span class="f">text</span>(<span class="s">"Hello"</span>, <span class="n">150</span>, <span class="n">100</span>)</code></pre></div>
+<h2 id="tables">Tables<a class="anchor" href="#tables">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>oTable = <span class="k">new</span> <span class="t">NTableView</span> {
+	addColumn(<span class="s">"Name"</span>, <span class="n">150</span>)
+	addColumn(<span class="s">"Price"</span>, <span class="n">80</span>)
+	setColumnAlign(<span class="n">2</span>, ekRIGHT)
+	setData([[<span class="s">"Item 1"</span>, <span class="n">10</span>], [<span class="s">"Item 2"</span>, <span class="n">25</span>], [<span class="s">"Item 3"</span>, <span class="n">15</span>]])
+	setHeaderClickEvent(<span class="s">"oAppTable.sortByColumn(nappEvent().index(), True)"</span>)
+}</code></pre></div>
+<h2 id="timers-and-animation">Timers and Animation<a class="anchor" href="#timers-and-animation">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">func</span> <span class="f">main</span>
+	nappRunTimer(<span class="s">"createGUI()"</span>, <span class="n">0.02</span>)      <span class="c"># The main loop runs each 0.02 seconds</span>
+
+<span class="k">func</span> <span class="f">createGUI</span>
+	...
+	nappAddTimer(<span class="n">1</span>, <span class="s">"updateClock()"</span>)         <span class="c"># Each second</span>
+	nappSetUpdateEvent(<span class="s">"moveObjects()"</span>)      <span class="c"># Each frame</span></code></pre></div>
+<h2 id="tips">Tips<a class="anchor" href="#tips">#</a></h2>
+<ul><li>Write the program inside <code>func main</code>, and give the global variables names that start with <code>oApp</code>, <code>nApp</code>, <code>cApp</code>, ... In Ring, a function that assigns to a name that exists as a global variable changes the global variable, so names like <code>oWindow</code> or <code>nCount</code> could be changed by the library.</li><li>The event code runs in the global scope: the controls used by the events must be global variables.</li><li>Objects are copied when they are assigned (<code>oA = oB</code>) or added to lists. A copy of a control object still uses the same control.</li><li>Add the controls to a layout: a control that is not added to a layout (and a window) is not destroyed.</li><li>Create fonts and images once (in <code>createGUI()</code>, not in the draw event).</li><li>For a panel with many layouts, use <code>NPanel.setSize()</code> instead of the column width or the row height of the cell that holds the panel.</li><li>The windows, the menus, the fonts and the images are destroyed by <code>nappQuit()</code> (or when the main window is closed).</li></ul>
+<div class="pager"><a href="getting-started.html"><small>Previous</small>Getting started</a><a class="next" href="samples.html"><small>Next</small>Samples</a></div>
+<footer class="site">RingNAppGUI - NAppGUI for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

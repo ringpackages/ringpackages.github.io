@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows and layouts · RingNAppGUI</title>
+<meta name="description" content="NWindow, NLayout, NPanel, NSplitView and the methods that all the controls share.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">N</span>RingNAppGUI<small>NAppGUI for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="guide.html">Guide</a>
+<a href="samples.html">Samples</a>
+<h4>API reference</h4>
+<a href="api-app.html">Application and dialogs</a>
+<a href="api-windows.html" class="cur">Windows and layouts</a>
+<a href="api-controls.html">Controls</a>
+<a href="api-drawing.html">Drawing, menus and events</a>
+<a href="source.html">Source reference</a>
+</nav>
+<main>
+<article>
+<h1>Windows and layouts</h1><p class="lead">NWindow, NLayout, NPanel, NSplitView and the methods that all the controls share.</p>
+<h2 id="nwindow">NWindow<a class="anchor" href="#nwindow">#</a></h2>
+<p><code>new NWindow(cTitle)</code>. The window is created when it's used, so <code>setFlags()</code> and <code>setResizable()</code> must be called first.</p>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>setFlags(nFlags)</code></td><td><code>ekWINDOW_STD</code> (default), <code>ekWINDOW_STDRES</code> or a combination of <code>ekWINDOW_TITLE</code>, <code>ekWINDOW_MAX</code>, <code>ekWINDOW_MIN</code>, <code>ekWINDOW_CLOSE</code>, <code>ekWINDOW_RESIZE</code>, <code>ekWINDOW_RETURN</code>, <code>ekWINDOW_ESC</code></td></tr><tr><td><code>setResizable(lResizable)</code></td><td><code>ekWINDOW_STDRES</code> or <code>ekWINDOW_STD</code></td></tr><tr><td><code>setTitle(cTitle)</code>, <code>title()</code></td><td>The title</td></tr><tr><td><code>setLayout(oLayout)</code></td><td>Show a layout (inside a new panel)</td></tr><tr><td><code>setPanel(oPanel)</code></td><td>Show a panel</td></tr><tr><td><code>show()</code>, <code>hide()</code></td><td>Show or hide the window</td></tr><tr><td><code>close()</code></td><td>Destroy the window</td></tr><tr><td><code>modal(oParent)</code></td><td>Show the window as a modal window; returns the value given to <code>nappModalStop()</code></td></tr><tr><td><code>setOrigin(nX, nY)</code>, <code>origin()</code></td><td>The position on the screen</td></tr><tr><td><code>setSize(nWidth, nHeight)</code>, <code>size()</code>, <code>clientSize()</code></td><td>The size</td></tr><tr><td><code>center()</code></td><td>Put the window in the center of the screen</td></tr><tr><td><code>update()</code></td><td>Compute the layout again</td></tr><tr><td><code>setDefaultButton(oButton)</code></td><td>The button pressed by Enter</td></tr><tr><td><code>setFocus(oControl)</code></td><td>Give the keyboard focus to a control</td></tr><tr><td><code>setMenuBar(oMenu)</code></td><td>The menu bar</td></tr><tr><td><code>setCursor(nCursor)</code></td><td><code>ekGUI_CURSOR_ARROW</code>, <code>ekGUI_CURSOR_HAND</code>, <code>ekGUI_CURSOR_IBEAM</code>, <code>ekGUI_CURSOR_CROSS</code>, ...</td></tr><tr><td><code>addHotKey(nKey, nModifiers, cCode)</code>, <code>clearHotKeys()</code></td><td>Keyboard shortcuts (<code>ekKEY_*</code> and <code>ekMKEY_NONE</code>, <code>ekMKEY_SHIFT</code>, <code>ekMKEY_CONTROL</code>, <code>ekMKEY_ALT</code>)</td></tr><tr><td><code>setCloseEvent(cCode)</code></td><td>Runs instead of the default action (use <code>nappEvent().setResult(False)</code> to keep the window open)</td></tr><tr><td><code>setResizeEvent(cCode)</code>, <code>setMovedEvent(cCode)</code></td><td>Size and position events</td></tr><tr><td><code>isMainWindow()</code></td><td>True for the first window</td></tr></tbody></table></div>
+<h2 id="nlayout">NLayout<a class="anchor" href="#nlayout">#</a></h2>
+<p><code>new NLayout(nColumns, nRows)</code>.</p>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>add(oControl, nCol, nRow)</code></td><td>Put a control, a panel or another layout in a cell</td></tr><tr><td><code>columns()</code>, <code>rows()</code></td><td>The size of the grid</td></tr><tr><td><code>insertColumn(nCol)</code>, <code>insertRow(nRow)</code>, <code>removeColumn(nCol)</code>, <code>removeRow(nRow)</code></td><td>Change the grid</td></tr><tr><td><code>setMargin(nMargin)</code>, <code>setMargin4(nTop, nRight, nBottom, nLeft)</code></td><td>The space around the grid</td></tr><tr><td><code>setColumnMargin(nCol, nMargin)</code>, <code>setRowMargin(nRow, nMargin)</code></td><td>The space after a column or a row</td></tr><tr><td><code>setColumnsMargin(nMargin)</code>, <code>setRowsMargin(nMargin)</code></td><td>The space between all the columns or rows</td></tr><tr><td><code>setColumnWidth(nCol, nWidth)</code>, <code>setRowHeight(nRow, nHeight)</code></td><td>A fixed size</td></tr><tr><td><code>expandColumn(nCol)</code>, <code>expandRow(nRow)</code></td><td>The column or row that takes the extra space when the window is resized</td></tr><tr><td><code>setHAlignCell(nCol, nRow, nAlign)</code></td><td><code>ekLEFT</code>, <code>ekCENTER</code>, <code>ekRIGHT</code> or <code>ekJUSTIFY</code> (fill the cell)</td></tr><tr><td><code>setVAlignCell(nCol, nRow, nAlign)</code></td><td><code>ekTOP</code>, <code>ekCENTER</code>, <code>ekBOTTOM</code> or <code>ekJUSTIFY</code></td></tr><tr><td><code>showColumn(nCol, lVisible)</code>, <code>showRow(nRow, lVisible)</code></td><td>Hide or show (then call <code>update()</code>)</td></tr><tr><td><code>setCellEnabled(nCol, nRow, lEnabled)</code>, <code>setTabStop(nCol, nRow, lTabStop)</code></td><td>Cell options</td></tr><tr><td><code>setBackColor(nColor)</code>, <code>setBorderColor(nColor)</code></td><td>Colors</td></tr><tr><td><code>update()</code></td><td>Compute the layout again</td></tr></tbody></table></div>
+<h2 id="npanel-and-nscrollpanel">NPanel and NScrollPanel<a class="anchor" href="#npanel-and-nscrollpanel">#</a></h2>
+<p><code>new NPanel</code> holds one or more layouts and shows one of them (pages). <code>new NScrollPanel</code> has scroll bars.</p>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>setLayout(oLayout)</code>, <code>addLayout(oLayout)</code></td><td>Add a layout; <code>addLayout()</code> returns its index</td></tr><tr><td><code>showLayout(nIndex)</code></td><td>Show a page</td></tr><tr><td><code>layoutCount()</code></td><td>The number of layouts</td></tr><tr><td><code>setSize(nWidth, nHeight)</code></td><td>The size of the panel (use it for panels with many layouts)</td></tr><tr><td><code>update()</code></td><td>Compute the layout again</td></tr><tr><td><code>scrollWidth()</code>, <code>scrollHeight()</code></td><td>The size of the scroll bars (<code>NScrollPanel</code>)</td></tr></tbody></table></div>
+<h2 id="nsplitview">NSplitView<a class="anchor" href="#nsplitview">#</a></h2>
+<p><code>new NSplitView(ekGUI_HORIZONTAL)</code> puts two parts side by side, <code>new NSplitView(ekGUI_VERTICAL)</code> puts one part above the other.</p>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>add(oControl)</code></td><td>Add the first part, then the second part (any control, panel, layout or split view)</td></tr><tr><td><code>setPosition(nPosition)</code></td><td>The size of the first part (0 to 1)</td></tr><tr><td><code>setSize(nWidth, nHeight)</code></td><td>The size</td></tr></tbody></table></div>
+<h2 id="common-control-methods-ncontrol">Common Control Methods (NControl)<a class="anchor" href="#common-control-methods-ncontrol">#</a></h2>
+<p>All the controls have these methods. <code>setEnabled()</code>, <code>setVisible()</code> and <code>setPadding()</code> work after adding the control to a layout.</p>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>handle()</code></td><td>The NAppGUI pointer of the control (for the extension functions)</td></tr><tr><td><code>setEnabled(lEnabled)</code>, <code>setVisible(lVisible)</code></td><td>Enable or show the control</td></tr><tr><td><code>setPadding(nPadding)</code>, <code>setPadding4(nTop, nRight, nBottom, nLeft)</code></td><td>The space inside the cell</td></tr><tr><td><code>setTag(nTag)</code>, <code>tag()</code></td><td>A number stored in the control</td></tr></tbody></table></div>
+<div class="pager"><a href="api-app.html"><small>Previous</small>Application and dialogs</a><a class="next" href="api-controls.html"><small>Next</small>Controls</a></div>
+<footer class="site">RingNAppGUI - NAppGUI for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

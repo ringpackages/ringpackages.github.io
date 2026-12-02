@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview · RingNAppGUI</title>
+<meta name="description" content="Native desktop applications in Ring with NAppGUI: windows, layouts, controls, tables, drawing and menus.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">N</span>RingNAppGUI<small>NAppGUI for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html" class="cur">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="guide.html">Guide</a>
+<a href="samples.html">Samples</a>
+<h4>API reference</h4>
+<a href="api-app.html">Application and dialogs</a>
+<a href="api-windows.html">Windows and layouts</a>
+<a href="api-controls.html">Controls</a>
+<a href="api-drawing.html">Drawing, menus and events</a>
+<a href="source.html">Source reference</a>
+</nav>
+<main>
+<article>
+
+<h2 id="introduction">Introduction<a class="anchor" href="#introduction">#</a></h2>
+<p>RingNAppGUI package for the Ring programming language</p>
+<p>RingNAppGUI brings the NAppGUI library (a cross-platform C SDK for desktop applications) to Ring. NAppGUI uses the native controls of the operating system, so the applications look like the other applications of the system, start quickly and are small.</p>
+<p>The package has three parts:</p>
+<ol><li><strong>C Extension</strong> (<code>ring/extensions/ringnappgui</code>): <code>ringnappgui.cf</code> is processed by the Ring code generator to produce <code>ring_nappgui.c</code>, which wraps the NAppGUI API (more than 1700 functions and about 390 constants), with helper functions for events, timers, drawing, file dialogs and images.</li><li><strong>NAppGUI SDK</strong> (<code>ring/extensions/libdepwin/nappgui</code>): the NAppGUI source code, headers and static libraries (Windows x64) used to build the extension, so the extension can be built after installing the package.</li><li><strong>Ring Library</strong> (<code>ring/libraries/nappguilib</code>): classes for the windows and the controls (<code>NWindow</code>, <code>NLayout</code>, <code>NButton</code>, <code>NTableView</code>, <code>NView</code>, <code>NCanvas</code>, ...) and the <code>napp*()</code> functions (application, timers, dialogs and colors).</li></ol>
+<h2 id="features">Features<a class="anchor" href="#features">#</a></h2>
+<ul><li>Windows: resizable windows, modal windows, menu bars, keyboard shortcuts, close events</li><li>Layouts: grids of cells with margins, alignment, expanding columns and rows, nested layouts</li><li>Panels with many pages, scroll panels and split views (with a divider that the user can move)</li><li>Controls: labels, links, push buttons, check boxes, radio buttons, flat buttons, text boxes (password, placeholder, filters), combo boxes, popup lists, list boxes (check boxes, colors, multiple selection), sliders, progress bars, up/down buttons and image views</li><li>Text views: text with many fonts, sizes, styles, colors and paragraph alignment</li><li>Tables: columns, alignment, sorting, multiple selection, and fast drawing of large data (only the visible cells are drawn)</li><li>Custom views: draw lines, shapes, gradients, text and images, and get the mouse, wheel and keyboard events</li><li>Off-screen drawing: draw an image in memory and save it as PNG, JPG, BMP or GIF</li><li>Images: load, save, scale, trim and show images</li><li>Fonts: system, monospace and installed fonts, with styles</li><li>Menus: menu bars, sub menus, check items, shortcuts and popup menus</li><li>Dialogs: message, confirm, input, open file, save file and color selection</li><li>Timers and a main loop for animations and games</li><li>Colors: RGB, RGBA, HSB, HTML and named colors</li><li>The library destroys the windows, the menus, the fonts and the images when the application ends</li><li>Rows, columns and indexes start from 1 (like Ring lists)</li><li>Direct access to the NAppGUI functions and constants</li><li>26 samples, including a calculator, a paint program, a to-do list, charts and the Snake game</li></ul>
+<h2 id="where-to-go-next">Where to go next<a class="anchor" href="#where-to-go-next">#</a></h2>
+<ul><li><a href="getting-started.html">Getting started</a>: install, screenshots and the first program.</li><li><a href="guide.html">Guide</a>: how it works, drawing, tables, timers and tips.</li><li><a href="samples.html">Samples</a>: the 26 programs of the package.</li><li>API reference: <a href="api-app.html">Application and dialogs</a>, <a href="api-windows.html">Windows and layouts</a>, <a href="api-controls.html">Controls</a>, <a href="api-drawing.html">Drawing, menus and events</a>.</li><li><a href="source.html">Source reference</a>: the Ring library files.</li></ul>
+<h2 id="license">License<a class="anchor" href="#license">#</a></h2>
+<p>MIT License.</p>
+<div class="pager"><span></span><a class="next" href="getting-started.html"><small>Next</small>Getting started</a></div>
+<footer class="site">RingNAppGUI - NAppGUI for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

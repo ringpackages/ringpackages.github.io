@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drawing, menus and events · RingNAppGUI</title>
+<meta name="description" content="NCanvas, NImage, NFont, menus, NEvent and the extension functions.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">N</span>RingNAppGUI<small>NAppGUI for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="guide.html">Guide</a>
+<a href="samples.html">Samples</a>
+<h4>API reference</h4>
+<a href="api-app.html">Application and dialogs</a>
+<a href="api-windows.html">Windows and layouts</a>
+<a href="api-controls.html">Controls</a>
+<a href="api-drawing.html" class="cur">Drawing, menus and events</a>
+<a href="source.html">Source reference</a>
+</nav>
+<main>
+<article>
+<h1>Drawing, menus and events</h1><p class="lead">NCanvas, NImage, NFont, menus, NEvent and the extension functions.</p>
+<h2 id="ncanvas">NCanvas<a class="anchor" href="#ncanvas">#</a></h2>
+<p>Get it using <code>nappCanvas()</code> inside the draw event, or draw an image using <code>createBitmap()</code> and <code>toImage()</code>. <code>nOp</code> is <code>ekSTROKE</code>, <code>ekFILL</code>, <code>ekSKFILL</code> or <code>ekFILLSK</code>. Points are lists of <code>[nX, nY]</code>.</p>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>width()</code>, <code>height()</code></td><td>The size of the area</td></tr><tr><td><code>createBitmap(nWidth, nHeight)</code>, <code>toImage()</code></td><td>Off-screen drawing</td></tr><tr><td><code>clear(nColor)</code>, <code>setAntialias(lAntialias)</code></td><td>Background</td></tr><tr><td><code>setLineColor(nColor)</code>, <code>setLineWidth(nWidth)</code>, <code>setLineCap(nCap)</code>, <code>setLineJoin(nJoin)</code>, <code>setLineDash(aPattern)</code></td><td>Lines</td></tr><tr><td><code>line(x1, y1, x2, y2)</code>, <code>polyline(lClosed, aPoints)</code>, <code>arc(x, y, r, nStart, nSweep)</code>, <code>bezier(x1, y1, cx1, cy1, cx2, cy2, x2, y2)</code></td><td>Lines and curves</td></tr><tr><td><code>setFillColor(nColor)</code>, <code>setGradient(aColors, aStops, x1, y1, x2, y2)</code></td><td>Fill</td></tr><tr><td><code>rect(nOp, x, y, w, h)</code>, <code>fillRect(x, y, w, h, nColor)</code>, <code>roundRect(nOp, x, y, w, h, r)</code></td><td>Rectangles</td></tr><tr><td><code>circle(nOp, x, y, r)</code>, <code>fillCircle(x, y, r, nColor)</code>, <code>ellipse(nOp, x, y, rx, ry)</code>, <code>polygon(nOp, aPoints)</code></td><td>Shapes</td></tr><tr><td><code>setFont(oFont)</code>, <code>setTextColor(nColor)</code>, <code>setTextAlign(nHAlign, nVAlign)</code>, <code>setTextWidth(nWidth)</code>, <code>setTextTrim(nEllipsis)</code></td><td>Text style</td></tr><tr><td><code>text(cText, x, y)</code>, <code>textSize(cText)</code></td><td>Text</td></tr><tr><td><code>image(oImage, x, y)</code>, <code>setImageAlign(nHAlign, nVAlign)</code></td><td>Images</td></tr></tbody></table></div>
+<h2 id="nimage-and-nimageview">NImage and NImageView<a class="anchor" href="#nimage-and-nimageview">#</a></h2>
+<p><code>new NImage(cFileName)</code> loads an image (PNG, JPG, BMP or GIF). <code>new NImageView</code> shows an image.</p>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>NImage.loadFile(cFileName)</code></td><td>Returns True if the file is loaded</td></tr><tr><td><code>NImage.save(cFileName)</code>, <code>NImage.setCodec(nCodec)</code></td><td>Save (<code>ekPNG</code>, <code>ekJPG</code>, <code>ekBMP</code>, <code>ekGIF</code>)</td></tr><tr><td><code>NImage.width()</code>, <code>NImage.height()</code>, <code>NImage.frames()</code>, <code>NImage.isEmpty()</code></td><td>Information</td></tr><tr><td><code>NImage.scaled(nWidth, nHeight)</code>, <code>NImage.trimmed(nX, nY, nWidth, nHeight)</code></td><td>New images</td></tr><tr><td><code>NImage.destroy()</code></td><td>Free the image now (or it's freed at the end)</td></tr><tr><td><code>NImageView.setImage(oImage)</code>, <code>NImageView.setScale(nScale)</code>, <code>NImageView.setSize(w, h)</code></td><td>Show an image (<code>ekGUI_SCALE_AUTO</code>, <code>ekGUI_SCALE_NONE</code>, <code>ekGUI_SCALE_ASPECT</code>, <code>ekGUI_SCALE_ASPECTDW</code>)</td></tr><tr><td><code>NImageView.setClickEvent(cCode)</code></td><td>Click event</td></tr></tbody></table></div>
+<h2 id="nfont">NFont<a class="anchor" href="#nfont">#</a></h2>
+<p><code>new NFont(cFamily, nSize, nStyle)</code>: <code>""</code> for the system font and <code>"monospace"</code> for the monospace font. The style is <code>ekFNORMAL</code> or a combination of <code>ekFBOLD</code>, <code>ekFITALIC</code>, <code>ekFUNDERLINE</code> and <code>ekFSTRIKEOUT</code>.</p>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>family()</code>, <code>size()</code>, <code>style()</code>, <code>height()</code></td><td>Information</td></tr><tr><td><code>textSize(cText)</code></td><td><code>[nWidth, nHeight]</code> of a text</td></tr><tr><td><code>withStyle(nStyle)</code></td><td>A new font with another style</td></tr><tr><td><code>destroy()</code></td><td>Free the font now (or it's freed at the end)</td></tr></tbody></table></div>
+<h2 id="nmenu-and-nmenuitem">NMenu and NMenuItem<a class="anchor" href="#nmenu-and-nmenuitem">#</a></h2>
+<p><code>new NMenu</code> and <code>new NMenuItem(cText)</code>. A menu bar is a menu whose items have sub menus.</p>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>NMenu.add(oItem)</code>, <code>NMenu.addSeparator()</code>, <code>NMenu.count()</code></td><td>Items</td></tr><tr><td><code>NMenu.popup(nX, nY)</code>, <code>NMenu.popupAtMouse()</code></td><td>Show as a popup menu</td></tr><tr><td><code>NMenuItem.setText(cText)</code>, <code>NMenuItem.text()</code></td><td>The text</td></tr><tr><td><code>NMenuItem.setClickEvent(cCode)</code></td><td>Click event</td></tr><tr><td><code>NMenuItem.setKey(nKey, nModifiers)</code></td><td>Shortcut, like <code>setKey(ekKEY_S, ekMKEY_CONTROL)</code></td></tr><tr><td><code>NMenuItem.setSubMenu(oMenu)</code></td><td>A sub menu</td></tr><tr><td><code>NMenuItem.setEnabled(l)</code>, <code>NMenuItem.setVisible(l)</code>, <code>NMenuItem.setChecked(l)</code>, <code>NMenuItem.setImage(oImage)</code></td><td>Options</td></tr></tbody></table></div>
+<h2 id="nevent">NEvent<a class="anchor" href="#nevent">#</a></h2>
+<p><code>nappEvent()</code> returns an <code>NEvent</code> object inside an event. Indexes, rows and columns start from 1.</p>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>eventType()</code></td><td><code>ekGUI_EVENT_BUTTON</code>, <code>ekGUI_EVENT_DRAW</code>, <code>ekGUI_EVENT_CLICK</code>, ...</td></tr><tr><td><code>params()</code>, <code>param(cName)</code>, <code>hasParam(cName)</code></td><td>All the parameters (see the extension README)</td></tr><tr><td><code>x()</code>, <code>y()</code>, <code>button()</code>, <code>clicks()</code>, <code>modifiers()</code>, <code>wheel()</code></td><td>Mouse</td></tr><tr><td><code>key()</code></td><td>Keyboard (<code>ekKEY_*</code>)</td></tr><tr><td><code>index()</code>, <code>state()</code>, <code>isChecked()</code>, <code>isUp()</code>, <code>text()</code>, <code>caretPos()</code>, <code>value()</code>, <code>color()</code>, <code>focus()</code>, <code>origin()</code></td><td>Controls</td></tr><tr><td><code>width()</code>, <code>height()</code>, <code>canvas()</code></td><td>Size and drawing</td></tr><tr><td><code>row()</code>, <code>column()</code>, <code>rows()</code></td><td>Tables</td></tr><tr><td><code>setResult(lValue)</code></td><td>For example, <code>False</code> inside the close event keeps the window open</td></tr><tr><td><code>setFilterText(cText, nCaretPos)</code></td><td>Change the text inside a filter event</td></tr><tr><td><code>setWindowSize(nWidth, nHeight)</code></td><td>Change the size while the window is resized</td></tr></tbody></table></div>
+<h2 id="extension-functions">Extension Functions<a class="anchor" href="#extension-functions">#</a></h2>
+<p>The NAppGUI functions (<code>window_create()</code>, <code>layout_label()</code>, <code>draw_line()</code>, <code>image_from_pixels()</code>, ...) and constants (<code>ekWINDOW_STD</code>, <code>ekKEY_A</code>, <code>ekFBOLD</code>, ...) can be used directly, with the classes or without them. The object methods return the NAppGUI pointers using <code>handle()</code>. See <code>ring/extensions/ringnappgui/README.md</code>.</p>
+<div class="pager"><a href="api-controls.html"><small>Previous</small>Controls</a><a class="next" href="source.html"><small>Next</small>Source reference</a></div>
+<footer class="site">RingNAppGUI - NAppGUI for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

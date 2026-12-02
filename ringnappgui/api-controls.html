@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Controls · RingNAppGUI</title>
+<meta name="description" content="Labels, buttons, edit boxes, lists, sliders, text and table views.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">N</span>RingNAppGUI<small>NAppGUI for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="guide.html">Guide</a>
+<a href="samples.html">Samples</a>
+<h4>API reference</h4>
+<a href="api-app.html">Application and dialogs</a>
+<a href="api-windows.html">Windows and layouts</a>
+<a href="api-controls.html" class="cur">Controls</a>
+<a href="api-drawing.html">Drawing, menus and events</a>
+<a href="source.html">Source reference</a>
+</nav>
+<main>
+<article>
+<h1>Controls</h1><p class="lead">Labels, buttons, edit boxes, lists, sliders, text and table views.</p>
+<h2 id="nlabel">NLabel<a class="anchor" href="#nlabel">#</a></h2>
+<p><code>new NLabel(cText)</code>. A text with new lines (<code>nl</code>) creates a multi-line label.</p>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>setText(cText)</code>, <code>text()</code></td><td>The text</td></tr><tr><td><code>setSizeText(cText)</code></td><td>Compute the size using this text (for labels that change)</td></tr><tr><td><code>setFont(oFont)</code>, <code>setAlign(nAlign)</code></td><td>Font and alignment</td></tr><tr><td><code>setColor(nColor)</code>, <code>setBackColor(nColor)</code></td><td>Colors</td></tr><tr><td><code>setHoverColor(nColor)</code>, <code>setHoverBackColor(nColor)</code>, <code>setHoverStyle(nStyle)</code></td><td>Colors and style under the mouse (links)</td></tr><tr><td><code>setClickEvent(cCode)</code></td><td>Click event</td></tr></tbody></table></div>
+<h2 id="nbutton-ncheckbox-nradiobutton-and-nflatbutton">NButton, NCheckBox, NRadioButton and NFlatButton<a class="anchor" href="#nbutton-ncheckbox-nradiobutton-and-nflatbutton">#</a></h2>
+<p><code>new NButton(cText)</code>, <code>new NCheckBox(cText)</code>, <code>new NRadioButton(cText)</code> and <code>new NFlatButton(cText)</code>. The radio buttons of the same layout make one group.</p>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>setText(cText)</code>, <code>text()</code>, <code>setAltText(cText)</code></td><td>The text</td></tr><tr><td><code>setTooltip(cText)</code>, <code>setFont(oFont)</code></td><td>Tooltip and font</td></tr><tr><td><code>setImage(oImage)</code>, <code>setAltImage(oImage)</code></td><td>Images (flat buttons)</td></tr><tr><td><code>setChecked(lChecked)</code>, <code>isChecked()</code></td><td>Check boxes and radio buttons</td></tr><tr><td><code>setState(nState)</code>, <code>state()</code></td><td><code>ekGUI_ON</code>, <code>ekGUI_OFF</code> or <code>ekGUI_MIXED</code></td></tr><tr><td><code>setButtonTag(nTag)</code>, <code>buttonTag()</code>, <code>setVPadding(nPadding)</code></td><td>Options</td></tr><tr><td><code>setClickEvent(cCode)</code></td><td>Click event</td></tr></tbody></table></div>
+<h2 id="nedit">NEdit<a class="anchor" href="#nedit">#</a></h2>
+<p><code>new NEdit(cText)</code>: a single line text box.</p>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>setText(cText)</code>, <code>text()</code>, <code>number()</code></td><td>The text, or the text as a number</td></tr><tr><td><code>setPlaceholder(cText)</code></td><td>The text shown when the box is empty</td></tr><tr><td><code>setPassword(lPassword)</code>, <code>setEditable(lEditable)</code>, <code>setAutoSelect(lAutoSelect)</code></td><td>Options</td></tr><tr><td><code>setAlign(nAlign)</code>, <code>setTooltip(cText)</code>, <code>setFont(oFont)</code></td><td>Look</td></tr><tr><td><code>setColor(nColor)</code>, <code>setBackColor(nColor)</code>, <code>setFocusBackColor(nColor)</code></td><td>Colors</td></tr><tr><td><code>selectText(nStart, nEnd)</code>, <code>copyText()</code>, <code>cutText()</code>, <code>pasteText()</code></td><td>Selection and clipboard (positions from 0, -1 for the end)</td></tr><tr><td><code>setChangeEvent(cCode)</code></td><td>Runs after the text is changed (Enter or leaving the box)</td></tr><tr><td><code>setFilterEvent(cCode)</code></td><td>Runs at each key: read <code>nappEvent().text()</code>, change it using <code>nappEvent().setFilterText(cText, nCaretPos)</code></td></tr><tr><td><code>setFocusEvent(cCode)</code></td><td>Focus event</td></tr></tbody></table></div>
+<h2 id="ncombo">NCombo<a class="anchor" href="#ncombo">#</a></h2>
+<p><code>new NCombo</code>: a text box with a list.</p>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>addItem(cText)</code>, <code>addItems(aItems)</code>, <code>setItem(nIndex, cText)</code>, <code>insertItem(nIndex, cText)</code>, <code>removeItem(nIndex)</code></td><td>Items</td></tr><tr><td><code>count()</code>, <code>itemText(nIndex)</code></td><td>Read the items</td></tr><tr><td><code>setText(cText)</code>, <code>text()</code></td><td>The text of the box</td></tr><tr><td><code>setPlaceholder(cText)</code>, <code>setTooltip(cText)</code>, <code>setColor(nColor)</code>, <code>setBackColor(nColor)</code></td><td>Look</td></tr><tr><td><code>setChangeEvent(cCode)</code>, <code>setFilterEvent(cCode)</code></td><td>Events</td></tr></tbody></table></div>
+<h2 id="npopup">NPopUp<a class="anchor" href="#npopup">#</a></h2>
+<p><code>new NPopUp</code>: a drop-down list.</p>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>addItem(cText)</code>, <code>addImageItem(cText, oImage)</code>, <code>addItems(aItems)</code>, <code>setItem(nIndex, cText)</code>, <code>clear()</code></td><td>Items</td></tr><tr><td><code>count()</code>, <code>itemText(nIndex)</code></td><td>Read the items</td></tr><tr><td><code>setSelected(nIndex)</code>, <code>selected()</code>, <code>selectedText()</code></td><td>The selected item</td></tr><tr><td><code>setListHeight(nItems)</code>, <code>setTooltip(cText)</code></td><td>Options</td></tr><tr><td><code>setSelectEvent(cCode)</code></td><td>Selection event (<code>nappEvent().index()</code>)</td></tr></tbody></table></div>
+<h2 id="nlistbox">NListBox<a class="anchor" href="#nlistbox">#</a></h2>
+<p><code>new NListBox</code>.</p>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>addItem(cText)</code>, <code>addImageItem(cText, oImage)</code>, <code>addItems(aItems)</code>, <code>setItem(nIndex, cText)</code>, <code>clear()</code></td><td>Items</td></tr><tr><td><code>count()</code>, <code>itemText(nIndex)</code>, <code>setItemColor(nIndex, nColor)</code></td><td>Items</td></tr><tr><td><code>setSelected(nIndex)</code>, <code>selected()</code></td><td>Select one item, or get the first selected item</td></tr><tr><td><code>setMultiSelect(lMultiSelect)</code>, <code>setItemSelected(nIndex, lSelected)</code>, <code>isSelected(nIndex)</code>, <code>selectedItems()</code></td><td>Multiple selection</td></tr><tr><td><code>setCheckBoxes(lShow)</code>, <code>setChecked(nIndex, lChecked)</code>, <code>isChecked(nIndex)</code>, <code>checkedItems()</code></td><td>Check boxes</td></tr><tr><td><code>setSize(nWidth, nHeight)</code></td><td>The size</td></tr><tr><td><code>setSelectEvent(cCode)</code></td><td>Selection event</td></tr></tbody></table></div>
+<h2 id="nslider-nverticalslider-nprogress-and-nupdown">NSlider, NVerticalSlider, NProgress and NUpDown<a class="anchor" href="#nslider-nverticalslider-nprogress-and-nupdown">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>NSlider.setRange(nMin, nMax)</code></td><td>The range of the values (0 to 1 by default)</td></tr><tr><td><code>NSlider.setValue(nValue)</code>, <code>NSlider.value()</code></td><td>The value inside the range</td></tr><tr><td><code>NSlider.setSteps(nSteps)</code>, <code>NSlider.setTooltip(cText)</code></td><td>Options</td></tr><tr><td><code>NSlider.setMoveEvent(cCode)</code></td><td>Runs when the slider moves</td></tr><tr><td><code>NProgress.setValue(nValue)</code></td><td>A value from 0 to 1</td></tr><tr><td><code>NProgress.setUndefined(lRunning)</code></td><td>An animated bar</td></tr><tr><td><code>NUpDown.setClickEvent(cCode)</code></td><td>Use <code>nappEvent().isUp()</code></td></tr><tr><td><code>NUpDown.setTooltip(cText)</code></td><td>Tooltip</td></tr></tbody></table></div>
+<h2 id="ntextview">NTextView<a class="anchor" href="#ntextview">#</a></h2>
+<p><code>new NTextView</code>: text with fonts, colors and paragraph styles. The style methods change the text that is written after them.</p>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>write(cText)</code>, <code>writeLine(cText)</code></td><td>Add text at the end</td></tr><tr><td><code>setText(cText)</code>, <code>text()</code>, <code>clear()</code></td><td>The text</td></tr><tr><td><code>setFontFamily(cFamily)</code>, <code>setFontSize(nSize)</code>, <code>setFontStyle(nStyle)</code></td><td>The font (<code>"monospace"</code> for the monospace family)</td></tr><tr><td><code>setColor(nColor)</code>, <code>setBackColor(nColor)</code>, <code>setPageColor(nColor)</code></td><td>Colors</td></tr><tr><td><code>setAlign(nAlign)</code>, <code>setLineSpacing(nScale)</code>, <code>setParagraphSpace(nBefore, nAfter)</code></td><td>Paragraphs</td></tr><tr><td><code>setEditable(lEditable)</code>, <code>setSize(nWidth, nHeight)</code>, <code>setScrollVisible(lH, lV)</code>, <code>scrollToCaret()</code></td><td>Options</td></tr><tr><td><code>selectText(nStart, nEnd)</code>, <code>copyText()</code>, <code>cutText()</code>, <code>pasteText()</code></td><td>Selection and clipboard</td></tr><tr><td><code>setFilterEvent(cCode)</code>, <code>setFocusEvent(cCode)</code></td><td>Events</td></tr></tbody></table></div>
+<h2 id="ntableview">NTableView<a class="anchor" href="#ntableview">#</a></h2>
+<p><code>new NTableView</code>. The data is a list of rows, and each row is a list of values (strings or numbers). Only the visible cells are drawn, so tables with many rows are fast.</p>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>addColumn(cTitle, nWidth)</code></td><td>Add a column; returns its number</td></tr><tr><td><code>columnCount()</code>, <code>setColumnTitle(nCol, cTitle)</code>, <code>setColumnWidth(nCol, nWidth)</code>, <code>setColumnLimits(nCol, nMin, nMax)</code></td><td>Columns</td></tr><tr><td><code>setColumnAlign(nCol, nAlign)</code></td><td>The alignment of the cells and the title</td></tr><tr><td><code>freezeColumns(nCol)</code></td><td>The first columns don't scroll horizontally</td></tr><tr><td><code>setData(aRows)</code>, <code>data()</code>, <code>clear()</code></td><td>All the rows</td></tr><tr><td><code>addRow(aRow)</code>, <code>setRow(nRow, aRow)</code>, <code>row(nRow)</code>, <code>removeRow(nRow)</code>, <code>rowCount()</code></td><td>One row</td></tr><tr><td><code>sortByColumn(nCol, lAscending)</code></td><td>Sort the rows and show the arrow in the title</td></tr><tr><td><code>selected()</code>, <code>selectedRow()</code>, <code>selectRows(aRows)</code>, <code>deselectAll()</code></td><td>Selection</td></tr><tr><td><code>focusRow(nRow)</code>, <code>focusedRow()</code></td><td>Scroll to a row</td></tr><tr><td><code>setMultiSelect(l)</code>, <code>setGrid(lHorizontal, lVertical)</code>, <code>setHeaderVisible(l)</code>, <code>setHeaderClickable(l)</code>, <code>setRowHeight(n)</code>, <code>setFont(oFont)</code>, <code>setSize(w, h)</code></td><td>Options</td></tr><tr><td><code>update()</code></td><td>Draw the table again</td></tr><tr><td><code>setSelectEvent(cCode)</code></td><td>Selection event (<code>nappEvent().rows()</code>)</td></tr><tr><td><code>setRowClickEvent(cCode)</code></td><td>Row click (<code>nappEvent().row()</code>)</td></tr><tr><td><code>setHeaderClickEvent(cCode)</code></td><td>Title click (<code>nappEvent().index()</code> is the column)</td></tr></tbody></table></div>
+<h2 id="nview-and-nscrollview">NView and NScrollView<a class="anchor" href="#nview-and-nscrollview">#</a></h2>
+<p><code>new NView</code>: a view for drawing. <code>new NScrollView</code> has scroll bars (use <code>setContentSize()</code>).</p>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>setSize(nWidth, nHeight)</code>, <code>size()</code></td><td>The size</td></tr><tr><td><code>update()</code></td><td>Draw again</td></tr><tr><td><code>setContentSize(nWidth, nHeight, nLineWidth, nLineHeight)</code>, <code>viewport()</code>, <code>scrollTo(nX, nY)</code></td><td>Scrolling</td></tr><tr><td><code>setDrawEvent(cCode)</code>, <code>setOverlayEvent(cCode)</code></td><td>Drawing (use <code>nappCanvas()</code>)</td></tr><tr><td><code>setClickEvent()</code>, <code>setMouseDownEvent()</code>, <code>setMouseUpEvent()</code>, <code>setMouseMoveEvent()</code>, <code>setDragEvent()</code>, <code>setEnterEvent()</code>, <code>setExitEvent()</code>, <code>setWheelEvent()</code></td><td>Mouse events</td></tr><tr><td><code>setKeyDownEvent()</code>, <code>setKeyUpEvent()</code>, <code>setFocusEvent()</code></td><td>Keyboard events (the view gets the focus when clicked, or using <code>NWindow.setFocus()</code>)</td></tr><tr><td><code>setResizeEvent()</code>, <code>setScrollEvent()</code></td><td>Size and scroll events</td></tr></tbody></table></div>
+<div class="pager"><a href="api-windows.html"><small>Previous</small>Windows and layouts</a><a class="next" href="api-drawing.html"><small>Next</small>Drawing, menus and events</a></div>
+<footer class="site">RingNAppGUI - NAppGUI for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

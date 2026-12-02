@@ -1,0 +1,2496 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samples · RingNAppGUI</title>
+<meta name="description" content="The sample programs of the package.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">N</span>RingNAppGUI<small>NAppGUI for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="guide.html">Guide</a>
+<a href="samples.html" class="cur">Samples</a>
+<h4>API reference</h4>
+<a href="api-app.html">Application and dialogs</a>
+<a href="api-windows.html">Windows and layouts</a>
+<a href="api-controls.html">Controls</a>
+<a href="api-drawing.html">Drawing, menus and events</a>
+<a href="source.html">Source reference</a>
+</nav>
+<main>
+<article>
+<h1>Samples</h1><p class="lead">The sample programs of the package.</p>
+<p>See the folder <code>ring/samples/UsingNAppGUI</code>. Each sample name links to its source code in this documentation (below the table) and to the file on GitHub.</p>
+<div class="tablewrap"><table><thead><tr><th>Sample</th><th>Description</th><th>Code</th></tr></thead><tbody><tr><td><a href="#test01helloextensionring"><code>test01_hello_extension.ring</code></a></td><td>Hello World using the extension functions</td><td><a href="https://github.com/ringpackages/ringnappgui/blob/main/samples/UsingNAppGUI/test01_hello_extension.ring">GitHub</a></td></tr><tr><td><a href="#test02hellolibraryring"><code>test02_hello_library.ring</code></a></td><td>Hello World using NAppGUILib</td><td><a href="https://github.com/ringpackages/ringnappgui/blob/main/samples/UsingNAppGUI/test02_hello_library.ring">GitHub</a></td></tr><tr><td><a href="#test03buttonsring"><code>test03_buttons.ring</code></a></td><td>Push buttons, check boxes, radio buttons, enabling controls</td><td><a href="https://github.com/ringpackages/ringnappgui/blob/main/samples/UsingNAppGUI/test03_buttons.ring">GitHub</a></td></tr><tr><td><a href="#test04labelsfontsring"><code>test04_labels_fonts.ring</code></a></td><td>Fonts, colors, multi-line labels and links</td><td><a href="https://github.com/ringpackages/ringnappgui/blob/main/samples/UsingNAppGUI/test04_labels_fonts.ring">GitHub</a></td></tr><tr><td><a href="#test05editboxesring"><code>test05_edit_boxes.ring</code></a></td><td>Placeholder, password, read only, filters and change events</td><td><a href="https://github.com/ringpackages/ringnappgui/blob/main/samples/UsingNAppGUI/test05_edit_boxes.ring">GitHub</a></td></tr><tr><td><a href="#test06listsring"><code>test06_lists.ring</code></a></td><td>Popup lists, combo boxes and list boxes</td><td><a href="https://github.com/ringpackages/ringnappgui/blob/main/samples/UsingNAppGUI/test06_lists.ring">GitHub</a></td></tr><tr><td><a href="#test07sliderprogressring"><code>test07_slider_progress.ring</code></a></td><td>Sliders, progress bars and up/down buttons</td><td><a href="https://github.com/ringpackages/ringnappgui/blob/main/samples/UsingNAppGUI/test07_slider_progress.ring">GitHub</a></td></tr><tr><td><a href="#test08textviewring"><code>test08_textview.ring</code></a></td><td>Text with fonts, styles, colors and alignment</td><td><a href="https://github.com/ringpackages/ringnappgui/blob/main/samples/UsingNAppGUI/test08_textview.ring">GitHub</a></td></tr><tr><td><a href="#test09layoutsring"><code>test09_layouts.ring</code></a></td><td>Nested layouts, alignment, expanding cells, hiding rows</td><td><a href="https://github.com/ringpackages/ringnappgui/blob/main/samples/UsingNAppGUI/test09_layouts.ring">GitHub</a></td></tr><tr><td><a href="#test10tablering"><code>test10_table.ring</code></a></td><td>A table with 1000 rows: sorting, selection, search, add and delete</td><td><a href="https://github.com/ringpackages/ringnappgui/blob/main/samples/UsingNAppGUI/test10_table.ring">GitHub</a></td></tr><tr><td><a href="#test11drawingring"><code>test11_drawing.ring</code></a></td><td>Lines, shapes, gradients, curves and text</td><td><a href="https://github.com/ringpackages/ringnappgui/blob/main/samples/UsingNAppGUI/test11_drawing.ring">GitHub</a></td></tr><tr><td><a href="#test12paintring"><code>test12_paint.ring</code></a></td><td>A paint program: mouse, wheel and keyboard events, save as PNG</td><td><a href="https://github.com/ringpackages/ringnappgui/blob/main/samples/UsingNAppGUI/test12_paint.ring">GitHub</a></td></tr><tr><td><a href="#test13menusring"><code>test13_menus.ring</code></a></td><td>Menu bar, sub menus, shortcuts, check items and popup menus</td><td><a href="https://github.com/ringpackages/ringnappgui/blob/main/samples/UsingNAppGUI/test13_menus.ring">GitHub</a></td></tr><tr><td><a href="#test14dialogsring"><code>test14_dialogs.ring</code></a></td><td>Message, confirm, input, files and colors</td><td><a href="https://github.com/ringpackages/ringnappgui/blob/main/samples/UsingNAppGUI/test14_dialogs.ring">GitHub</a></td></tr><tr><td><a href="#test15timersanimationring"><code>test15_timers_animation.ring</code></a></td><td>A clock and an animation</td><td><a href="https://github.com/ringpackages/ringnappgui/blob/main/samples/UsingNAppGUI/test15_timers_animation.ring">GitHub</a></td></tr><tr><td><a href="#test16imagesring"><code>test16_images.ring</code></a></td><td>Draw an image, save, load, scale and show it</td><td><a href="https://github.com/ringpackages/ringnappgui/blob/main/samples/UsingNAppGUI/test16_images.ring">GitHub</a></td></tr><tr><td><a href="#test17splitviewsring"><code>test17_split_views.ring</code></a></td><td>Split views inside split views</td><td><a href="https://github.com/ringpackages/ringnappgui/blob/main/samples/UsingNAppGUI/test17_split_views.ring">GitHub</a></td></tr><tr><td><a href="#test18panelspagesring"><code>test18_panels_pages.ring</code></a></td><td>A wizard: a panel with pages</td><td><a href="https://github.com/ringpackages/ringnappgui/blob/main/samples/UsingNAppGUI/test18_panels_pages.ring">GitHub</a></td></tr><tr><td><a href="#test19calculatorring"><code>test19_calculator.ring</code></a></td><td>A calculator with keyboard shortcuts</td><td><a href="https://github.com/ringpackages/ringnappgui/blob/main/samples/UsingNAppGUI/test19_calculator.ring">GitHub</a></td></tr><tr><td><a href="#test20todoappring"><code>test20_todo_app.ring</code></a></td><td>A to-do list saved in a file</td><td><a href="https://github.com/ringpackages/ringnappgui/blob/main/samples/UsingNAppGUI/test20_todo_app.ring">GitHub</a></td></tr><tr><td><a href="#test21snakegamering"><code>test21_snake_game.ring</code></a></td><td>The Snake game</td><td><a href="https://github.com/ringpackages/ringnappgui/blob/main/samples/UsingNAppGUI/test21_snake_game.ring">GitHub</a></td></tr><tr><td><a href="#test22lowleveldrawingring"><code>test22_low_level_drawing.ring</code></a></td><td>Drawing and mouse events using the extension functions</td><td><a href="https://github.com/ringpackages/ringnappgui/blob/main/samples/UsingNAppGUI/test22_low_level_drawing.ring">GitHub</a></td></tr><tr><td><a href="#test23colorpickerring"><code>test23_color_picker.ring</code></a></td><td>Sliders, a color preview, HTML colors and the color dialog</td><td><a href="https://github.com/ringpackages/ringnappgui/blob/main/samples/UsingNAppGUI/test23_color_picker.ring">GitHub</a></td></tr><tr><td><a href="#test24chartsring"><code>test24_charts.ring</code></a></td><td>Bar and line charts</td><td><a href="https://github.com/ringpackages/ringnappgui/blob/main/samples/UsingNAppGUI/test24_charts.ring">GitHub</a></td></tr><tr><td><a href="#test25scrollviewring"><code>test25_scroll_view.ring</code></a></td><td>A large drawing with scroll bars, and a scroll panel</td><td><a href="https://github.com/ringpackages/ringnappgui/blob/main/samples/UsingNAppGUI/test25_scroll_view.ring">GitHub</a></td></tr><tr><td><a href="#test26unittestsring"><code>test26_unit_tests.ring</code></a></td><td>Unit tests (expected result: <code>Failed: 0</code>)</td><td><a href="https://github.com/ringpackages/ringnappgui/blob/main/samples/UsingNAppGUI/test26_unit_tests.ring">GitHub</a></td></tr></tbody></table></div>
+<h2 id="source-code">Source code<a class="anchor" href="#source-code">#</a></h2>
+<h3 id="test01helloextensionring">test01_hello_extension.ring<a class="anchor" href="#test01helloextensionring">#</a></h3>
+<details class="src"><summary>samples/UsingNAppGUI/test01_hello_extension.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingNAppGUI/test01_hello_extension.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Hello World using the NAppGUI functions directly (the C extension)</span>
+<span class="c"># osmain() starts the application and calls create_gui()</span>
+
+<span class="k">load</span> <span class="s">"nappgui.ring"</span>
+
+<span class="c"># Global Variables</span>
+
+	window  = <span class="k">NULL</span>
+	text    = <span class="k">NULL</span>
+	nClicks = <span class="n">0</span>
+
+<span class="c"># Give control to the GUI library</span>
+
+	osmain()
+
+<span class="k">func</span> <span class="f">create_gui</span>
+
+	window = window_create(ekWINDOW_STD)
+	window_title(window, <span class="s">"Hello, World!"</span>)
+	window_origin(window, v2df(<span class="n">100</span>, <span class="n">100</span>))
+	window_OnClose(window, create_event(<span class="s">"close_app()"</span>))
+
+	panel = panel_create()
+	layout = layout_create(<span class="n">1</span>, <span class="n">3</span>)
+	label = label_create()
+	button = button_push()
+	text = textview_create()
+	label_text(label, <span class="s">"Hello!, I'm a label"</span>)
+	button_text(button, <span class="s">"Click Me!"</span>)
+	button_OnClick(button, create_event(<span class="s">"button_click()"</span>))
+	layout_label(layout, label, <span class="n">0</span>, <span class="n">0</span>)
+	layout_button(layout, button, <span class="n">0</span>, <span class="n">1</span>)
+	layout_textview(layout, text, <span class="n">0</span>, <span class="n">2</span>)
+	layout_hsize(layout, <span class="n">0</span>, <span class="n">250</span>)
+	layout_vsize(layout, <span class="n">2</span>, <span class="n">100</span>)
+	layout_margin(layout, <span class="n">5</span>)
+	layout_vmargin(layout, <span class="n">0</span>, <span class="n">5</span>)
+	layout_vmargin(layout, <span class="n">1</span>, <span class="n">5</span>)
+	panel_layout(panel, layout)
+
+	window_panel(window, panel)
+	window_show(window)
+
+<span class="k">func</span> <span class="f">button_click</span>
+
+	nClicks++
+	textview_writef(text, <span class="s">"Button click ("</span> + nClicks + <span class="s">")"</span> + nl)
+
+<span class="k">func</span> <span class="f">close_app</span>
+
+	window_destroy(window)
+	clean_events()
+	osapp_finish()</code></pre></div></details>
+<h3 id="test02hellolibraryring">test02_hello_library.ring<a class="anchor" href="#test02hellolibraryring">#</a></h3>
+<details class="src"><summary>samples/UsingNAppGUI/test02_hello_library.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingNAppGUI/test02_hello_library.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Hello World using NAppGUILib (the classes and the napp*() functions)</span>
+
+<span class="k">load</span> <span class="s">"nappguilib.ring"</span>
+
+oAppText = <span class="k">NULL</span>
+nAppClicks = <span class="n">0</span>
+
+<span class="k">func</span> <span class="f">main</span>
+	nappRun(<span class="s">"createGUI()"</span>)
+
+<span class="k">func</span> <span class="f">createGUI</span>
+	oButton = <span class="k">new</span> <span class="t">NButton</span>(<span class="s">"Click Me!"</span>) { setClickEvent(<span class="s">"buttonClick()"</span>) }
+	oAppText = <span class="k">new</span> <span class="t">NTextView</span> { setSize(<span class="n">250</span>, <span class="n">100</span>) }
+
+	oLayout = <span class="k">new</span> <span class="t">NLayout</span>(<span class="n">1</span>, <span class="n">3</span>) {
+		add(<span class="k">new</span> <span class="t">NLabel</span>(<span class="s">"Hello!, I'm a label"</span>), <span class="n">1</span>, <span class="n">1</span>)
+		add(oButton, <span class="n">1</span>, <span class="n">2</span>)
+		add(oAppText, <span class="n">1</span>, <span class="n">3</span>)
+		setMargin(<span class="n">5</span>)
+		setRowsMargin(<span class="n">5</span>)
+	}
+
+	<span class="k">new</span> <span class="t">NWindow</span>(<span class="s">"Hello, World!"</span>) {
+		setLayout(oLayout)
+		setOrigin(<span class="n">100</span>, <span class="n">100</span>)
+		show()
+	}
+
+<span class="k">func</span> <span class="f">buttonClick</span>
+	nAppClicks++
+	oAppText.<span class="f">writeLine</span>(<span class="s">"Button click ("</span> + nAppClicks + <span class="s">")"</span>)</code></pre></div></details>
+<h3 id="test03buttonsring">test03_buttons.ring<a class="anchor" href="#test03buttonsring">#</a></h3>
+<details class="src"><summary>samples/UsingNAppGUI/test03_buttons.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingNAppGUI/test03_buttons.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Push buttons, check boxes and radio buttons</span>
+
+<span class="k">load</span> <span class="s">"nappguilib.ring"</span>
+
+oAppStatus = <span class="k">NULL</span>
+oAppBold = <span class="k">NULL</span>
+oAppItalic = <span class="k">NULL</span>
+oAppSmall = <span class="k">NULL</span>
+oAppMedium = <span class="k">NULL</span>
+oAppLarge = <span class="k">NULL</span>
+oAppEnable = <span class="k">NULL</span>
+oAppOrder = <span class="k">NULL</span>
+
+<span class="k">func</span> <span class="f">main</span>
+	nappRun(<span class="s">"createGUI()"</span>)
+
+<span class="k">func</span> <span class="f">createGUI</span>
+	oAppBold = <span class="k">new</span> <span class="t">NCheckBox</span>(<span class="s">"Bold"</span>) { setClickEvent(<span class="s">"updateStatus()"</span>) }
+	oAppItalic = <span class="k">new</span> <span class="t">NCheckBox</span>(<span class="s">"Italic"</span>) { setChecked(<span class="k">True</span>) setClickEvent(<span class="s">"updateStatus()"</span>) }
+
+	<span class="c"># The radio buttons of one layout make one group</span>
+	oAppSmall = <span class="k">new</span> <span class="t">NRadioButton</span>(<span class="s">"Small"</span>) { setClickEvent(<span class="s">"updateStatus()"</span>) }
+	oAppMedium = <span class="k">new</span> <span class="t">NRadioButton</span>(<span class="s">"Medium"</span>) { setChecked(<span class="k">True</span>) setClickEvent(<span class="s">"updateStatus()"</span>) }
+	oAppLarge = <span class="k">new</span> <span class="t">NRadioButton</span>(<span class="s">"Large"</span>) { setClickEvent(<span class="s">"updateStatus()"</span>) }
+	oSizeLayout = <span class="k">new</span> <span class="t">NLayout</span>(<span class="n">3</span>, <span class="n">1</span>) {
+		add(oAppSmall, <span class="n">1</span>, <span class="n">1</span>)  add(oAppMedium, <span class="n">2</span>, <span class="n">1</span>)  add(oAppLarge, <span class="n">3</span>, <span class="n">1</span>)
+		setColumnsMargin(<span class="n">10</span>)
+	}
+
+	oAppOrder = <span class="k">new</span> <span class="t">NButton</span>(<span class="s">"Order"</span>) {
+		setTooltip(<span class="s">"Send the order"</span>)
+		setClickEvent(<span class="s">"order()"</span>)
+	}
+	oAppEnable = <span class="k">new</span> <span class="t">NCheckBox</span>(<span class="s">"Enable the Order button"</span>) {
+		setChecked(<span class="k">True</span>)
+		setClickEvent(<span class="s">"enableOrder()"</span>)
+	}
+	oAppStatus = <span class="k">new</span> <span class="t">NLabel</span>(<span class="s">""</span>) { setSizeText(copy(<span class="s">"W"</span>, <span class="n">40</span>)) }
+
+	oLayout = <span class="k">new</span> <span class="t">NLayout</span>(<span class="n">1</span>, <span class="n">6</span>) {
+		add(oAppBold, <span class="n">1</span>, <span class="n">1</span>)
+		add(oAppItalic, <span class="n">1</span>, <span class="n">2</span>)
+		add(oSizeLayout, <span class="n">1</span>, <span class="n">3</span>)
+		add(oAppEnable, <span class="n">1</span>, <span class="n">4</span>)
+		add(oAppOrder, <span class="n">1</span>, <span class="n">5</span>)
+		add(oAppStatus, <span class="n">1</span>, <span class="n">6</span>)
+		setHAlignCell(<span class="n">1</span>, <span class="n">5</span>, ekLEFT)
+		setRowsMargin(<span class="n">8</span>)
+		setMargin(<span class="n">15</span>)
+	}
+
+	oWindow = <span class="k">new</span> <span class="t">NWindow</span>(<span class="s">"Buttons"</span>) { setLayout(oLayout) show() }
+	oWindow.<span class="f">setDefaultButton</span>(oAppOrder)
+	updateStatus()
+
+<span class="k">func</span> <span class="f">updateStatus</span>
+	cStyle = <span class="s">""</span>
+	<span class="k">if</span> oAppBold.<span class="f">isChecked</span>() cStyle += <span class="s">"Bold "</span> <span class="k">ok</span>
+	<span class="k">if</span> oAppItalic.<span class="f">isChecked</span>() cStyle += <span class="s">"Italic "</span> <span class="k">ok</span>
+	cSize = <span class="s">"Small"</span>
+	<span class="k">if</span> oAppMedium.<span class="f">isChecked</span>() cSize = <span class="s">"Medium"</span> <span class="k">ok</span>
+	<span class="k">if</span> oAppLarge.<span class="f">isChecked</span>() cSize = <span class="s">"Large"</span> <span class="k">ok</span>
+	oAppStatus.<span class="f">setText</span>(<span class="s">"Style: "</span> + cStyle + <span class="s">"- Size: "</span> + cSize)
+
+<span class="k">func</span> <span class="f">enableOrder</span>
+	oAppOrder.<span class="f">setEnabled</span>(oAppEnable.<span class="f">isChecked</span>())
+
+<span class="k">func</span> <span class="f">order</span>
+	oAppStatus.<span class="f">setText</span>(<span class="s">"Order sent at "</span> + time())</code></pre></div></details>
+<h3 id="test04labelsfontsring">test04_labels_fonts.ring<a class="anchor" href="#test04labelsfontsring">#</a></h3>
+<details class="src"><summary>samples/UsingNAppGUI/test04_labels_fonts.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingNAppGUI/test04_labels_fonts.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Labels: fonts, colors, alignment, multi-line text and clickable labels (links)</span>
+
+<span class="k">load</span> <span class="s">"nappguilib.ring"</span>
+
+oAppCounter = <span class="k">NULL</span>
+nAppCount = <span class="n">0</span>
+
+<span class="k">func</span> <span class="f">main</span>
+	nappRun(<span class="s">"createGUI()"</span>)
+
+<span class="k">func</span> <span class="f">createGUI</span>
+	oTitle = <span class="k">new</span> <span class="t">NLabel</span>(<span class="s">"NAppGUI Labels"</span>) {
+		setFont(<span class="k">new</span> <span class="t">NFont</span>(<span class="s">""</span>, <span class="n">22</span>, ekFBOLD))
+		setColor(NAPP_COLOR_BLUE)
+	}
+	oItalic = <span class="k">new</span> <span class="t">NLabel</span>(<span class="s">"Italic and underlined text"</span>) {
+		setFont(<span class="k">new</span> <span class="t">NFont</span>(<span class="s">""</span>, <span class="n">14</span>, ekFITALIC | ekFUNDERLINE))
+	}
+	oMono = <span class="k">new</span> <span class="t">NLabel</span>(<span class="s">"Monospace font: 0123456789"</span>) {
+		setFont(<span class="k">new</span> <span class="t">NFont</span>(<span class="s">"monospace"</span>, <span class="n">13</span>, ekFNORMAL))
+	}
+	oColors = <span class="k">new</span> <span class="t">NLabel</span>(<span class="s">"White text on a dark background"</span>) {
+		setColor(NAPP_COLOR_WHITE)
+		setBackColor(NAPP_COLOR_DARKGRAY)
+	}
+	oMulti = <span class="k">new</span> <span class="t">NLabel</span>(<span class="s">"A label with new lines"</span> + nl +
+			    <span class="s">"is a multi-line label."</span> + nl +
+			    <span class="s">"Each line is shown below the previous line."</span>)
+	oLink = <span class="k">new</span> <span class="t">NLabel</span>(<span class="s">"Visit the Ring website"</span>) {
+		setColor(NAPP_COLOR_BLUE)
+		setHoverColor(NAPP_COLOR_RED)
+		setHoverStyle(ekFUNDERLINE)
+		setClickEvent(<span class="s">"nappOpenURL('https://ring-lang.github.io')"</span>)
+	}
+	oAppCounter = <span class="k">new</span> <span class="t">NLabel</span>(<span class="s">"Click me: 0"</span>) {
+		setSizeText(<span class="s">"Click me: 00000"</span>)
+		setHoverBackColor(NAPP_COLOR_LIGHTGRAY)
+		setClickEvent(<span class="s">"countClick()"</span>)
+	}
+	oRight = <span class="k">new</span> <span class="t">NLabel</span>(<span class="s">"Right aligned"</span>) { setAlign(ekRIGHT) }
+
+	oLayout = <span class="k">new</span> <span class="t">NLayout</span>(<span class="n">1</span>, <span class="n">8</span>) {
+		add(oTitle, <span class="n">1</span>, <span class="n">1</span>)
+		add(oItalic, <span class="n">1</span>, <span class="n">2</span>)
+		add(oMono, <span class="n">1</span>, <span class="n">3</span>)
+		add(oColors, <span class="n">1</span>, <span class="n">4</span>)
+		add(oMulti, <span class="n">1</span>, <span class="n">5</span>)
+		add(oLink, <span class="n">1</span>, <span class="n">6</span>)
+		add(oAppCounter, <span class="n">1</span>, <span class="n">7</span>)
+		add(oRight, <span class="n">1</span>, <span class="n">8</span>)
+		setHAlignCell(<span class="n">1</span>, <span class="n">8</span>, ekJUSTIFY)
+		setColumnWidth(<span class="n">1</span>, <span class="n">360</span>)
+		setRowsMargin(<span class="n">8</span>)
+		setMargin(<span class="n">15</span>)
+	}
+
+	<span class="k">new</span> <span class="t">NWindow</span>(<span class="s">"Labels and Fonts"</span>) { setLayout(oLayout) show() }
+
+<span class="k">func</span> <span class="f">countClick</span>
+	nAppCount++
+	oAppCounter.<span class="f">setText</span>(<span class="s">"Click me: "</span> + nAppCount)</code></pre></div></details>
+<h3 id="test05editboxesring">test05_edit_boxes.ring<a class="anchor" href="#test05editboxesring">#</a></h3>
+<details class="src"><summary>samples/UsingNAppGUI/test05_edit_boxes.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingNAppGUI/test05_edit_boxes.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Text boxes: placeholder, password, read only, filters and change events</span>
+
+<span class="k">load</span> <span class="s">"nappguilib.ring"</span>
+
+oAppName = <span class="k">NULL</span>
+oAppPassword = <span class="k">NULL</span>
+oAppAge = <span class="k">NULL</span>
+oAppCode = <span class="k">NULL</span>
+oAppResult = <span class="k">NULL</span>
+
+<span class="k">func</span> <span class="f">main</span>
+	nappRun(<span class="s">"createGUI()"</span>)
+
+<span class="k">func</span> <span class="f">createGUI</span>
+	oAppName = <span class="k">new</span> <span class="t">NEdit</span>(<span class="s">""</span>) {
+		setPlaceholder(<span class="s">"Your name"</span>)
+		setChangeEvent(<span class="s">"showValues()"</span>)
+	}
+	oAppPassword = <span class="k">new</span> <span class="t">NEdit</span>(<span class="s">""</span>) { setPassword(<span class="k">True</span>) }
+	<span class="c"># The filter event runs at each key: keep the digits only</span>
+	oAppAge = <span class="k">new</span> <span class="t">NEdit</span>(<span class="s">""</span>) {
+		setPlaceholder(<span class="s">"Digits only"</span>)
+		setAlign(ekRIGHT)
+		setFilterEvent(<span class="s">"digitsOnly()"</span>)
+	}
+	<span class="c"># Change the text to upper case while typing</span>
+	oAppCode = <span class="k">new</span> <span class="t">NEdit</span>(<span class="s">""</span>) {
+		setPlaceholder(<span class="s">"Upper case code"</span>)
+		setFilterEvent(<span class="s">"upperCase()"</span>)
+	}
+	oReadOnly = <span class="k">new</span> <span class="t">NEdit</span>(<span class="s">"This text can't be changed"</span>) {
+		setEditable(<span class="k">False</span>)
+		setBackColor(NAPP_COLOR_LIGHTGRAY)
+	}
+	oButton = <span class="k">new</span> <span class="t">NButton</span>(<span class="s">"Show Values"</span>) { setClickEvent(<span class="s">"showValues()"</span>) }
+	oAppResult = <span class="k">new</span> <span class="t">NTextView</span> { setSize(<span class="n">300</span>, <span class="n">90</span>) setEditable(<span class="k">False</span>) }
+
+	oLayout = <span class="k">new</span> <span class="t">NLayout</span>(<span class="n">2</span>, <span class="n">7</span>) {
+		add(<span class="k">new</span> <span class="t">NLabel</span>(<span class="s">"Name:"</span>), <span class="n">1</span>, <span class="n">1</span>)       add(oAppName, <span class="n">2</span>, <span class="n">1</span>)
+		add(<span class="k">new</span> <span class="t">NLabel</span>(<span class="s">"Password:"</span>), <span class="n">1</span>, <span class="n">2</span>)   add(oAppPassword, <span class="n">2</span>, <span class="n">2</span>)
+		add(<span class="k">new</span> <span class="t">NLabel</span>(<span class="s">"Age:"</span>), <span class="n">1</span>, <span class="n">3</span>)        add(oAppAge, <span class="n">2</span>, <span class="n">3</span>)
+		add(<span class="k">new</span> <span class="t">NLabel</span>(<span class="s">"Code:"</span>), <span class="n">1</span>, <span class="n">4</span>)       add(oAppCode, <span class="n">2</span>, <span class="n">4</span>)
+		add(<span class="k">new</span> <span class="t">NLabel</span>(<span class="s">"Read only:"</span>), <span class="n">1</span>, <span class="n">5</span>)  add(oReadOnly, <span class="n">2</span>, <span class="n">5</span>)
+		add(oButton, <span class="n">2</span>, <span class="n">6</span>)
+		add(oAppResult, <span class="n">2</span>, <span class="n">7</span>)
+		setHAlignCell(<span class="n">2</span>, <span class="n">6</span>, ekRIGHT)
+		setColumnWidth(<span class="n">2</span>, <span class="n">300</span>)
+		setColumnMargin(<span class="n">1</span>, <span class="n">10</span>)
+		setRowsMargin(<span class="n">6</span>)
+		setMargin(<span class="n">15</span>)
+	}
+
+	<span class="k">new</span> <span class="t">NWindow</span>(<span class="s">"Text Boxes"</span>) { setLayout(oLayout) show() }
+
+<span class="k">func</span> <span class="f">digitsOnly</span>
+	oEvent = nappEvent()
+	cText = oEvent.<span class="f">text</span>()
+	cDigits = <span class="s">""</span>
+	<span class="k">for</span> cChar <span class="k">in</span> cText
+		<span class="k">if</span> isDigit(cChar) cDigits += cChar <span class="k">ok</span>
+	<span class="k">next</span>
+	<span class="k">if</span> cDigits != cText
+		oEvent.<span class="f">setFilterText</span>(cDigits, len(cDigits))
+	<span class="k">ok</span>
+
+<span class="k">func</span> <span class="f">upperCase</span>
+	oEvent = nappEvent()
+	cText = oEvent.<span class="f">text</span>()
+	<span class="k">if</span> upper(cText) != cText
+		oEvent.<span class="f">setFilterText</span>(upper(cText), oEvent.<span class="f">caretPos</span>())
+	<span class="k">ok</span>
+
+<span class="k">func</span> <span class="f">showValues</span>
+	oAppResult.<span class="f">setText</span>(<span class="s">"Name: "</span> + oAppName.<span class="f">text</span>() + nl +
+			   <span class="s">"Password length: "</span> + len(oAppPassword.<span class="f">text</span>()) + nl +
+			   <span class="s">"Age: "</span> + oAppAge.<span class="f">text</span>() + nl +
+			   <span class="s">"Code: "</span> + oAppCode.<span class="f">text</span>())</code></pre></div></details>
+<h3 id="test06listsring">test06_lists.ring<a class="anchor" href="#test06listsring">#</a></h3>
+<details class="src"><summary>samples/UsingNAppGUI/test06_lists.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingNAppGUI/test06_lists.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Popup lists, combo boxes and list boxes (check boxes and multiple selection)</span>
+
+<span class="k">load</span> <span class="s">"nappguilib.ring"</span>
+
+oAppCountry = <span class="k">NULL</span>
+oAppCity = <span class="k">NULL</span>
+oAppTasks = <span class="k">NULL</span>
+oAppColors = <span class="k">NULL</span>
+oAppInfo = <span class="k">NULL</span>
+
+aAppCities = [
+	[<span class="s">"City A1"</span>, <span class="s">"City A2"</span>, <span class="s">"City A3"</span>],
+	[<span class="s">"City B1"</span>, <span class="s">"City B2"</span>],
+	[<span class="s">"City C1"</span>, <span class="s">"City C2"</span>, <span class="s">"City C3"</span>, <span class="s">"City C4"</span>]
+]
+
+<span class="k">func</span> <span class="f">main</span>
+	nappRun(<span class="s">"createGUI()"</span>)
+
+<span class="k">func</span> <span class="f">createGUI</span>
+	oAppCountry = <span class="k">new</span> <span class="t">NPopUp</span> {
+		addItems([<span class="s">"Country A"</span>, <span class="s">"Country B"</span>, <span class="s">"Country C"</span>])
+		setSelectEvent(<span class="s">"countryChanged()"</span>)
+	}
+	oAppCity = <span class="k">new</span> <span class="t">NPopUp</span>
+	fillCities(<span class="n">1</span>)
+
+	oFruit = <span class="k">new</span> <span class="t">NCombo</span> {
+		addItems([<span class="s">"Apple"</span>, <span class="s">"Banana"</span>, <span class="s">"Orange"</span>])
+		setPlaceholder(<span class="s">"Type or select a fruit"</span>)
+		setChangeEvent(<span class="s">"showInfo('Fruit: ' + nappEvent().text())"</span>)
+	}
+
+	oAppTasks = <span class="k">new</span> <span class="t">NListBox</span> {
+		setCheckBoxes(<span class="k">True</span>)
+		addItems([<span class="s">"Task 1"</span>, <span class="s">"Task 2"</span>, <span class="s">"Task 3"</span>, <span class="s">"Task 4"</span>, <span class="s">"Task 5"</span>])
+		setChecked(<span class="n">2</span>, <span class="k">True</span>)
+		setSize(<span class="n">160</span>, <span class="n">110</span>)
+		setSelectEvent(<span class="s">"showInfo('Selected: ' + oAppTasks.itemText(oAppTasks.selected()))"</span>)
+	}
+
+	oAppColors = <span class="k">new</span> <span class="t">NListBox</span> {
+		setMultiSelect(<span class="k">True</span>)
+		addItems([<span class="s">"Red"</span>, <span class="s">"Green"</span>, <span class="s">"Blue"</span>, <span class="s">"Orange"</span>, <span class="s">"Purple"</span>])
+		setItemColor(<span class="n">1</span>, NAPP_COLOR_RED)
+		setItemColor(<span class="n">2</span>, NAPP_COLOR_GREEN)
+		setItemColor(<span class="n">3</span>, NAPP_COLOR_BLUE)
+		setItemColor(<span class="n">4</span>, NAPP_COLOR_ORANGE)
+		setItemColor(<span class="n">5</span>, NAPP_COLOR_PURPLE)
+		setSize(<span class="n">160</span>, <span class="n">110</span>)
+	}
+
+	oButton = <span class="k">new</span> <span class="t">NButton</span>(<span class="s">"Show the checked tasks and the selected colors"</span>) {
+		setClickEvent(<span class="s">"showChecked()"</span>)
+	}
+	oAppInfo = <span class="k">new</span> <span class="t">NLabel</span>(<span class="s">""</span>) { setSizeText(copy(<span class="s">"W"</span>, <span class="n">45</span>)) }
+
+	oLayout = <span class="k">new</span> <span class="t">NLayout</span>(<span class="n">2</span>, <span class="n">7</span>) {
+		add(<span class="k">new</span> <span class="t">NLabel</span>(<span class="s">"Country:"</span>), <span class="n">1</span>, <span class="n">1</span>)    add(oAppCountry, <span class="n">2</span>, <span class="n">1</span>)
+		add(<span class="k">new</span> <span class="t">NLabel</span>(<span class="s">"City:"</span>), <span class="n">1</span>, <span class="n">2</span>)       add(oAppCity, <span class="n">2</span>, <span class="n">2</span>)
+		add(<span class="k">new</span> <span class="t">NLabel</span>(<span class="s">"Fruit:"</span>), <span class="n">1</span>, <span class="n">3</span>)      add(oFruit, <span class="n">2</span>, <span class="n">3</span>)
+		add(<span class="k">new</span> <span class="t">NLabel</span>(<span class="s">"Tasks:"</span>), <span class="n">1</span>, <span class="n">4</span>)      add(<span class="k">new</span> <span class="t">NLabel</span>(<span class="s">"Colors:"</span>), <span class="n">2</span>, <span class="n">4</span>)
+		add(oAppTasks, <span class="n">1</span>, <span class="n">5</span>)                 add(oAppColors, <span class="n">2</span>, <span class="n">5</span>)
+		add(oButton, <span class="n">2</span>, <span class="n">6</span>)
+		add(oAppInfo, <span class="n">2</span>, <span class="n">7</span>)
+		setColumnMargin(<span class="n">1</span>, <span class="n">10</span>)
+		setRowsMargin(<span class="n">6</span>)
+		setMargin(<span class="n">15</span>)
+	}
+
+	<span class="k">new</span> <span class="t">NWindow</span>(<span class="s">"Lists"</span>) { setLayout(oLayout) show() }
+
+<span class="k">func</span> <span class="f">countryChanged</span>
+	fillCities(nappEvent().<span class="f">index</span>())
+
+<span class="k">func</span> <span class="f">fillCities</span> nCountry
+	oAppCity.<span class="f">clear</span>()
+	oAppCity.<span class="f">addItems</span>(aAppCities[nCountry])
+	oAppCity.<span class="f">setSelected</span>(<span class="n">1</span>)
+
+<span class="k">func</span> <span class="f">showChecked</span>
+	cTasks = <span class="s">""</span>
+	<span class="k">for</span> nTask <span class="k">in</span> oAppTasks.<span class="f">checkedItems</span>()
+		cTasks += oAppTasks.<span class="f">itemText</span>(nTask) + <span class="s">" "</span>
+	<span class="k">next</span>
+	cColors = <span class="s">""</span>
+	<span class="k">for</span> nColor <span class="k">in</span> oAppColors.<span class="f">selectedItems</span>()
+		cColors += oAppColors.<span class="f">itemText</span>(nColor) + <span class="s">" "</span>
+	<span class="k">next</span>
+	showInfo(<span class="s">"Checked: "</span> + cTasks + <span class="s">"- Colors: "</span> + cColors)
+
+<span class="k">func</span> <span class="f">showInfo</span> cText
+	oAppInfo.<span class="f">setText</span>(cText)</code></pre></div></details>
+<h3 id="test07sliderprogressring">test07_slider_progress.ring<a class="anchor" href="#test07sliderprogressring">#</a></h3>
+<details class="src"><summary>samples/UsingNAppGUI/test07_slider_progress.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingNAppGUI/test07_slider_progress.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Sliders, progress bars and up/down buttons</span>
+
+<span class="k">load</span> <span class="s">"nappguilib.ring"</span>
+
+oAppSlider = <span class="k">NULL</span>
+oAppProgress = <span class="k">NULL</span>
+oAppValue = <span class="k">NULL</span>
+oAppCounter = <span class="k">NULL</span>
+oAppVertical = <span class="k">NULL</span>
+oAppVerticalValue = <span class="k">NULL</span>
+nAppCounter = <span class="n">5</span>
+
+<span class="k">func</span> <span class="f">main</span>
+	nappRun(<span class="s">"createGUI()"</span>)
+
+<span class="k">func</span> <span class="f">createGUI</span>
+	oAppSlider = <span class="k">new</span> <span class="t">NSlider</span> {
+		setRange(<span class="n">0</span>, <span class="n">100</span>)
+		setValue(<span class="n">30</span>)
+		setMoveEvent(<span class="s">"sliderMoved()"</span>)
+	}
+	oAppProgress = <span class="k">new</span> <span class="t">NProgress</span>
+	oAppValue = <span class="k">new</span> <span class="t">NLabel</span>(<span class="s">""</span>) { setSizeText(<span class="s">"Value: 000"</span>) }
+
+	oSteps = <span class="k">new</span> <span class="t">NSlider</span> {
+		setSteps(<span class="n">5</span>)
+		setTooltip(<span class="s">"A slider with 5 steps"</span>)
+	}
+
+	oAppCounter = <span class="k">new</span> <span class="t">NEdit</span>(<span class="s">""</span> + nAppCounter) { setAlign(ekRIGHT) setEditable(<span class="k">False</span>) }
+	oUpDown = <span class="k">new</span> <span class="t">NUpDown</span> { setClickEvent(<span class="s">"upDown()"</span>) }
+	oCounterLayout = <span class="k">new</span> <span class="t">NLayout</span>(<span class="n">2</span>, <span class="n">1</span>) {
+		add(oAppCounter, <span class="n">1</span>, <span class="n">1</span>)
+		add(oUpDown, <span class="n">2</span>, <span class="n">1</span>)
+		setColumnWidth(<span class="n">1</span>, <span class="n">60</span>)
+	}
+
+	oAppVertical = <span class="k">new</span> <span class="t">NVerticalSlider</span> {
+		setRange(-<span class="n">50</span>, <span class="n">50</span>)
+		setValue(<span class="n">0</span>)
+		setMoveEvent(<span class="s">"oAppVerticalValue.setText('' + floor(oAppVertical.value()))"</span>)
+	}
+	oAppVerticalValue = <span class="k">new</span> <span class="t">NLabel</span>(<span class="s">"0"</span>) { setSizeText(<span class="s">"-000"</span>) }
+
+	oBusy = <span class="k">new</span> <span class="t">NProgress</span> { setUndefined(<span class="k">True</span>) }
+
+	oLayout = <span class="k">new</span> <span class="t">NLayout</span>(<span class="n">3</span>, <span class="n">6</span>) {
+		add(<span class="k">new</span> <span class="t">NLabel</span>(<span class="s">"Slider (0 to 100):"</span>), <span class="n">1</span>, <span class="n">1</span>)  add(oAppSlider, <span class="n">2</span>, <span class="n">1</span>)  add(oAppValue, <span class="n">3</span>, <span class="n">1</span>)
+		add(<span class="k">new</span> <span class="t">NLabel</span>(<span class="s">"Progress:"</span>), <span class="n">1</span>, <span class="n">2</span>)           add(oAppProgress, <span class="n">2</span>, <span class="n">2</span>)
+		add(<span class="k">new</span> <span class="t">NLabel</span>(<span class="s">"Steps:"</span>), <span class="n">1</span>, <span class="n">3</span>)              add(oSteps, <span class="n">2</span>, <span class="n">3</span>)
+		add(<span class="k">new</span> <span class="t">NLabel</span>(<span class="s">"Counter:"</span>), <span class="n">1</span>, <span class="n">4</span>)            add(oCounterLayout, <span class="n">2</span>, <span class="n">4</span>)
+		add(<span class="k">new</span> <span class="t">NLabel</span>(<span class="s">"Working:"</span>), <span class="n">1</span>, <span class="n">5</span>)            add(oBusy, <span class="n">2</span>, <span class="n">5</span>)
+		add(<span class="k">new</span> <span class="t">NLabel</span>(<span class="s">"Vertical:"</span>), <span class="n">1</span>, <span class="n">6</span>)           add(oAppVertical, <span class="n">2</span>, <span class="n">6</span>)  add(oAppVerticalValue, <span class="n">3</span>, <span class="n">6</span>)
+		setHAlignCell(<span class="n">2</span>, <span class="n">4</span>, ekLEFT)
+		setColumnWidth(<span class="n">2</span>, <span class="n">250</span>)
+		setRowHeight(<span class="n">6</span>, <span class="n">100</span>)
+		setColumnsMargin(<span class="n">10</span>)
+		setRowsMargin(<span class="n">10</span>)
+		setMargin(<span class="n">15</span>)
+	}
+
+	<span class="k">new</span> <span class="t">NWindow</span>(<span class="s">"Slider and Progress"</span>) { setLayout(oLayout) show() }
+	sliderMoved()
+
+<span class="k">func</span> <span class="f">sliderMoved</span>
+	nValue = floor(oAppSlider.<span class="f">value</span>())
+	oAppValue.<span class="f">setText</span>(<span class="s">"Value: "</span> + nValue)
+	oAppProgress.<span class="f">setValue</span>(nValue / <span class="n">100</span>)
+
+<span class="k">func</span> <span class="f">upDown</span>
+	<span class="k">if</span> nappEvent().<span class="f">isUp</span>()
+		nAppCounter++
+	<span class="k">else</span>
+		nAppCounter--
+	<span class="k">ok</span>
+	oAppCounter.<span class="f">setText</span>(<span class="s">""</span> + nAppCounter)</code></pre></div></details>
+<h3 id="test08textviewring">test08_textview.ring<a class="anchor" href="#test08textviewring">#</a></h3>
+<details class="src"><summary>samples/UsingNAppGUI/test08_textview.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingNAppGUI/test08_textview.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># NTextView: text with fonts, sizes, styles, colors and alignment</span>
+
+<span class="k">load</span> <span class="s">"stdlibcore.ring"</span>
+<span class="k">load</span> <span class="s">"nappguilib.ring"</span>
+
+oAppText = <span class="k">NULL</span>
+oAppEditor = <span class="k">NULL</span>
+
+<span class="k">func</span> <span class="f">main</span>
+	nappRun(<span class="s">"createGUI()"</span>)
+
+<span class="k">func</span> <span class="f">createGUI</span>
+	oAppText = <span class="k">new</span> <span class="t">NTextView</span> { setSize(<span class="n">420</span>, <span class="n">300</span>) setEditable(<span class="k">False</span>) }
+	writeDocument()
+
+	oAppEditor = <span class="k">new</span> <span class="t">NTextView</span> { setSize(<span class="n">420</span>, <span class="n">80</span>) }
+	oAppEditor.<span class="f">write</span>(<span class="s">"This text view can be edited. Type here, then click Count."</span>)
+
+	oCount = <span class="k">new</span> <span class="t">NButton</span>(<span class="s">"Count"</span>) { setClickEvent(<span class="s">"countWords()"</span>) }
+	oCopy = <span class="k">new</span> <span class="t">NButton</span>(<span class="s">"Copy All"</span>) { setClickEvent(<span class="s">"copyAll()"</span>) }
+	oButtons = <span class="k">new</span> <span class="t">NLayout</span>(<span class="n">2</span>, <span class="n">1</span>) {
+		add(oCount, <span class="n">1</span>, <span class="n">1</span>)  add(oCopy, <span class="n">2</span>, <span class="n">1</span>)
+		setColumnsMargin(<span class="n">5</span>)
+	}
+
+	oLayout = <span class="k">new</span> <span class="t">NLayout</span>(<span class="n">1</span>, <span class="n">3</span>) {
+		add(oAppText, <span class="n">1</span>, <span class="n">1</span>)
+		add(oAppEditor, <span class="n">1</span>, <span class="n">2</span>)
+		add(oButtons, <span class="n">1</span>, <span class="n">3</span>)
+		setHAlignCell(<span class="n">1</span>, <span class="n">3</span>, ekRIGHT)
+		setRowsMargin(<span class="n">8</span>)
+		setMargin(<span class="n">10</span>)
+		expandRow(<span class="n">1</span>)
+	}
+
+	<span class="k">new</span> <span class="t">NWindow</span>(<span class="s">"Text View"</span>) { setResizable(<span class="k">True</span>) setLayout(oLayout) show() }
+
+<span class="k">func</span> <span class="f">writeDocument</span>
+	oAppText {
+		setFontSize(<span class="n">20</span>) setFontStyle(ekFBOLD) setColor(NAPP_COLOR_BLUE)
+		setAlign(ekCENTER)
+		writeLine(<span class="s">"Text View"</span>)
+
+		setFontSize(<span class="n">13</span>) setFontStyle(ekFNORMAL) setColor(NAPP_COLOR_BLACK)
+		setAlign(ekLEFT)
+		setParagraphSpace(<span class="n">4</span>, <span class="n">4</span>)
+		writeLine(<span class="s">"A text view shows text with many fonts and colors."</span>)
+
+		write(<span class="s">"Text can be "</span>)
+		setFontStyle(ekFBOLD) write(<span class="s">"bold"</span>) setFontStyle(ekFNORMAL) write(<span class="s">", "</span>)
+		setFontStyle(ekFITALIC) write(<span class="s">"italic"</span>) setFontStyle(ekFNORMAL) write(<span class="s">", "</span>)
+		setFontStyle(ekFUNDERLINE) write(<span class="s">"underlined"</span>) setFontStyle(ekFNORMAL) write(<span class="s">" or "</span>)
+		setFontStyle(ekFSTRIKEOUT) write(<span class="s">"crossed out"</span>) setFontStyle(ekFNORMAL) writeLine(<span class="s">"."</span>)
+
+		setColor(NAPP_COLOR_RED) write(<span class="s">"Red "</span>)
+		setColor(NAPP_COLOR_GREEN) write(<span class="s">"Green "</span>)
+		setColor(NAPP_COLOR_BLUE) write(<span class="s">"Blue "</span>)
+		setColor(NAPP_COLOR_BLACK) setBackColor(NAPP_COLOR_YELLOW) write(<span class="s">"highlighted"</span>)
+		setBackColor(NAPP_COLOR_WHITE) writeLine(<span class="s">""</span>)
+
+		setFontFamily(<span class="s">"monospace"</span>) setFontSize(<span class="n">12</span>)
+		writeLine(<span class="s">"func main"</span>)
+		writeLine(<span class="s">"    ? 'Monospace text for code'"</span>)
+
+		setFontFamily(nappSystemFontFamily()) setFontSize(<span class="n">13</span>)
+		setAlign(ekRIGHT)
+		writeLine(<span class="s">"Right aligned paragraph"</span>)
+		setAlign(ekCENTER)
+		setLineSpacing(<span class="n">1.5</span>)
+		writeLine(<span class="s">"A centered paragraph with a larger line spacing."</span> + nl + <span class="s">"The second line."</span>)
+	}
+
+<span class="k">func</span> <span class="f">countWords</span>
+	cText = trim(oAppEditor.<span class="f">text</span>())
+	nWords = <span class="n">0</span>
+	<span class="k">if</span> cText != <span class="s">""</span>
+		<span class="c"># split() is in stdlibcore.ring</span>
+		nWords = len(split(substr(cText, nl, <span class="s">" "</span>), <span class="s">" "</span>))
+	<span class="k">ok</span>
+	nappMessage(<span class="k">NULL</span>, <span class="s">"Count"</span>, <span class="s">"Characters: "</span> + len(cText) + nl + <span class="s">"Words: "</span> + nWords)
+
+<span class="k">func</span> <span class="f">copyAll</span>
+	oAppEditor.<span class="f">selectText</span>(<span class="n">0</span>, -<span class="n">1</span>)
+	oAppEditor.<span class="f">copyText</span>()</code></pre></div></details>
+<h3 id="test09layoutsring">test09_layouts.ring<a class="anchor" href="#test09layoutsring">#</a></h3>
+<details class="src"><summary>samples/UsingNAppGUI/test09_layouts.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingNAppGUI/test09_layouts.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Layouts: nested layouts, margins, alignment, expanding cells, resizable windows,</span>
+<span class="c"># showing/hiding rows and enabling/disabling controls</span>
+
+<span class="k">load</span> <span class="s">"nappguilib.ring"</span>
+
+oAppForm = <span class="k">NULL</span>
+oAppDetails = <span class="k">NULL</span>
+oAppSave = <span class="k">NULL</span>
+lAppDetails = <span class="k">True</span>
+
+<span class="k">func</span> <span class="f">main</span>
+	nappRun(<span class="s">"createGUI()"</span>)
+
+<span class="k">func</span> <span class="f">createGUI</span>
+	<span class="c"># A form: labels at the left, text boxes that take the extra width</span>
+	oAppForm = <span class="k">new</span> <span class="t">NLayout</span>(<span class="n">2</span>, <span class="n">3</span>) {
+		add(<span class="k">new</span> <span class="t">NLabel</span>(<span class="s">"Title:"</span>), <span class="n">1</span>, <span class="n">1</span>)      add(<span class="k">new</span> <span class="t">NEdit</span>(<span class="s">""</span>), <span class="n">2</span>, <span class="n">1</span>)
+		add(<span class="k">new</span> <span class="t">NLabel</span>(<span class="s">"Category:"</span>), <span class="n">1</span>, <span class="n">2</span>)   add(<span class="k">new</span> <span class="t">NPopUp</span> { addItems([<span class="s">"General"</span>, <span class="s">"Work"</span>, <span class="s">"Home"</span>]) }, <span class="n">2</span>, <span class="n">2</span>)
+		add(<span class="k">new</span> <span class="t">NLabel</span>(<span class="s">"Notes:"</span>), <span class="n">1</span>, <span class="n">3</span>)      add(<span class="k">new</span> <span class="t">NTextView</span>, <span class="n">2</span>, <span class="n">3</span>)
+		setVAlignCell(<span class="n">1</span>, <span class="n">3</span>, ekTOP)
+		setColumnMargin(<span class="n">1</span>, <span class="n">10</span>)
+		setRowsMargin(<span class="n">6</span>)
+		expandColumn(<span class="n">2</span>)
+		expandRow(<span class="n">3</span>)
+	}
+
+	<span class="c"># A row of buttons aligned to the right</span>
+	oAppDetails = <span class="k">new</span> <span class="t">NButton</span>(<span class="s">"Hide Notes"</span>) { setClickEvent(<span class="s">"toggleNotes()"</span>) }
+	oAppSave = <span class="k">new</span> <span class="t">NButton</span>(<span class="s">"Save"</span>) { setClickEvent(<span class="s">"nappMessage(NULL, 'Save', 'Saved')"</span>) }
+	oLock = <span class="k">new</span> <span class="t">NCheckBox</span>(<span class="s">"Lock"</span>) { setClickEvent(<span class="s">"oAppSave.setEnabled(not nappEvent().isChecked())"</span>) }
+	oButtons = <span class="k">new</span> <span class="t">NLayout</span>(<span class="n">4</span>, <span class="n">1</span>) {
+		add(oLock, <span class="n">1</span>, <span class="n">1</span>)
+		add(oAppDetails, <span class="n">3</span>, <span class="n">1</span>)
+		add(oAppSave, <span class="n">4</span>, <span class="n">1</span>)
+		expandColumn(<span class="n">2</span>)
+		setColumnMargin(<span class="n">3</span>, <span class="n">5</span>)
+	}
+
+	<span class="c"># A colored header</span>
+	oHeader = <span class="k">new</span> <span class="t">NLabel</span>(<span class="s">"Resize the window: the notes box takes the extra space"</span>) {
+		setColor(NAPP_COLOR_WHITE)
+	}
+	oHeaderLayout = <span class="k">new</span> <span class="t">NLayout</span>(<span class="n">1</span>, <span class="n">1</span>) {
+		add(oHeader, <span class="n">1</span>, <span class="n">1</span>)
+		setMargin(<span class="n">8</span>)
+		setBackColor(NAPP_COLOR_BLUE)
+	}
+
+	oLayout = <span class="k">new</span> <span class="t">NLayout</span>(<span class="n">1</span>, <span class="n">3</span>) {
+		add(oHeaderLayout, <span class="n">1</span>, <span class="n">1</span>)
+		add(oAppForm, <span class="n">1</span>, <span class="n">2</span>)
+		add(oButtons, <span class="n">1</span>, <span class="n">3</span>)
+		setRowMargin(<span class="n">1</span>, <span class="n">10</span>)
+		setRowMargin(<span class="n">2</span>, <span class="n">10</span>)
+		setMargin(<span class="n">10</span>)
+		expandRow(<span class="n">2</span>)
+	}
+	oAppForm.<span class="f">setRowHeight</span>(<span class="n">3</span>, <span class="n">120</span>)
+
+	<span class="k">new</span> <span class="t">NWindow</span>(<span class="s">"Layouts"</span>) {
+		setResizable(<span class="k">True</span>)
+		setLayout(oLayout)
+		setSize(<span class="n">520</span>, <span class="n">330</span>)
+		center()
+		show()
+	}
+
+<span class="k">func</span> <span class="f">toggleNotes</span>
+	lAppDetails = <span class="k">not</span> lAppDetails
+	oAppForm.<span class="f">showRow</span>(<span class="n">3</span>, lAppDetails)
+	oAppForm.<span class="f">update</span>()
+	<span class="k">if</span> lAppDetails
+		oAppDetails.<span class="f">setText</span>(<span class="s">"Hide Notes"</span>)
+	<span class="k">else</span>
+		oAppDetails.<span class="f">setText</span>(<span class="s">"Show Notes"</span>)
+	<span class="k">ok</span></code></pre></div></details>
+<h3 id="test10tablering">test10_table.ring<a class="anchor" href="#test10tablering">#</a></h3>
+<details class="src"><summary>samples/UsingNAppGUI/test10_table.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingNAppGUI/test10_table.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># NTableView: columns, data, sorting by clicking the column titles, selection and search</span>
+
+<span class="k">load</span> <span class="s">"nappguilib.ring"</span>
+
+oAppTable = <span class="k">NULL</span>
+oAppStatus = <span class="k">NULL</span>
+oAppSearch = <span class="k">NULL</span>
+aAppProducts = []
+aAppSortColumn = [<span class="n">1</span>, <span class="k">True</span>]
+
+<span class="k">func</span> <span class="f">main</span>
+	nappRun(<span class="s">"createGUI()"</span>)
+
+<span class="k">func</span> <span class="f">createGUI</span>
+	<span class="c"># Sample data: 1000 products (only the visible rows are drawn)</span>
+	<span class="k">for</span> nProduct = <span class="n">1</span> <span class="k">to</span> <span class="n">1000</span>
+		aAppProducts + [<span class="s">"Product "</span> + nProduct, <span class="s">"Category "</span> + (nProduct % <span class="n">7</span> + <span class="n">1</span>),
+				(nProduct * <span class="n">37</span>) % <span class="n">500</span> + <span class="n">10</span>, (nProduct * <span class="n">13</span>) % <span class="n">90</span> + <span class="n">1</span>]
+	<span class="k">next</span>
+
+	oAppTable = <span class="k">new</span> <span class="t">NTableView</span> {
+		addColumn(<span class="s">"Name"</span>, <span class="n">160</span>)
+		addColumn(<span class="s">"Category"</span>, <span class="n">120</span>)
+		addColumn(<span class="s">"Price"</span>, <span class="n">80</span>)
+		addColumn(<span class="s">"Stock"</span>, <span class="n">70</span>)
+		setColumnAlign(<span class="n">3</span>, ekRIGHT)
+		setColumnAlign(<span class="n">4</span>, ekCENTER)
+		setGrid(<span class="k">True</span>, <span class="k">True</span>)
+		setMultiSelect(<span class="k">True</span>)
+		setData(aAppProducts)
+		setSize(<span class="n">480</span>, <span class="n">300</span>)
+		setSelectEvent(<span class="s">"rowsSelected()"</span>)
+		setRowClickEvent(<span class="s">"oAppStatus.setText('Clicked row: ' + nappEvent().row())"</span>)
+		setHeaderClickEvent(<span class="s">"sortTable()"</span>)
+	}
+
+	oAppSearch = <span class="k">new</span> <span class="t">NEdit</span>(<span class="s">""</span>) {
+		setPlaceholder(<span class="s">"Search by name (press Enter)"</span>)
+		setChangeEvent(<span class="s">"search()"</span>)
+	}
+	oAdd = <span class="k">new</span> <span class="t">NButton</span>(<span class="s">"Add"</span>) { setClickEvent(<span class="s">"addProduct()"</span>) }
+	oDelete = <span class="k">new</span> <span class="t">NButton</span>(<span class="s">"Delete"</span>) { setClickEvent(<span class="s">"deleteProducts()"</span>) }
+	oAppStatus = <span class="k">new</span> <span class="t">NLabel</span>(<span class="s">""</span>) { setSizeText(copy(<span class="s">"W"</span>, <span class="n">40</span>)) }
+
+	oTop = <span class="k">new</span> <span class="t">NLayout</span>(<span class="n">3</span>, <span class="n">1</span>) {
+		add(oAppSearch, <span class="n">1</span>, <span class="n">1</span>)  add(oAdd, <span class="n">2</span>, <span class="n">1</span>)  add(oDelete, <span class="n">3</span>, <span class="n">1</span>)
+		expandColumn(<span class="n">1</span>)
+		setColumnsMargin(<span class="n">5</span>)
+	}
+
+	oLayout = <span class="k">new</span> <span class="t">NLayout</span>(<span class="n">1</span>, <span class="n">3</span>) {
+		add(oTop, <span class="n">1</span>, <span class="n">1</span>)
+		add(oAppTable, <span class="n">1</span>, <span class="n">2</span>)
+		add(oAppStatus, <span class="n">1</span>, <span class="n">3</span>)
+		setRowsMargin(<span class="n">6</span>)
+		setMargin(<span class="n">10</span>)
+		expandRow(<span class="n">2</span>)
+	}
+
+	<span class="k">new</span> <span class="t">NWindow</span>(<span class="s">"Table"</span>) { setResizable(<span class="k">True</span>) setLayout(oLayout) show() }
+	oAppStatus.<span class="f">setText</span>(<span class="s">"Rows: "</span> + oAppTable.<span class="f">rowCount</span>())
+
+<span class="k">func</span> <span class="f">rowsSelected</span>
+	aRows = oAppTable.<span class="f">selected</span>()
+	<span class="k">if</span> len(aRows) = <span class="n">1</span>
+		aRow = oAppTable.<span class="f">row</span>(aRows[<span class="n">1</span>])
+		oAppStatus.<span class="f">setText</span>(aRow[<span class="n">1</span>] + <span class="s">" - Price: "</span> + aRow[<span class="n">3</span>])
+	<span class="k">else</span>
+		oAppStatus.<span class="f">setText</span>(<span class="s">"Selected rows: "</span> + len(aRows))
+	<span class="k">ok</span>
+
+<span class="k">func</span> <span class="f">sortTable</span>
+	nCol = nappEvent().<span class="f">index</span>()
+	<span class="k">if</span> aAppSortColumn[<span class="n">1</span>] = nCol
+		aAppSortColumn[<span class="n">2</span>] = <span class="k">not</span> aAppSortColumn[<span class="n">2</span>]
+	<span class="k">else</span>
+		aAppSortColumn = [nCol, <span class="k">True</span>]
+	<span class="k">ok</span>
+	oAppTable.<span class="f">sortByColumn</span>(nCol, aAppSortColumn[<span class="n">2</span>])
+
+<span class="k">func</span> <span class="f">search</span>
+	cQuery = lower(trim(oAppSearch.<span class="f">text</span>()))
+	aFound = []
+	<span class="k">for</span> aProduct <span class="k">in</span> aAppProducts
+		<span class="k">if</span> cQuery = <span class="s">""</span> <span class="k">or</span> substr(lower(aProduct[<span class="n">1</span>]), cQuery) &gt; <span class="n">0</span>
+			aFound + aProduct
+		<span class="k">ok</span>
+	<span class="k">next</span>
+	oAppTable.<span class="f">setData</span>(aFound)
+	oAppStatus.<span class="f">setText</span>(<span class="s">"Found: "</span> + len(aFound))
+
+<span class="k">func</span> <span class="f">addProduct</span>
+	nNumber = len(aAppProducts) + <span class="n">1</span>
+	aProduct = [<span class="s">"Product "</span> + nNumber, <span class="s">"Category 1"</span>, <span class="n">100</span>, <span class="n">1</span>]
+	aAppProducts + aProduct
+	oAppTable.<span class="f">addRow</span>(aProduct)
+	oAppTable.<span class="f">focusRow</span>(oAppTable.<span class="f">rowCount</span>())
+	oAppTable.<span class="f">selectRows</span>([oAppTable.<span class="f">rowCount</span>()])
+
+<span class="k">func</span> <span class="f">deleteProducts</span>
+	aRows = oAppTable.<span class="f">selected</span>()
+	<span class="k">if</span> len(aRows) = <span class="n">0</span> <span class="k">return</span> <span class="k">ok</span>
+	<span class="k">if</span> <span class="k">not</span> nappConfirm(<span class="k">NULL</span>, <span class="s">"Delete"</span>, <span class="s">"Delete "</span> + len(aRows) + <span class="s">" rows?"</span>) <span class="k">return</span> <span class="k">ok</span>
+	<span class="k">for</span> nIndex = len(aRows) <span class="k">to</span> <span class="n">1</span> <span class="k">step</span> -<span class="n">1</span>
+		oAppTable.<span class="f">removeRow</span>(aRows[nIndex])
+	<span class="k">next</span>
+	oAppTable.<span class="f">deselectAll</span>()
+	oAppStatus.<span class="f">setText</span>(<span class="s">"Rows: "</span> + oAppTable.<span class="f">rowCount</span>())</code></pre></div></details>
+<h3 id="test11drawingring">test11_drawing.ring<a class="anchor" href="#test11drawingring">#</a></h3>
+<details class="src"><summary>samples/UsingNAppGUI/test11_drawing.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingNAppGUI/test11_drawing.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Drawing using NView and NCanvas: lines, shapes, gradients, text and polygons</span>
+
+<span class="k">load</span> <span class="s">"nappguilib.ring"</span>
+
+oAppView = <span class="k">NULL</span>
+oAppTitleFont = <span class="k">NULL</span>
+oAppInfoFont = <span class="k">NULL</span>
+
+<span class="k">func</span> <span class="f">main</span>
+	nappRun(<span class="s">"createGUI()"</span>)
+
+<span class="k">func</span> <span class="f">createGUI</span>
+	oAppTitleFont = <span class="k">new</span> <span class="t">NFont</span>(<span class="s">""</span>, <span class="n">24</span>, ekFBOLD)
+	oAppInfoFont = <span class="k">new</span> <span class="t">NFont</span>(<span class="s">""</span>, <span class="n">14</span>, ekFITALIC)
+	oAppView = <span class="k">new</span> <span class="t">NView</span> {
+		setSize(<span class="n">560</span>, <span class="n">380</span>)
+		setDrawEvent(<span class="s">"draw()"</span>)
+	}
+	oLayout = <span class="k">new</span> <span class="t">NLayout</span>(<span class="n">1</span>, <span class="n">1</span>) { add(oAppView, <span class="n">1</span>, <span class="n">1</span>) expandRow(<span class="n">1</span>) expandColumn(<span class="n">1</span>) }
+	<span class="k">new</span> <span class="t">NWindow</span>(<span class="s">"Drawing"</span>) { setResizable(<span class="k">True</span>) setLayout(oLayout) show() }
+
+<span class="k">func</span> <span class="f">draw</span>
+	oCanvas = nappCanvas()
+	nWidth = oCanvas.<span class="f">width</span>()
+	nHeight = oCanvas.<span class="f">height</span>()
+
+	<span class="c"># Background gradient</span>
+	oCanvas.<span class="f">setGradient</span>([nappColor(<span class="n">235</span>, <span class="n">240</span>, <span class="n">255</span>), nappColor(<span class="n">200</span>, <span class="n">215</span>, <span class="n">245</span>)], [<span class="n">0</span>, <span class="n">1</span>], <span class="n">0</span>, <span class="n">0</span>, <span class="n">0</span>, nHeight)
+	oCanvas.<span class="f">rect</span>(ekFILL, <span class="n">0</span>, <span class="n">0</span>, nWidth, nHeight)
+
+	<span class="c"># Lines with different widths, caps and dashes</span>
+	oCanvas.<span class="f">setLineColor</span>(NAPP_COLOR_DARKGRAY)
+	<span class="k">for</span> nLine = <span class="n">1</span> <span class="k">to</span> <span class="n">5</span>
+		oCanvas.<span class="f">setLineWidth</span>(nLine)
+		oCanvas.<span class="f">line</span>(<span class="n">20</span>, <span class="n">20</span> + nLine * <span class="n">12</span>, <span class="n">160</span>, <span class="n">20</span> + nLine * <span class="n">12</span>)
+	<span class="k">next</span>
+	oCanvas {
+		setLineWidth(<span class="n">2</span>)
+		setLineColor(NAPP_COLOR_RED)
+		setLineDash([<span class="n">8</span>, <span class="n">4</span>])
+		line(<span class="n">20</span>, <span class="n">100</span>, <span class="n">160</span>, <span class="n">100</span>)
+		setLineDash([<span class="n">2</span>, <span class="n">3</span>])
+		line(<span class="n">20</span>, <span class="n">112</span>, <span class="n">160</span>, <span class="n">112</span>)
+		setLineDash([])
+	}
+
+	<span class="c"># Shapes: stroke, fill, and fill with stroke</span>
+	oCanvas {
+		setLineWidth(<span class="n">3</span>)
+		setLineColor(NAPP_COLOR_BLUE)
+		setFillColor(nappColorAlpha(<span class="n">40</span>, <span class="n">90</span>, <span class="n">200</span>, <span class="n">120</span>))
+		rect(ekSTROKE, <span class="n">190</span>, <span class="n">30</span>, <span class="n">90</span>, <span class="n">70</span>)
+		rect(ekFILL, <span class="n">300</span>, <span class="n">30</span>, <span class="n">90</span>, <span class="n">70</span>)
+		roundRect(ekSKFILL, <span class="n">410</span>, <span class="n">30</span>, <span class="n">120</span>, <span class="n">70</span>, <span class="n">15</span>)
+		setFillColor(NAPP_COLOR_ORANGE)
+		circle(ekFILLSK, <span class="n">235</span>, <span class="n">170</span>, <span class="n">40</span>)
+		ellipse(ekFILL, <span class="n">345</span>, <span class="n">170</span>, <span class="n">55</span>, <span class="n">30</span>)
+		setFillColor(NAPP_COLOR_GREEN)
+		polygon(ekSKFILL, starPoints(<span class="n">470</span>, <span class="n">170</span>, <span class="n">50</span>, <span class="n">22</span>, <span class="n">5</span>))
+	}
+
+	<span class="c"># Arc and Bezier curve</span>
+	oCanvas {
+		setLineColor(NAPP_COLOR_PURPLE)
+		setLineWidth(<span class="n">4</span>)
+		arc(<span class="n">90</span>, <span class="n">200</span>, <span class="n">50</span>, <span class="n">0</span>, <span class="n">3.14159</span>)
+		bezier(<span class="n">20</span>, <span class="n">330</span>, <span class="n">120</span>, <span class="n">230</span>, <span class="n">200</span>, <span class="n">400</span>, <span class="n">300</span>, <span class="n">300</span>)
+	}
+
+	<span class="c"># Text with fonts, colors and alignment</span>
+	oCanvas {
+		setFont(oAppTitleFont)
+		setTextColor(NAPP_COLOR_BLUE)
+		text(<span class="s">"NAppGUI Drawing"</span>, <span class="n">320</span>, <span class="n">250</span>)
+		setFont(oAppInfoFont)
+		setTextColor(NAPP_COLOR_DARKGRAY)
+		text(<span class="s">"Size: "</span> + floor(nWidth) + <span class="s">" x "</span> + floor(nHeight), <span class="n">320</span>, <span class="n">290</span>)
+		setTextAlign(ekRIGHT, ekBOTTOM)
+		text(<span class="s">"Bottom right"</span>, nWidth - <span class="n">10</span>, nHeight - <span class="n">10</span>)
+		setTextAlign(ekLEFT, ekTOP)
+	}
+
+<span class="k">func</span> <span class="f">starPoints</span> nX, nY, nOuter, nInner, nPoints
+	aPoints = []
+	<span class="k">for</span> nPoint = <span class="n">0</span> <span class="k">to</span> nPoints * <span class="n">2</span> - <span class="n">1</span>
+		nRadius = nOuter
+		<span class="k">if</span> nPoint % <span class="n">2</span> = <span class="n">1</span> nRadius = nInner <span class="k">ok</span>
+		nAngle = nPoint * <span class="n">3.14159</span> / nPoints - <span class="n">3.14159</span> / <span class="n">2</span>
+		aPoints + [nX + nRadius * cos(nAngle), nY + nRadius * sin(nAngle)]
+	<span class="k">next</span>
+	<span class="k">return</span> aPoints</code></pre></div></details>
+<h3 id="test12paintring">test12_paint.ring<a class="anchor" href="#test12paintring">#</a></h3>
+<details class="src"><summary>samples/UsingNAppGUI/test12_paint.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingNAppGUI/test12_paint.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A paint program: mouse events (down, drag, up, wheel) and keyboard events</span>
+<span class="c"># Drag the mouse to draw. Keys: 1-5 select a color, C clears, the wheel changes the pen size.</span>
+
+<span class="k">load</span> <span class="s">"nappguilib.ring"</span>
+
+oAppView = <span class="k">NULL</span>
+oAppStatus = <span class="k">NULL</span>
+aAppStrokes = []       <span class="c"># Each stroke: [nColor, nWidth, aPoints]</span>
+aAppColors = []
+nAppColor = <span class="n">1</span>
+nAppPenWidth = <span class="n">4</span>
+
+<span class="k">func</span> <span class="f">main</span>
+	nappRun(<span class="s">"createGUI()"</span>)
+
+<span class="k">func</span> <span class="f">createGUI</span>
+	aAppColors = [NAPP_COLOR_BLACK, NAPP_COLOR_RED, NAPP_COLOR_GREEN, NAPP_COLOR_BLUE, NAPP_COLOR_ORANGE]
+	oAppView = <span class="k">new</span> <span class="t">NView</span> {
+		setSize(<span class="n">600</span>, <span class="n">400</span>)
+		setDrawEvent(<span class="s">"draw()"</span>)
+		setMouseDownEvent(<span class="s">"mouseDown()"</span>)
+		setDragEvent(<span class="s">"mouseDrag()"</span>)
+		setWheelEvent(<span class="s">"mouseWheel()"</span>)
+		setKeyDownEvent(<span class="s">"keyDown()"</span>)
+	}
+	oAppStatus = <span class="k">new</span> <span class="t">NLabel</span>(<span class="s">""</span>) { setSizeText(copy(<span class="s">"W"</span>, <span class="n">50</span>)) }
+	oClear = <span class="k">new</span> <span class="t">NButton</span>(<span class="s">"Clear"</span>) { setClickEvent(<span class="s">"clearAll()"</span>) }
+	oSave = <span class="k">new</span> <span class="t">NButton</span>(<span class="s">"Save PNG"</span>) { setClickEvent(<span class="s">"savePNG()"</span>) }
+	oBottom = <span class="k">new</span> <span class="t">NLayout</span>(<span class="n">3</span>, <span class="n">1</span>) {
+		add(oAppStatus, <span class="n">1</span>, <span class="n">1</span>)  add(oClear, <span class="n">2</span>, <span class="n">1</span>)  add(oSave, <span class="n">3</span>, <span class="n">1</span>)
+		expandColumn(<span class="n">1</span>)
+		setColumnMargin(<span class="n">2</span>, <span class="n">5</span>)
+	}
+	oLayout = <span class="k">new</span> <span class="t">NLayout</span>(<span class="n">1</span>, <span class="n">2</span>) {
+		add(oAppView, <span class="n">1</span>, <span class="n">1</span>)
+		add(oBottom, <span class="n">1</span>, <span class="n">2</span>)
+		setRowMargin(<span class="n">1</span>, <span class="n">5</span>)
+		setMargin(<span class="n">5</span>)
+		expandRow(<span class="n">1</span>)
+	}
+	<span class="k">new</span> <span class="t">NWindow</span>(<span class="s">"Paint"</span>) { setResizable(<span class="k">True</span>) setLayout(oLayout) show() }
+	showStatus()
+
+<span class="k">func</span> <span class="f">draw</span>
+	drawStrokes(nappCanvas())
+
+<span class="k">func</span> <span class="f">drawStrokes</span> oCanvas
+	oCanvas.<span class="f">clear</span>(NAPP_COLOR_WHITE)
+	oCanvas.<span class="f">setLineCap</span>(ekLCROUND)
+	oCanvas.<span class="f">setLineJoin</span>(ekLJROUND)
+	<span class="k">for</span> aStroke <span class="k">in</span> aAppStrokes
+		oCanvas.<span class="f">setLineColor</span>(aStroke[<span class="n">1</span>])
+		oCanvas.<span class="f">setLineWidth</span>(aStroke[<span class="n">2</span>])
+		<span class="k">if</span> len(aStroke[<span class="n">3</span>]) = <span class="n">1</span>
+			oCanvas.<span class="f">fillCircle</span>(aStroke[<span class="n">3</span>][<span class="n">1</span>][<span class="n">1</span>], aStroke[<span class="n">3</span>][<span class="n">1</span>][<span class="n">2</span>], aStroke[<span class="n">2</span>] / <span class="n">2</span>, aStroke[<span class="n">1</span>])
+		<span class="k">else</span>
+			oCanvas.<span class="f">polyline</span>(<span class="k">False</span>, aStroke[<span class="n">3</span>])
+		<span class="k">ok</span>
+	<span class="k">next</span>
+
+<span class="k">func</span> <span class="f">mouseDown</span>
+	oEvent = nappEvent()
+	<span class="k">if</span> oEvent.<span class="f">button</span>() = ekGUI_MOUSE_LEFT
+		aAppStrokes + [aAppColors[nAppColor], nAppPenWidth, [[oEvent.<span class="f">x</span>(), oEvent.<span class="f">y</span>()]]]
+		oAppView.<span class="f">update</span>()
+	<span class="k">ok</span>
+
+<span class="k">func</span> <span class="f">mouseDrag</span>
+	oEvent = nappEvent()
+	nCount = len(aAppStrokes)
+	<span class="k">if</span> nCount &gt; <span class="n">0</span>
+		aAppStrokes[nCount][<span class="n">3</span>] + [oEvent.<span class="f">x</span>(), oEvent.<span class="f">y</span>()]
+		oAppView.<span class="f">update</span>()
+	<span class="k">ok</span>
+
+<span class="k">func</span> <span class="f">mouseWheel</span>
+	<span class="k">if</span> nappEvent().<span class="f">wheel</span>() &gt; <span class="n">0</span>
+		nAppPenWidth = min([nAppPenWidth + <span class="n">1</span>, <span class="n">40</span>])
+	<span class="k">else</span>
+		nAppPenWidth = max([nAppPenWidth - <span class="n">1</span>, <span class="n">1</span>])
+	<span class="k">ok</span>
+	showStatus()
+
+<span class="k">func</span> <span class="f">keyDown</span>
+	nKey = nappEvent().<span class="f">key</span>()
+	aKeys = [ekKEY_1, ekKEY_2, ekKEY_3, ekKEY_4, ekKEY_5]
+	nFound = find(aKeys, nKey)
+	<span class="k">if</span> nFound &gt; <span class="n">0</span>
+		nAppColor = nFound
+	<span class="k">but</span> nKey = ekKEY_C
+		clearAll()
+	<span class="k">ok</span>
+	showStatus()
+
+<span class="k">func</span> <span class="f">clearAll</span>
+	aAppStrokes = []
+	oAppView.<span class="f">update</span>()
+
+<span class="k">func</span> <span class="f">savePNG</span>
+	cFile = nappSaveFile(<span class="k">NULL</span>, [<span class="s">"png"</span>])
+	<span class="k">if</span> cFile = <span class="k">NULL</span> <span class="k">return</span> <span class="k">ok</span>
+	<span class="k">if</span> lower(right(cFile, <span class="n">4</span>)) != <span class="s">".png"</span> cFile += <span class="s">".png"</span> <span class="k">ok</span>
+	aSize = oAppView.<span class="f">size</span>()
+	oCanvas = <span class="k">new</span> <span class="t">NCanvas</span>
+	oCanvas.<span class="f">createBitmap</span>(aSize[<span class="n">1</span>], aSize[<span class="n">2</span>])
+	drawStrokes(oCanvas)
+	oImage = oCanvas.<span class="f">toImage</span>()
+	oImage.<span class="f">setCodec</span>(ekPNG)
+	<span class="k">if</span> oImage.<span class="f">save</span>(cFile)
+		oAppStatus.<span class="f">setText</span>(<span class="s">"Saved: "</span> + cFile)
+	<span class="k">ok</span>
+	oImage.<span class="f">destroy</span>()
+
+<span class="k">func</span> <span class="f">showStatus</span>
+	aNames = [<span class="s">"Black"</span>, <span class="s">"Red"</span>, <span class="s">"Green"</span>, <span class="s">"Blue"</span>, <span class="s">"Orange"</span>]
+	oAppStatus.<span class="f">setText</span>(<span class="s">"Color (keys 1-5): "</span> + aNames[nAppColor] + <span class="s">" - Pen (wheel): "</span> + nAppPenWidth +
+			   <span class="s">" - C: clear"</span>)</code></pre></div></details>
+<h3 id="test13menusring">test13_menus.ring<a class="anchor" href="#test13menusring">#</a></h3>
+<details class="src"><summary>samples/UsingNAppGUI/test13_menus.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingNAppGUI/test13_menus.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Menus: a menu bar with sub menus, keyboard shortcuts, check items and a popup menu</span>
+
+<span class="k">load</span> <span class="s">"nappguilib.ring"</span>
+
+oAppWindow = <span class="k">NULL</span>
+oAppText = <span class="k">NULL</span>
+oAppWrapItem = <span class="k">NULL</span>
+oAppPopupMenu = <span class="k">NULL</span>
+lAppWrap = <span class="k">False</span>
+
+<span class="k">func</span> <span class="f">main</span>
+	nappRun(<span class="s">"createGUI()"</span>)
+
+<span class="k">func</span> <span class="f">createGUI</span>
+	oAppText = <span class="k">new</span> <span class="t">NTextView</span> { setSize(<span class="n">460</span>, <span class="n">260</span>) }
+	oAppText.<span class="f">writeLine</span>(<span class="s">"Use the menus, the shortcuts (Ctrl+N, Ctrl+O, Ctrl+Q)"</span>)
+	oAppText.<span class="f">writeLine</span>(<span class="s">"or right click the box below to show a popup menu."</span>)
+
+	oArea = <span class="k">new</span> <span class="t">NView</span> {
+		setSize(<span class="n">460</span>, <span class="n">60</span>)
+		setDrawEvent(<span class="s">"drawArea()"</span>)
+		setMouseUpEvent(<span class="s">"areaClick()"</span>)
+	}
+
+	oLayout = <span class="k">new</span> <span class="t">NLayout</span>(<span class="n">1</span>, <span class="n">2</span>) {
+		add(oAppText, <span class="n">1</span>, <span class="n">1</span>)
+		add(oArea, <span class="n">1</span>, <span class="n">2</span>)
+		setRowMargin(<span class="n">1</span>, <span class="n">5</span>)
+		setMargin(<span class="n">5</span>)
+		expandRow(<span class="n">1</span>)
+	}
+
+	oAppWindow = <span class="k">new</span> <span class="t">NWindow</span>(<span class="s">"Menus"</span>) { setResizable(<span class="k">True</span>) setLayout(oLayout) }
+	oAppWindow.<span class="f">setMenuBar</span>(createMenuBar())
+	oAppWindow.<span class="f">show</span>()
+	oAppPopupMenu = createPopupMenu()
+
+<span class="k">func</span> <span class="f">createMenuBar</span>
+	<span class="c"># File menu</span>
+	oRecent = <span class="k">new</span> <span class="t">NMenu</span> {
+		add(<span class="k">new</span> <span class="t">NMenuItem</span>(<span class="s">"file1.txt"</span>) { setClickEvent(<span class="s">"log('Recent: file1.txt')"</span>) })
+		add(<span class="k">new</span> <span class="t">NMenuItem</span>(<span class="s">"file2.txt"</span>) { setClickEvent(<span class="s">"log('Recent: file2.txt')"</span>) })
+	}
+	oFile = <span class="k">new</span> <span class="t">NMenu</span> {
+		add(<span class="k">new</span> <span class="t">NMenuItem</span>(<span class="s">"New"</span>) { setKey(ekKEY_N, ekMKEY_CONTROL) setClickEvent(<span class="s">"log('New')"</span>) })
+		add(<span class="k">new</span> <span class="t">NMenuItem</span>(<span class="s">"Open..."</span>) { setKey(ekKEY_O, ekMKEY_CONTROL) setClickEvent(<span class="s">"openFile()"</span>) })
+		add(<span class="k">new</span> <span class="t">NMenuItem</span>(<span class="s">"Open Recent"</span>) { setSubMenu(oRecent) })
+		addSeparator()
+		add(<span class="k">new</span> <span class="t">NMenuItem</span>(<span class="s">"Exit"</span>) { setKey(ekKEY_Q, ekMKEY_CONTROL) setClickEvent(<span class="s">"nappQuit()"</span>) })
+	}
+
+	<span class="c"># View menu with a check item and a disabled item</span>
+	oAppWrapItem = <span class="k">new</span> <span class="t">NMenuItem</span>(<span class="s">"Word Wrap"</span>) { setClickEvent(<span class="s">"toggleWrap()"</span>) }
+	oView = <span class="k">new</span> <span class="t">NMenu</span> {
+		add(oAppWrapItem)
+		add(<span class="k">new</span> <span class="t">NMenuItem</span>(<span class="s">"Disabled Item"</span>) { setEnabled(<span class="k">False</span>) })
+	}
+
+	<span class="c"># Help menu</span>
+	oHelp = <span class="k">new</span> <span class="t">NMenu</span> {
+		add(<span class="k">new</span> <span class="t">NMenuItem</span>(<span class="s">"About"</span>) { setClickEvent(<span class="s">"nappMessage(oAppWindow, 'About', 'NAppGUI menus sample')"</span>) })
+	}
+
+	<span class="c"># The menu bar: each item has a sub menu</span>
+	oMenuBar = <span class="k">new</span> <span class="t">NMenu</span> {
+		add(<span class="k">new</span> <span class="t">NMenuItem</span>(<span class="s">"File"</span>) { setSubMenu(oFile) })
+		add(<span class="k">new</span> <span class="t">NMenuItem</span>(<span class="s">"View"</span>) { setSubMenu(oView) })
+		add(<span class="k">new</span> <span class="t">NMenuItem</span>(<span class="s">"Help"</span>) { setSubMenu(oHelp) })
+	}
+	<span class="k">return</span> oMenuBar
+
+<span class="k">func</span> <span class="f">createPopupMenu</span>
+	oPopup = <span class="k">new</span> <span class="t">NMenu</span> {
+		add(<span class="k">new</span> <span class="t">NMenuItem</span>(<span class="s">"Cut"</span>) { setClickEvent(<span class="s">"log('Popup: Cut')"</span>) })
+		add(<span class="k">new</span> <span class="t">NMenuItem</span>(<span class="s">"Copy"</span>) { setClickEvent(<span class="s">"log('Popup: Copy')"</span>) })
+		add(<span class="k">new</span> <span class="t">NMenuItem</span>(<span class="s">"Paste"</span>) { setClickEvent(<span class="s">"log('Popup: Paste')"</span>) })
+	}
+	<span class="k">return</span> oPopup
+
+<span class="k">func</span> <span class="f">drawArea</span>
+	oCanvas = nappCanvas()
+	oCanvas.<span class="f">clear</span>(NAPP_COLOR_LIGHTGRAY)
+	oCanvas.<span class="f">setTextAlign</span>(ekCENTER, ekCENTER)
+	oCanvas.<span class="f">text</span>(<span class="s">"Right click here"</span>, oCanvas.<span class="f">width</span>() / <span class="n">2</span>, oCanvas.<span class="f">height</span>() / <span class="n">2</span>)
+
+<span class="k">func</span> <span class="f">areaClick</span>
+	<span class="k">if</span> nappEvent().<span class="f">button</span>() = ekGUI_MOUSE_RIGHT
+		oAppPopupMenu.<span class="f">popupAtMouse</span>()
+	<span class="k">ok</span>
+
+<span class="k">func</span> <span class="f">toggleWrap</span>
+	lAppWrap = <span class="k">not</span> lAppWrap
+	oAppWrapItem.<span class="f">setChecked</span>(lAppWrap)
+	log(<span class="s">"Word Wrap: "</span> + lAppWrap)
+
+<span class="k">func</span> <span class="f">openFile</span>
+	cFile = nappOpenFile(oAppWindow, [<span class="s">"txt"</span>, <span class="s">"ring"</span>])
+	<span class="k">if</span> cFile != <span class="k">NULL</span>
+		log(<span class="s">"Open: "</span> + cFile)
+	<span class="k">ok</span>
+
+<span class="k">func</span> <span class="f">log</span> cText
+	oAppText.<span class="f">writeLine</span>(cText)</code></pre></div></details>
+<h3 id="test14dialogsring">test14_dialogs.ring<a class="anchor" href="#test14dialogsring">#</a></h3>
+<details class="src"><summary>samples/UsingNAppGUI/test14_dialogs.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingNAppGUI/test14_dialogs.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Dialogs: message, confirm, input, open file, save file and color selection</span>
+
+<span class="k">load</span> <span class="s">"nappguilib.ring"</span>
+
+oAppWindow = <span class="k">NULL</span>
+oAppResult = <span class="k">NULL</span>
+oAppColorBox = <span class="k">NULL</span>
+nAppColor = <span class="n">0</span>
+
+<span class="k">func</span> <span class="f">main</span>
+	nappRun(<span class="s">"createGUI()"</span>)
+
+<span class="k">func</span> <span class="f">createGUI</span>
+	nAppColor = NAPP_COLOR_BLUE
+	aButtons = [
+		[<span class="s">"Message"</span>, <span class="s">"showMessage()"</span>],
+		[<span class="s">"Confirm"</span>, <span class="s">"showConfirm()"</span>],
+		[<span class="s">"Input"</span>, <span class="s">"showInput()"</span>],
+		[<span class="s">"Open File"</span>, <span class="s">"showOpenFile()"</span>],
+		[<span class="s">"Save File"</span>, <span class="s">"showSaveFile()"</span>],
+		[<span class="s">"Select Color"</span>, <span class="s">"showColor()"</span>]
+	]
+	nButtons = len(aButtons)
+	oButtons = <span class="k">new</span> <span class="t">NLayout</span>(<span class="n">1</span>, nButtons)
+	<span class="k">for</span> nButton = <span class="n">1</span> <span class="k">to</span> nButtons
+		oButton = <span class="k">new</span> <span class="t">NButton</span>(aButtons[nButton][<span class="n">1</span>])
+		oButton.<span class="f">setClickEvent</span>(aButtons[nButton][<span class="n">2</span>])
+		oButtons.<span class="f">add</span>(oButton, <span class="n">1</span>, nButton)
+	<span class="k">next</span>
+	oButtons.<span class="f">setRowsMargin</span>(<span class="n">5</span>)
+
+	oAppResult = <span class="k">new</span> <span class="t">NTextView</span> { setSize(<span class="n">320</span>, <span class="n">200</span>) setEditable(<span class="k">False</span>) }
+	oAppColorBox = <span class="k">new</span> <span class="t">NView</span> { setSize(<span class="n">320</span>, <span class="n">30</span>) setDrawEvent(<span class="s">"drawColor()"</span>) }
+	oRight = <span class="k">new</span> <span class="t">NLayout</span>(<span class="n">1</span>, <span class="n">2</span>) {
+		add(oAppResult, <span class="n">1</span>, <span class="n">1</span>)
+		add(oAppColorBox, <span class="n">1</span>, <span class="n">2</span>)
+		setRowMargin(<span class="n">1</span>, <span class="n">5</span>)
+	}
+
+	oLayout = <span class="k">new</span> <span class="t">NLayout</span>(<span class="n">2</span>, <span class="n">1</span>) {
+		add(oButtons, <span class="n">1</span>, <span class="n">1</span>)
+		add(oRight, <span class="n">2</span>, <span class="n">1</span>)
+		setVAlignCell(<span class="n">1</span>, <span class="n">1</span>, ekTOP)
+		setColumnMargin(<span class="n">1</span>, <span class="n">10</span>)
+		setMargin(<span class="n">10</span>)
+	}
+	oAppWindow = <span class="k">new</span> <span class="t">NWindow</span>(<span class="s">"Dialogs"</span>) { setLayout(oLayout) show() }
+
+<span class="k">func</span> <span class="f">showMessage</span>
+	nappMessage(oAppWindow, <span class="s">"Message"</span>, <span class="s">"This is a message."</span> + nl + <span class="s">"Press OK to continue."</span>)
+	log(<span class="s">"Message closed"</span>)
+
+<span class="k">func</span> <span class="f">showConfirm</span>
+	<span class="k">if</span> nappConfirm(oAppWindow, <span class="s">"Confirm"</span>, <span class="s">"Do you like Ring?"</span>)
+		log(<span class="s">"Confirm: Yes"</span>)
+	<span class="k">else</span>
+		log(<span class="s">"Confirm: No"</span>)
+	<span class="k">ok</span>
+
+<span class="k">func</span> <span class="f">showInput</span>
+	cName = nappInput(oAppWindow, <span class="s">"Input"</span>, <span class="s">"Write your name:"</span>, <span class="s">"Sample User"</span>)
+	<span class="k">if</span> cName = <span class="k">NULL</span>
+		log(<span class="s">"Input: canceled"</span>)
+	<span class="k">else</span>
+		log(<span class="s">"Input: "</span> + cName)
+	<span class="k">ok</span>
+
+<span class="k">func</span> <span class="f">showOpenFile</span>
+	cFile = nappOpenFile(oAppWindow, [<span class="s">"ring"</span>, <span class="s">"txt"</span>])
+	log(<span class="s">"Open: "</span> + cFile)
+
+<span class="k">func</span> <span class="f">showSaveFile</span>
+	cFile = nappSaveFile(oAppWindow, [<span class="s">"txt"</span>])
+	log(<span class="s">"Save: "</span> + cFile)
+
+<span class="k">func</span> <span class="f">showColor</span>
+	nappChooseColor(oAppWindow, <span class="s">"Select a color"</span>, nAppColor, <span class="s">"colorChanged()"</span>)
+
+<span class="k">func</span> <span class="f">colorChanged</span>
+	nAppColor = nappEvent().<span class="f">color</span>()
+	oAppColorBox.<span class="f">update</span>()
+	log(<span class="s">"Color: "</span> + nappColorToHex(nAppColor))
+
+<span class="k">func</span> <span class="f">drawColor</span>
+	oCanvas = nappCanvas()
+	oCanvas.<span class="f">clear</span>(nAppColor)
+
+<span class="k">func</span> <span class="f">log</span> cText
+	oAppResult.<span class="f">writeLine</span>(cText)</code></pre></div></details>
+<h3 id="test15timersanimationring">test15_timers_animation.ring<a class="anchor" href="#test15timersanimationring">#</a></h3>
+<details class="src"><summary>samples/UsingNAppGUI/test15_timers_animation.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingNAppGUI/test15_timers_animation.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Timers and animation: a clock updated each second, and balls moved at each frame</span>
+
+<span class="k">load</span> <span class="s">"nappguilib.ring"</span>
+
+oAppClock = <span class="k">NULL</span>
+oAppView = <span class="k">NULL</span>
+oAppPause = <span class="k">NULL</span>
+aAppBalls = []      <span class="c"># [nX, nY, nSpeedX, nSpeedY, nRadius, nColor]</span>
+nAppLastTime = <span class="n">0</span>
+lAppPaused = <span class="k">False</span>
+
+<span class="k">func</span> <span class="f">main</span>
+	<span class="c"># The main loop runs each 0.015 seconds (about 60 frames per second)</span>
+	nappRunTimer(<span class="s">"createGUI()"</span>, <span class="n">0.015</span>)
+
+<span class="k">func</span> <span class="f">createGUI</span>
+	oAppClock = <span class="k">new</span> <span class="t">NLabel</span>(<span class="s">""</span>) {
+		setFont(<span class="k">new</span> <span class="t">NFont</span>(<span class="s">""</span>, <span class="n">28</span>, ekFBOLD))
+		setSizeText(<span class="s">"00:00:00"</span>)
+		setColor(NAPP_COLOR_BLUE)
+	}
+	oAppView = <span class="k">new</span> <span class="t">NView</span> { setSize(<span class="n">500</span>, <span class="n">300</span>) setDrawEvent(<span class="s">"drawBalls()"</span>) setClickEvent(<span class="s">"addBall()"</span>) }
+	oAppPause = <span class="k">new</span> <span class="t">NButton</span>(<span class="s">"Pause"</span>) { setClickEvent(<span class="s">"togglePause()"</span>) }
+	oAdd = <span class="k">new</span> <span class="t">NButton</span>(<span class="s">"Add Ball"</span>) { setClickEvent(<span class="s">"addBall()"</span>) }
+	oButtons = <span class="k">new</span> <span class="t">NLayout</span>(<span class="n">3</span>, <span class="n">1</span>) {
+		add(<span class="k">new</span> <span class="t">NLabel</span>(<span class="s">"Click the view to add a ball"</span>), <span class="n">1</span>, <span class="n">1</span>)
+		add(oAdd, <span class="n">2</span>, <span class="n">1</span>)
+		add(oAppPause, <span class="n">3</span>, <span class="n">1</span>)
+		expandColumn(<span class="n">1</span>)
+		setColumnMargin(<span class="n">2</span>, <span class="n">5</span>)
+	}
+	oLayout = <span class="k">new</span> <span class="t">NLayout</span>(<span class="n">1</span>, <span class="n">3</span>) {
+		add(oAppClock, <span class="n">1</span>, <span class="n">1</span>)
+		add(oAppView, <span class="n">1</span>, <span class="n">2</span>)
+		add(oButtons, <span class="n">1</span>, <span class="n">3</span>)
+		setHAlignCell(<span class="n">1</span>, <span class="n">1</span>, ekCENTER)
+		setRowsMargin(<span class="n">8</span>)
+		setMargin(<span class="n">10</span>)
+	}
+	<span class="k">new</span> <span class="t">NWindow</span>(<span class="s">"Timers and Animation"</span>) { setLayout(oLayout) show() }
+
+	<span class="k">for</span> nBall = <span class="n">1</span> <span class="k">to</span> <span class="n">5</span> addBall() <span class="k">next</span>
+	updateClock()
+	nappAddTimer(<span class="n">1</span>, <span class="s">"updateClock()"</span>)
+	nappSetUpdateEvent(<span class="s">"moveBalls()"</span>)
+
+<span class="k">func</span> <span class="f">updateClock</span>
+	oAppClock.<span class="f">setText</span>(time())
+
+<span class="k">func</span> <span class="f">addBall</span>
+	aColors = [NAPP_COLOR_RED, NAPP_COLOR_GREEN, NAPP_COLOR_BLUE, NAPP_COLOR_ORANGE, NAPP_COLOR_PURPLE]
+	aAppBalls + [random(<span class="n">400</span>) + <span class="n">50</span>, random(<span class="n">200</span>) + <span class="n">50</span>, random(<span class="n">200</span>) + <span class="n">100</span>, random(<span class="n">200</span>) + <span class="n">100</span>,
+		     random(<span class="n">15</span>) + <span class="n">10</span>, aColors[random(<span class="n">4</span>) + <span class="n">1</span>]]
+
+<span class="k">func</span> <span class="f">togglePause</span>
+	lAppPaused = <span class="k">not</span> lAppPaused
+	<span class="k">if</span> lAppPaused
+		oAppPause.<span class="f">setText</span>(<span class="s">"Resume"</span>)
+	<span class="k">else</span>
+		oAppPause.<span class="f">setText</span>(<span class="s">"Pause"</span>)
+	<span class="k">ok</span>
+
+<span class="k">func</span> <span class="f">moveBalls</span>
+	nNow = nappTime()
+	nDelta = nNow - nAppLastTime
+	nAppLastTime = nNow
+	<span class="k">if</span> lAppPaused <span class="k">or</span> nDelta &gt; <span class="n">0.2</span> <span class="k">return</span> <span class="k">ok</span>
+	aSize = oAppView.<span class="f">size</span>()
+	nCount = len(aAppBalls)
+	<span class="k">for</span> nBall = <span class="n">1</span> <span class="k">to</span> nCount
+		aBall = aAppBalls[nBall]
+		aBall[<span class="n">1</span>] += aBall[<span class="n">3</span>] * nDelta
+		aBall[<span class="n">2</span>] += aBall[<span class="n">4</span>] * nDelta
+		<span class="k">if</span> aBall[<span class="n">1</span>] &lt; aBall[<span class="n">5</span>] <span class="k">or</span> aBall[<span class="n">1</span>] &gt; aSize[<span class="n">1</span>] - aBall[<span class="n">5</span>]
+			aBall[<span class="n">3</span>] = -aBall[<span class="n">3</span>]
+			aBall[<span class="n">1</span>] = max([aBall[<span class="n">5</span>], min([aBall[<span class="n">1</span>], aSize[<span class="n">1</span>] - aBall[<span class="n">5</span>]])])
+		<span class="k">ok</span>
+		<span class="k">if</span> aBall[<span class="n">2</span>] &lt; aBall[<span class="n">5</span>] <span class="k">or</span> aBall[<span class="n">2</span>] &gt; aSize[<span class="n">2</span>] - aBall[<span class="n">5</span>]
+			aBall[<span class="n">4</span>] = -aBall[<span class="n">4</span>]
+			aBall[<span class="n">2</span>] = max([aBall[<span class="n">5</span>], min([aBall[<span class="n">2</span>], aSize[<span class="n">2</span>] - aBall[<span class="n">5</span>]])])
+		<span class="k">ok</span>
+		aAppBalls[nBall] = aBall
+	<span class="k">next</span>
+	oAppView.<span class="f">update</span>()
+
+<span class="k">func</span> <span class="f">drawBalls</span>
+	oCanvas = nappCanvas()
+	oCanvas.<span class="f">clear</span>(nappColor(<span class="n">20</span>, <span class="n">24</span>, <span class="n">40</span>))
+	<span class="k">for</span> aBall <span class="k">in</span> aAppBalls
+		oCanvas.<span class="f">fillCircle</span>(aBall[<span class="n">1</span>], aBall[<span class="n">2</span>], aBall[<span class="n">5</span>], aBall[<span class="n">6</span>])
+	<span class="k">next</span>
+	oCanvas.<span class="f">setTextColor</span>(NAPP_COLOR_WHITE)
+	oCanvas.<span class="f">text</span>(<span class="s">"Balls: "</span> + len(aAppBalls), <span class="n">10</span>, <span class="n">10</span>)</code></pre></div></details>
+<h3 id="test16imagesring">test16_images.ring<a class="anchor" href="#test16imagesring">#</a></h3>
+<details class="src"><summary>samples/UsingNAppGUI/test16_images.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingNAppGUI/test16_images.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Images: draw an image using NCanvas, save it as PNG, load it, scale it and show it</span>
+
+<span class="k">load</span> <span class="s">"nappguilib.ring"</span>
+
+oAppImageView = <span class="k">NULL</span>
+oAppInfo = <span class="k">NULL</span>
+oAppImage = <span class="k">NULL</span>
+oAppScale = <span class="k">NULL</span>
+cAppFileName = <span class="s">"nappgui_sample_image.png"</span>
+
+<span class="k">func</span> <span class="f">main</span>
+	nappRun(<span class="s">"createGUI()"</span>)
+
+<span class="k">func</span> <span class="f">createGUI</span>
+	<span class="c"># Draw an image in memory (an offscreen canvas)</span>
+	oCanvas = <span class="k">new</span> <span class="t">NCanvas</span>
+	oCanvas.<span class="f">createBitmap</span>(<span class="n">240</span>, <span class="n">160</span>)
+	oCanvas.<span class="f">clear</span>(NAPP_COLOR_WHITE)
+	oCanvas.<span class="f">setGradient</span>([NAPP_COLOR_YELLOW, NAPP_COLOR_ORANGE], [<span class="n">0</span>, <span class="n">1</span>], <span class="n">0</span>, <span class="n">0</span>, <span class="n">240</span>, <span class="n">160</span>)
+	oCanvas.<span class="f">rect</span>(ekFILL, <span class="n">0</span>, <span class="n">0</span>, <span class="n">240</span>, <span class="n">160</span>)
+	<span class="k">for</span> nCircle = <span class="n">1</span> <span class="k">to</span> <span class="n">6</span>
+		oCanvas.<span class="f">fillCircle</span>(nCircle * <span class="n">35</span>, <span class="n">80</span> + <span class="n">40</span> * sin(nCircle), <span class="n">15</span>, nappColorHSB(nCircle / <span class="n">6</span>, <span class="n">0.8</span>, <span class="n">0.9</span>))
+	<span class="k">next</span>
+	oCanvas.<span class="f">setFont</span>(<span class="k">new</span> <span class="t">NFont</span>(<span class="s">""</span>, <span class="n">20</span>, ekFBOLD))
+	oCanvas.<span class="f">setTextColor</span>(NAPP_COLOR_BLUE)
+	oCanvas.<span class="f">text</span>(<span class="s">"Ring + NAppGUI"</span>, <span class="n">40</span>, <span class="n">10</span>)
+	oImage = oCanvas.<span class="f">toImage</span>()
+
+	<span class="c"># Save it, then load it from the file</span>
+	oImage.<span class="f">setCodec</span>(ekPNG)
+	lSaved = oImage.<span class="f">save</span>(cAppFileName)
+	oAppImage = <span class="k">new</span> <span class="t">NImage</span>(cAppFileName)
+
+	oAppImageView = <span class="k">new</span> <span class="t">NImageView</span> {
+		setSize(<span class="n">260</span>, <span class="n">180</span>)
+		setScale(ekGUI_SCALE_ASPECT)
+		setImage(oAppImage)
+	}
+	oAppScale = <span class="k">new</span> <span class="t">NPopUp</span> {
+		addItems([<span class="s">"Original size"</span>, <span class="s">"Half size"</span>, <span class="s">"Double size"</span>])
+		setSelectEvent(<span class="s">"scaleImage()"</span>)
+	}
+	oOpen = <span class="k">new</span> <span class="t">NButton</span>(<span class="s">"Open Image..."</span>) { setClickEvent(<span class="s">"openImage()"</span>) }
+	oAppInfo = <span class="k">new</span> <span class="t">NLabel</span>(<span class="s">""</span>) { setSizeText(copy(<span class="s">"W"</span>, <span class="n">30</span>)) }
+
+	oLayout = <span class="k">new</span> <span class="t">NLayout</span>(<span class="n">1</span>, <span class="n">4</span>) {
+		add(oAppImageView, <span class="n">1</span>, <span class="n">1</span>)
+		add(oAppScale, <span class="n">1</span>, <span class="n">2</span>)
+		add(oOpen, <span class="n">1</span>, <span class="n">3</span>)
+		add(oAppInfo, <span class="n">1</span>, <span class="n">4</span>)
+		setRowsMargin(<span class="n">6</span>)
+		setMargin(<span class="n">10</span>)
+		expandRow(<span class="n">1</span>)
+	}
+	<span class="k">new</span> <span class="t">NWindow</span>(<span class="s">"Images"</span>) { setResizable(<span class="k">True</span>) setLayout(oLayout) show() }
+	showInfo(oAppImage)
+	<span class="k">if</span> <span class="k">not</span> lSaved oAppInfo.<span class="f">setText</span>(<span class="s">"Can't save the image"</span>) <span class="k">ok</span>
+
+<span class="k">func</span> <span class="f">scaleImage</span>
+	nWidth = oAppImage.<span class="f">width</span>()
+	nHeight = oAppImage.<span class="f">height</span>()
+	<span class="k">switch</span> oAppScale.<span class="f">selected</span>()
+	<span class="k">on</span> <span class="n">1</span>
+		oAppImageView.<span class="f">setImage</span>(oAppImage)
+		showInfo(oAppImage)
+	<span class="k">on</span> <span class="n">2</span>
+		oScaled = oAppImage.<span class="f">scaled</span>(nWidth / <span class="n">2</span>, nHeight / <span class="n">2</span>)
+		oAppImageView.<span class="f">setImage</span>(oScaled)
+		showInfo(oScaled)
+	<span class="k">on</span> <span class="n">3</span>
+		oScaled = oAppImage.<span class="f">scaled</span>(nWidth * <span class="n">2</span>, nHeight * <span class="n">2</span>)
+		oAppImageView.<span class="f">setImage</span>(oScaled)
+		showInfo(oScaled)
+	<span class="k">off</span>
+
+<span class="k">func</span> <span class="f">openImage</span>
+	cFile = nappOpenFile(<span class="k">NULL</span>, [<span class="s">"png"</span>, <span class="s">"jpg"</span>, <span class="s">"bmp"</span>, <span class="s">"gif"</span>])
+	<span class="k">if</span> cFile = <span class="k">NULL</span> <span class="k">return</span> <span class="k">ok</span>
+	oNewImage = <span class="k">new</span> <span class="t">NImage</span>
+	<span class="k">if</span> oNewImage.<span class="f">loadFile</span>(cFile)
+		oAppImage = oNewImage
+		oAppScale.<span class="f">setSelected</span>(<span class="n">1</span>)
+		oAppImageView.<span class="f">setImage</span>(oAppImage)
+		showInfo(oAppImage)
+	<span class="k">else</span>
+		nappMessage(<span class="k">NULL</span>, <span class="s">"Images"</span>, <span class="s">"Can't load the image"</span>)
+	<span class="k">ok</span>
+
+<span class="k">func</span> <span class="f">showInfo</span> oImage
+	oAppInfo.<span class="f">setText</span>(<span class="s">"Image size: "</span> + oImage.<span class="f">width</span>() + <span class="s">" x "</span> + oImage.<span class="f">height</span>())</code></pre></div></details>
+<h3 id="test17splitviewsring">test17_split_views.ring<a class="anchor" href="#test17splitviewsring">#</a></h3>
+<details class="src"><summary>samples/UsingNAppGUI/test17_split_views.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingNAppGUI/test17_split_views.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Split views: a list at the left, and at the right a text view above a drawing view</span>
+<span class="c"># Drag the dividers to change the sizes</span>
+
+<span class="k">load</span> <span class="s">"nappguilib.ring"</span>
+
+oAppList = <span class="k">NULL</span>
+oAppText = <span class="k">NULL</span>
+oAppPreview = <span class="k">NULL</span>
+aAppNotes = [
+	[<span class="s">"Note 1"</span>, <span class="s">"The first note."</span> + nl + <span class="s">"Split views have a divider that the user can move."</span>],
+	[<span class="s">"Note 2"</span>, <span class="s">"The second note."</span> + nl + <span class="s">"A split view can contain another split view."</span>],
+	[<span class="s">"Note 3"</span>, <span class="s">"The third note."</span> + nl + <span class="s">"Layouts and controls are added inside panels."</span>]
+]
+nAppNote = <span class="n">1</span>
+
+<span class="k">func</span> <span class="f">main</span>
+	nappRun(<span class="s">"createGUI()"</span>)
+
+<span class="k">func</span> <span class="f">createGUI</span>
+	oAppList = <span class="k">new</span> <span class="t">NListBox</span> { setSelectEvent(<span class="s">"noteSelected()"</span>) }
+	<span class="k">for</span> aNote <span class="k">in</span> aAppNotes oAppList.<span class="f">addItem</span>(aNote[<span class="n">1</span>]) <span class="k">next</span>
+	oAppList.<span class="f">setSelected</span>(<span class="n">1</span>)
+
+	oAppText = <span class="k">new</span> <span class="t">NTextView</span>
+	oAppPreview = <span class="k">new</span> <span class="t">NView</span> { setDrawEvent(<span class="s">"drawPreview()"</span>) }
+
+	<span class="c"># Right side: the text view above the preview</span>
+	oRight = <span class="k">new</span> <span class="t">NSplitView</span>(ekGUI_VERTICAL) {
+		add(oAppText)
+		add(oAppPreview)
+		setPosition(<span class="n">0.6</span>)
+	}
+	<span class="c"># Main split: the list at the left, the right side</span>
+	oMain = <span class="k">new</span> <span class="t">NSplitView</span>(ekGUI_HORIZONTAL) {
+		add(oAppList)
+		add(oRight)
+		setPosition(<span class="n">0.3</span>)
+		setSize(<span class="n">600</span>, <span class="n">380</span>)
+	}
+
+	oLayout = <span class="k">new</span> <span class="t">NLayout</span>(<span class="n">1</span>, <span class="n">1</span>) { add(oMain, <span class="n">1</span>, <span class="n">1</span>) expandRow(<span class="n">1</span>) expandColumn(<span class="n">1</span>) }
+	<span class="k">new</span> <span class="t">NWindow</span>(<span class="s">"Split Views"</span>) { setResizable(<span class="k">True</span>) setLayout(oLayout) show() }
+	showNote()
+
+<span class="k">func</span> <span class="f">noteSelected</span>
+	nAppNote = oAppList.<span class="f">selected</span>()
+	<span class="k">if</span> nAppNote = <span class="n">0</span> nAppNote = <span class="n">1</span> <span class="k">ok</span>
+	showNote()
+
+<span class="k">func</span> <span class="f">showNote</span>
+	oAppText.<span class="f">setText</span>(aAppNotes[nAppNote][<span class="n">2</span>])
+	oAppPreview.<span class="f">update</span>()
+
+<span class="k">func</span> <span class="f">drawPreview</span>
+	oCanvas = nappCanvas()
+	oCanvas.<span class="f">clear</span>(NAPP_COLOR_WHITE)
+	oCanvas.<span class="f">setTextAlign</span>(ekCENTER, ekCENTER)
+	oCanvas.<span class="f">setTextColor</span>(NAPP_COLOR_GRAY)
+	oCanvas.<span class="f">text</span>(<span class="s">"Preview of "</span> + aAppNotes[nAppNote][<span class="n">1</span>], oCanvas.<span class="f">width</span>() / <span class="n">2</span>, oCanvas.<span class="f">height</span>() / <span class="n">2</span>)</code></pre></div></details>
+<h3 id="test18panelspagesring">test18_panels_pages.ring<a class="anchor" href="#test18panelspagesring">#</a></h3>
+<details class="src"><summary>samples/UsingNAppGUI/test18_panels_pages.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingNAppGUI/test18_panels_pages.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Panels with pages: one panel holds many layouts and shows one of them (a wizard)</span>
+
+<span class="k">load</span> <span class="s">"nappguilib.ring"</span>
+
+oAppPanel = <span class="k">NULL</span>
+oAppBack = <span class="k">NULL</span>
+oAppNext = <span class="k">NULL</span>
+oAppStep = <span class="k">NULL</span>
+oAppName = <span class="k">NULL</span>
+oAppPlan = <span class="k">NULL</span>
+oAppSummary = <span class="k">NULL</span>
+nAppPage = <span class="n">1</span>
+nAppPages = <span class="n">3</span>
+
+<span class="k">func</span> <span class="f">main</span>
+	nappRun(<span class="s">"createGUI()"</span>)
+
+<span class="k">func</span> <span class="f">createGUI</span>
+	<span class="c"># Page 1</span>
+	oAppName = <span class="k">new</span> <span class="t">NEdit</span>(<span class="s">""</span>) { setPlaceholder(<span class="s">"Project name"</span>) }
+	oPage1 = <span class="k">new</span> <span class="t">NLayout</span>(<span class="n">1</span>, <span class="n">3</span>) {
+		add(<span class="k">new</span> <span class="t">NLabel</span>(<span class="s">"Step 1: Name"</span>) { setFont(<span class="k">new</span> <span class="t">NFont</span>(<span class="s">""</span>, <span class="n">16</span>, ekFBOLD)) }, <span class="n">1</span>, <span class="n">1</span>)
+		add(<span class="k">new</span> <span class="t">NLabel</span>(<span class="s">"Write the name of the project:"</span>), <span class="n">1</span>, <span class="n">2</span>)
+		add(oAppName, <span class="n">1</span>, <span class="n">3</span>)
+		setRowsMargin(<span class="n">8</span>)
+	}
+
+	<span class="c"># Page 2</span>
+	oAppPlan = <span class="k">new</span> <span class="t">NPopUp</span> { addItems([<span class="s">"Small"</span>, <span class="s">"Medium"</span>, <span class="s">"Large"</span>]) }
+	oPage2 = <span class="k">new</span> <span class="t">NLayout</span>(<span class="n">1</span>, <span class="n">3</span>) {
+		add(<span class="k">new</span> <span class="t">NLabel</span>(<span class="s">"Step 2: Size"</span>) { setFont(<span class="k">new</span> <span class="t">NFont</span>(<span class="s">""</span>, <span class="n">16</span>, ekFBOLD)) }, <span class="n">1</span>, <span class="n">1</span>)
+		add(<span class="k">new</span> <span class="t">NLabel</span>(<span class="s">"Select the size of the project:"</span>), <span class="n">1</span>, <span class="n">2</span>)
+		add(oAppPlan, <span class="n">1</span>, <span class="n">3</span>)
+		setRowsMargin(<span class="n">8</span>)
+	}
+
+	<span class="c"># Page 3</span>
+	oAppSummary = <span class="k">new</span> <span class="t">NLabel</span>(<span class="s">"Name:"</span> + nl + <span class="s">"Size:"</span>) { setSizeText(copy(<span class="s">"W"</span>, <span class="n">25</span>) + nl + <span class="s">"W"</span>) }
+	oPage3 = <span class="k">new</span> <span class="t">NLayout</span>(<span class="n">1</span>, <span class="n">2</span>) {
+		add(<span class="k">new</span> <span class="t">NLabel</span>(<span class="s">"Step 3: Summary"</span>) { setFont(<span class="k">new</span> <span class="t">NFont</span>(<span class="s">""</span>, <span class="n">16</span>, ekFBOLD)) }, <span class="n">1</span>, <span class="n">1</span>)
+		add(oAppSummary, <span class="n">1</span>, <span class="n">2</span>)
+		setRowsMargin(<span class="n">8</span>)
+	}
+
+	<span class="c"># Use the size of the panel (not the size of the layout cell) for panels with many layouts</span>
+	oAppPanel = <span class="k">new</span> <span class="t">NPanel</span> {
+		addLayout(oPage1)
+		addLayout(oPage2)
+		addLayout(oPage3)
+		setSize(<span class="n">360</span>, <span class="n">120</span>)
+	}
+
+	oAppStep = <span class="k">new</span> <span class="t">NLabel</span>(<span class="s">""</span>) { setSizeText(<span class="s">"Page 0 of 0"</span>) }
+	oAppBack = <span class="k">new</span> <span class="t">NButton</span>(<span class="s">"&lt; Back"</span>) { setClickEvent(<span class="s">"goPage(nAppPage - 1)"</span>) }
+	oAppNext = <span class="k">new</span> <span class="t">NButton</span>(<span class="s">"Next &gt;"</span>) { setClickEvent(<span class="s">"goPage(nAppPage + 1)"</span>) }
+	oButtons = <span class="k">new</span> <span class="t">NLayout</span>(<span class="n">4</span>, <span class="n">1</span>) {
+		add(oAppStep, <span class="n">1</span>, <span class="n">1</span>)
+		add(oAppBack, <span class="n">3</span>, <span class="n">1</span>)
+		add(oAppNext, <span class="n">4</span>, <span class="n">1</span>)
+		expandColumn(<span class="n">2</span>)
+		setColumnMargin(<span class="n">3</span>, <span class="n">5</span>)
+	}
+
+	oLayout = <span class="k">new</span> <span class="t">NLayout</span>(<span class="n">1</span>, <span class="n">2</span>) {
+		add(oAppPanel, <span class="n">1</span>, <span class="n">1</span>)
+		add(oButtons, <span class="n">1</span>, <span class="n">2</span>)
+		setRowMargin(<span class="n">1</span>, <span class="n">10</span>)
+		setMargin(<span class="n">15</span>)
+	}
+	<span class="k">new</span> <span class="t">NWindow</span>(<span class="s">"Project Wizard"</span>) { setLayout(oLayout) show() }
+	goPage(<span class="n">1</span>)
+
+<span class="k">func</span> <span class="f">goPage</span> nPage
+	<span class="k">if</span> nPage &lt; <span class="n">1</span> <span class="k">return</span> <span class="k">ok</span>
+	<span class="k">if</span> nPage &gt; nAppPages
+		nappMessage(<span class="k">NULL</span>, <span class="s">"Wizard"</span>, <span class="s">"Finished: "</span> + oAppName.<span class="f">text</span>())
+		nappQuit()
+		<span class="k">return</span>
+	<span class="k">ok</span>
+	nAppPage = nPage
+	<span class="k">if</span> nAppPage = <span class="n">3</span>
+		cName = oAppName.<span class="f">text</span>()
+		<span class="k">if</span> cName = <span class="s">""</span> cName = <span class="s">"(no name)"</span> <span class="k">ok</span>
+		oAppSummary.<span class="f">setText</span>(<span class="s">"Name: "</span> + cName + nl + <span class="s">"Size: "</span> + oAppPlan.<span class="f">selectedText</span>())
+	<span class="k">ok</span>
+	oAppPanel.<span class="f">showLayout</span>(nAppPage)
+	oAppStep.<span class="f">setText</span>(<span class="s">"Page "</span> + nAppPage + <span class="s">" of "</span> + nAppPages)
+	oAppBack.<span class="f">setEnabled</span>(nAppPage &gt; <span class="n">1</span>)
+	<span class="k">if</span> nAppPage = nAppPages
+		oAppNext.<span class="f">setText</span>(<span class="s">"Finish"</span>)
+	<span class="k">else</span>
+		oAppNext.<span class="f">setText</span>(<span class="s">"Next &gt;"</span>)
+	<span class="k">ok</span></code></pre></div></details>
+<h3 id="test19calculatorring">test19_calculator.ring<a class="anchor" href="#test19calculatorring">#</a></h3>
+<details class="src"><summary>samples/UsingNAppGUI/test19_calculator.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingNAppGUI/test19_calculator.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A calculator: a grid of buttons, a display and keyboard shortcuts</span>
+
+<span class="k">load</span> <span class="s">"nappguilib.ring"</span>
+
+oAppDisplay = <span class="k">NULL</span>
+cAppCurrent = <span class="s">"0"</span>
+nAppStored = <span class="n">0</span>
+cAppOperation = <span class="s">""</span>
+lAppNewNumber = <span class="k">True</span>
+
+<span class="k">func</span> <span class="f">main</span>
+	nappRun(<span class="s">"createGUI()"</span>)
+
+<span class="k">func</span> <span class="f">createGUI</span>
+	oAppDisplay = <span class="k">new</span> <span class="t">NLabel</span>(<span class="s">"0"</span>) {
+		setFont(<span class="k">new</span> <span class="t">NFont</span>(<span class="s">""</span>, <span class="n">26</span>, ekFBOLD))
+		setAlign(ekRIGHT)
+		setBackColor(NAPP_COLOR_WHITE)
+	}
+
+	aKeys = [
+		[<span class="s">"C"</span>, <span class="s">"("</span>, <span class="s">")"</span>, <span class="s">"/"</span>],
+		[<span class="s">"7"</span>, <span class="s">"8"</span>, <span class="s">"9"</span>, <span class="s">"*"</span>],
+		[<span class="s">"4"</span>, <span class="s">"5"</span>, <span class="s">"6"</span>, <span class="s">"-"</span>],
+		[<span class="s">"1"</span>, <span class="s">"2"</span>, <span class="s">"3"</span>, <span class="s">"+"</span>],
+		[<span class="s">"+/-"</span>, <span class="s">"0"</span>, <span class="s">"."</span>, <span class="s">"="</span>]
+	]
+	oKeys = <span class="k">new</span> <span class="t">NLayout</span>(<span class="n">4</span>, <span class="n">5</span>)
+	oFont = <span class="k">new</span> <span class="t">NFont</span>(<span class="s">""</span>, <span class="n">16</span>, ekFNORMAL)
+	<span class="k">for</span> nRow = <span class="n">1</span> <span class="k">to</span> <span class="n">5</span>
+		<span class="k">for</span> nCol = <span class="n">1</span> <span class="k">to</span> <span class="n">4</span>
+			cKey = aKeys[nRow][nCol]
+			oButton = <span class="k">new</span> <span class="t">NButton</span>(cKey)
+			oButton.<span class="f">setFont</span>(oFont)
+			oButton.<span class="f">setVPadding</span>(<span class="n">10</span>)
+			oButton.<span class="f">setClickEvent</span>(<span class="s">"pressKey('"</span> + cKey + <span class="s">"')"</span>)
+			oKeys.<span class="f">add</span>(oButton, nCol, nRow)
+		<span class="k">next</span>
+	<span class="k">next</span>
+	oKeys.<span class="f">setColumnsMargin</span>(<span class="n">4</span>)
+	oKeys.<span class="f">setRowsMargin</span>(<span class="n">4</span>)
+	<span class="k">for</span> nCol = <span class="n">1</span> <span class="k">to</span> <span class="n">4</span> oKeys.<span class="f">setColumnWidth</span>(nCol, <span class="n">60</span>) <span class="k">next</span>
+
+	oLayout = <span class="k">new</span> <span class="t">NLayout</span>(<span class="n">1</span>, <span class="n">2</span>) {
+		add(oAppDisplay, <span class="n">1</span>, <span class="n">1</span>)
+		add(oKeys, <span class="n">1</span>, <span class="n">2</span>)
+		setHAlignCell(<span class="n">1</span>, <span class="n">1</span>, ekJUSTIFY)
+		setRowMargin(<span class="n">1</span>, <span class="n">10</span>)
+		setMargin(<span class="n">10</span>)
+	}
+	oWindow = <span class="k">new</span> <span class="t">NWindow</span>(<span class="s">"Calculator"</span>) { setLayout(oLayout) }
+
+	<span class="c"># Keyboard shortcuts</span>
+	aHotKeys = [[ekKEY_0, <span class="s">"0"</span>], [ekKEY_1, <span class="s">"1"</span>], [ekKEY_2, <span class="s">"2"</span>], [ekKEY_3, <span class="s">"3"</span>], [ekKEY_4, <span class="s">"4"</span>],
+		    [ekKEY_5, <span class="s">"5"</span>], [ekKEY_6, <span class="s">"6"</span>], [ekKEY_7, <span class="s">"7"</span>], [ekKEY_8, <span class="s">"8"</span>], [ekKEY_9, <span class="s">"9"</span>],
+		    [ekKEY_NUMADD, <span class="s">"+"</span>], [ekKEY_NUMMINUS, <span class="s">"-"</span>], [ekKEY_NUMMULT, <span class="s">"*"</span>], [ekKEY_NUMDIV, <span class="s">"/"</span>],
+		    [ekKEY_RETURN, <span class="s">"="</span>], [ekKEY_ESCAPE, <span class="s">"C"</span>], [ekKEY_PERIOD, <span class="s">"."</span>]]
+	<span class="k">for</span> aHotKey <span class="k">in</span> aHotKeys
+		oWindow.<span class="f">addHotKey</span>(aHotKey[<span class="n">1</span>], ekMKEY_NONE, <span class="s">"pressKey('"</span> + aHotKey[<span class="n">2</span>] + <span class="s">"')"</span>)
+	<span class="k">next</span>
+	oWindow.<span class="f">show</span>()
+
+<span class="k">func</span> <span class="f">pressKey</span> cKey
+	<span class="k">switch</span> cKey
+	<span class="k">on</span> <span class="s">"C"</span>
+		cAppCurrent = <span class="s">"0"</span>  nAppStored = <span class="n">0</span>  cAppOperation = <span class="s">""</span>  lAppNewNumber = <span class="k">True</span>
+	<span class="k">on</span> <span class="s">"+/-"</span>
+		<span class="k">if</span> cAppCurrent != <span class="s">"0"</span>
+			<span class="k">if</span> left(cAppCurrent, <span class="n">1</span>) = <span class="s">"-"</span>
+				cAppCurrent = substr(cAppCurrent, <span class="n">2</span>)
+			<span class="k">else</span>
+				cAppCurrent = <span class="s">"-"</span> + cAppCurrent
+			<span class="k">ok</span>
+		<span class="k">ok</span>
+	<span class="k">on</span> <span class="s">"."</span>
+		<span class="k">if</span> lAppNewNumber
+			cAppCurrent = <span class="s">"0."</span>
+			lAppNewNumber = <span class="k">False</span>
+		<span class="k">but</span> substr(cAppCurrent, <span class="s">"."</span>) = <span class="n">0</span>
+			cAppCurrent += <span class="s">"."</span>
+		<span class="k">ok</span>
+	<span class="k">on</span> <span class="s">"("</span>
+	<span class="k">on</span> <span class="s">")"</span>
+		<span class="c"># Not used by this simple calculator</span>
+	<span class="k">on</span> <span class="s">"="</span>
+		calculate()
+		cAppOperation = <span class="s">""</span>
+	<span class="k">other</span>
+		<span class="k">if</span> isDigit(cKey)
+			<span class="k">if</span> lAppNewNumber <span class="k">or</span> cAppCurrent = <span class="s">"0"</span>
+				cAppCurrent = cKey
+				lAppNewNumber = <span class="k">False</span>
+			<span class="k">else</span>
+				cAppCurrent += cKey
+			<span class="k">ok</span>
+		<span class="k">else</span>
+			<span class="c"># An operation: + - * /</span>
+			<span class="k">if</span> cAppOperation != <span class="s">""</span> <span class="k">and</span> <span class="k">not</span> lAppNewNumber
+				calculate()
+			<span class="k">else</span>
+				nAppStored = <span class="n">0</span> + cAppCurrent
+			<span class="k">ok</span>
+			cAppOperation = cKey
+			lAppNewNumber = <span class="k">True</span>
+		<span class="k">ok</span>
+	<span class="k">off</span>
+	oAppDisplay.<span class="f">setText</span>(cAppCurrent)
+
+<span class="k">func</span> <span class="f">calculate</span>
+	nValue = <span class="n">0</span> + cAppCurrent
+	<span class="k">switch</span> cAppOperation
+	<span class="k">on</span> <span class="s">"+"</span> nAppStored += nValue
+	<span class="k">on</span> <span class="s">"-"</span> nAppStored -= nValue
+	<span class="k">on</span> <span class="s">"*"</span> nAppStored *= nValue
+	<span class="k">on</span> <span class="s">"/"</span>
+		<span class="k">if</span> nValue = <span class="n">0</span>
+			cAppCurrent = <span class="s">"Error"</span>
+			lAppNewNumber = <span class="k">True</span>
+			<span class="k">return</span>
+		<span class="k">ok</span>
+		nAppStored /= nValue
+	<span class="k">other</span>
+		nAppStored = nValue
+	<span class="k">off</span>
+	cAppCurrent = formatNumber(nAppStored)
+	lAppNewNumber = <span class="k">True</span>
+
+<span class="k">func</span> <span class="f">formatNumber</span> nValue
+	cValue = <span class="s">""</span> + nValue
+	<span class="k">if</span> substr(cValue, <span class="s">"."</span>) &gt; <span class="n">0</span>
+		<span class="c"># Remove the zeros at the end</span>
+		<span class="k">while</span> right(cValue, <span class="n">1</span>) = <span class="s">"0"</span> cValue = left(cValue, len(cValue) - <span class="n">1</span>) <span class="k">end</span>
+		<span class="k">if</span> right(cValue, <span class="n">1</span>) = <span class="s">"."</span> cValue = left(cValue, len(cValue) - <span class="n">1</span>) <span class="k">ok</span>
+	<span class="k">ok</span>
+	<span class="k">return</span> cValue</code></pre></div></details>
+<h3 id="test20todoappring">test20_todo_app.ring<a class="anchor" href="#test20todoappring">#</a></h3>
+<details class="src"><summary>samples/UsingNAppGUI/test20_todo_app.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingNAppGUI/test20_todo_app.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A to-do list application: add, check, remove and save tasks (saved in a text file)</span>
+
+<span class="k">load</span> <span class="s">"nappguilib.ring"</span>
+
+oAppWindow = <span class="k">NULL</span>
+oAppTask = <span class="k">NULL</span>
+oAppList = <span class="k">NULL</span>
+oAppStatus = <span class="k">NULL</span>
+cAppFile = <span class="s">"nappgui_todo.txt"</span>
+aAppTasks = []    <span class="c"># [cTask, lDone]</span>
+
+<span class="k">func</span> <span class="f">main</span>
+	loadTasks()
+	nappRun(<span class="s">"createGUI()"</span>)
+
+<span class="k">func</span> <span class="f">createGUI</span>
+	oAppTask = <span class="k">new</span> <span class="t">NEdit</span>(<span class="s">""</span>) { setPlaceholder(<span class="s">"New task (press Enter to add)"</span>) setChangeEvent(<span class="s">"addTask()"</span>) }
+	oAdd = <span class="k">new</span> <span class="t">NButton</span>(<span class="s">"Add"</span>) { setClickEvent(<span class="s">"addTask()"</span>) }
+	oTop = <span class="k">new</span> <span class="t">NLayout</span>(<span class="n">2</span>, <span class="n">1</span>) {
+		add(oAppTask, <span class="n">1</span>, <span class="n">1</span>)  add(oAdd, <span class="n">2</span>, <span class="n">1</span>)
+		expandColumn(<span class="n">1</span>)
+		setColumnMargin(<span class="n">1</span>, <span class="n">5</span>)
+	}
+
+	oAppList = <span class="k">new</span> <span class="t">NListBox</span> {
+		setCheckBoxes(<span class="k">True</span>)
+		setSize(<span class="n">360</span>, <span class="n">240</span>)
+		setSelectEvent(<span class="s">"updateStatus()"</span>)
+	}
+
+	oRemove = <span class="k">new</span> <span class="t">NButton</span>(<span class="s">"Remove"</span>) { setClickEvent(<span class="s">"removeTask()"</span>) }
+	oClearDone = <span class="k">new</span> <span class="t">NButton</span>(<span class="s">"Remove Done"</span>) { setClickEvent(<span class="s">"removeDone()"</span>) }
+	oSave = <span class="k">new</span> <span class="t">NButton</span>(<span class="s">"Save"</span>) { setClickEvent(<span class="s">"saveTasks()"</span>) }
+	oAppStatus = <span class="k">new</span> <span class="t">NLabel</span>(<span class="s">""</span>) { setSizeText(copy(<span class="s">"W"</span>, <span class="n">20</span>)) }
+	oButtons = <span class="k">new</span> <span class="t">NLayout</span>(<span class="n">5</span>, <span class="n">1</span>) {
+		add(oAppStatus, <span class="n">1</span>, <span class="n">1</span>)
+		add(oRemove, <span class="n">3</span>, <span class="n">1</span>)  add(oClearDone, <span class="n">4</span>, <span class="n">1</span>)  add(oSave, <span class="n">5</span>, <span class="n">1</span>)
+		expandColumn(<span class="n">2</span>)
+		setColumnMargin(<span class="n">3</span>, <span class="n">5</span>)
+		setColumnMargin(<span class="n">4</span>, <span class="n">5</span>)
+	}
+
+	oLayout = <span class="k">new</span> <span class="t">NLayout</span>(<span class="n">1</span>, <span class="n">3</span>) {
+		add(oTop, <span class="n">1</span>, <span class="n">1</span>)
+		add(oAppList, <span class="n">1</span>, <span class="n">2</span>)
+		add(oButtons, <span class="n">1</span>, <span class="n">3</span>)
+		setRowsMargin(<span class="n">8</span>)
+		setMargin(<span class="n">10</span>)
+		expandRow(<span class="n">2</span>)
+	}
+
+	oAppWindow = <span class="k">new</span> <span class="t">NWindow</span>(<span class="s">"To-Do List"</span>) {
+		setResizable(<span class="k">True</span>)
+		setLayout(oLayout)
+		setCloseEvent(<span class="s">"closeApp()"</span>)
+		addHotKey(ekKEY_S, ekMKEY_CONTROL, <span class="s">"saveTasks()"</span>)
+		addHotKey(ekKEY_SUPR, ekMKEY_NONE, <span class="s">"removeTask()"</span>)
+		show()
+	}
+	showTasks()
+
+<span class="k">func</span> <span class="f">showTasks</span>
+	readChecks()
+	oAppList.<span class="f">clear</span>()
+	nCount = len(aAppTasks)
+	<span class="k">for</span> nTask = <span class="n">1</span> <span class="k">to</span> nCount
+		oAppList.<span class="f">addItem</span>(aAppTasks[nTask][<span class="n">1</span>])
+		oAppList.<span class="f">setChecked</span>(nTask, aAppTasks[nTask][<span class="n">2</span>])
+		<span class="k">if</span> aAppTasks[nTask][<span class="n">2</span>]
+			oAppList.<span class="f">setItemColor</span>(nTask, NAPP_COLOR_GRAY)
+		<span class="k">ok</span>
+	<span class="k">next</span>
+	updateStatus()
+
+<span class="k">func</span> <span class="f">readChecks</span>
+	<span class="c"># Copy the check boxes of the list to aAppTasks</span>
+	nCount = min([len(aAppTasks), oAppList.<span class="f">count</span>()])
+	<span class="k">for</span> nTask = <span class="n">1</span> <span class="k">to</span> nCount
+		aAppTasks[nTask][<span class="n">2</span>] = oAppList.<span class="f">isChecked</span>(nTask)
+	<span class="k">next</span>
+
+<span class="k">func</span> <span class="f">addTask</span>
+	cTask = trim(oAppTask.<span class="f">text</span>())
+	<span class="k">if</span> cTask = <span class="s">""</span> <span class="k">return</span> <span class="k">ok</span>
+	readChecks()
+	aAppTasks + [cTask, <span class="k">False</span>]
+	oAppTask.<span class="f">setText</span>(<span class="s">""</span>)
+	showTasks()
+
+<span class="k">func</span> <span class="f">removeTask</span>
+	nTask = oAppList.<span class="f">selected</span>()
+	<span class="k">if</span> nTask = <span class="n">0</span> <span class="k">return</span> <span class="k">ok</span>
+	readChecks()
+	del(aAppTasks, nTask)
+	showTasks()
+
+<span class="k">func</span> <span class="f">removeDone</span>
+	readChecks()
+	<span class="k">for</span> nTask = len(aAppTasks) <span class="k">to</span> <span class="n">1</span> <span class="k">step</span> -<span class="n">1</span>
+		<span class="k">if</span> aAppTasks[nTask][<span class="n">2</span>] del(aAppTasks, nTask) <span class="k">ok</span>
+	<span class="k">next</span>
+	showTasks()
+
+<span class="k">func</span> <span class="f">updateStatus</span>
+	readChecks()
+	nDone = <span class="n">0</span>
+	<span class="k">for</span> aTask <span class="k">in</span> aAppTasks
+		<span class="k">if</span> aTask[<span class="n">2</span>] nDone++ <span class="k">ok</span>
+	<span class="k">next</span>
+	oAppStatus.<span class="f">setText</span>(<span class="s">"Done: "</span> + nDone + <span class="s">" of "</span> + len(aAppTasks))
+
+<span class="k">func</span> <span class="f">loadTasks</span>
+	aAppTasks = []
+	<span class="k">if</span> <span class="k">not</span> fexists(cAppFile)
+		aAppTasks = [[<span class="s">"Task 1"</span>, <span class="k">False</span>], [<span class="s">"Task 2"</span>, <span class="k">True</span>], [<span class="s">"Task 3"</span>, <span class="k">False</span>]]
+		<span class="k">return</span>
+	<span class="k">ok</span>
+	<span class="k">for</span> cLine <span class="k">in</span> str2list(read(cAppFile))
+		<span class="k">if</span> len(cLine) &gt; <span class="n">2</span>
+			aAppTasks + [substr(cLine, <span class="n">3</span>), left(cLine, <span class="n">1</span>) = <span class="s">"x"</span>]
+		<span class="k">ok</span>
+	<span class="k">next</span>
+
+<span class="k">func</span> <span class="f">saveTasks</span>
+	readChecks()
+	cData = <span class="s">""</span>
+	<span class="k">for</span> aTask <span class="k">in</span> aAppTasks
+		<span class="k">if</span> aTask[<span class="n">2</span>] cData += <span class="s">"x "</span> <span class="k">else</span> cData += <span class="s">"- "</span> <span class="k">ok</span>
+		cData += aTask[<span class="n">1</span>] + nl
+	<span class="k">next</span>
+	write(cAppFile, cData)
+	oAppStatus.<span class="f">setText</span>(<span class="s">"Saved"</span>)
+
+<span class="k">func</span> <span class="f">closeApp</span>
+	<span class="k">if</span> nappConfirm(oAppWindow, <span class="s">"To-Do List"</span>, <span class="s">"Save the tasks before closing?"</span>)
+		saveTasks()
+	<span class="k">ok</span>
+	nappQuit()</code></pre></div></details>
+<h3 id="test21snakegamering">test21_snake_game.ring<a class="anchor" href="#test21snakegamering">#</a></h3>
+<details class="src"><summary>samples/UsingNAppGUI/test21_snake_game.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingNAppGUI/test21_snake_game.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># The Snake game: keyboard events, a timer and drawing</span>
+<span class="c"># Use the arrow keys to move, P to pause and Space to start again</span>
+
+<span class="k">load</span> <span class="s">"nappguilib.ring"</span>
+
+C_CELL = <span class="n">20</span>
+C_COLS = <span class="n">24</span>
+C_ROWS = <span class="n">18</span>
+
+oAppView = <span class="k">NULL</span>
+oAppScore = <span class="k">NULL</span>
+aAppSnake = []
+aAppFood = []
+nAppDirX = <span class="n">1</span>
+nAppDirY = <span class="n">0</span>
+nAppNextX = <span class="n">1</span>
+nAppNextY = <span class="n">0</span>
+nAppScore = <span class="n">0</span>
+lAppGameOver = <span class="k">False</span>
+lAppPaused = <span class="k">False</span>
+
+<span class="k">func</span> <span class="f">main</span>
+	nappRunTimer(<span class="s">"createGUI()"</span>, <span class="n">0.01</span>)
+
+<span class="k">func</span> <span class="f">createGUI</span>
+	oAppScore = <span class="k">new</span> <span class="t">NLabel</span>(<span class="s">""</span>) { setSizeText(copy(<span class="s">"W"</span>, <span class="n">25</span>)) setFont(<span class="k">new</span> <span class="t">NFont</span>(<span class="s">""</span>, <span class="n">16</span>, ekFBOLD)) }
+	oAppView = <span class="k">new</span> <span class="t">NView</span> {
+		setSize(C_COLS * C_CELL, C_ROWS * C_CELL)
+		setDrawEvent(<span class="s">"drawGame()"</span>)
+		setKeyDownEvent(<span class="s">"keyDown()"</span>)
+	}
+	oLayout = <span class="k">new</span> <span class="t">NLayout</span>(<span class="n">1</span>, <span class="n">3</span>) {
+		add(oAppScore, <span class="n">1</span>, <span class="n">1</span>)
+		add(oAppView, <span class="n">1</span>, <span class="n">2</span>)
+		add(<span class="k">new</span> <span class="t">NLabel</span>(<span class="s">"Arrows: move - P: pause - Space: new game"</span>), <span class="n">1</span>, <span class="n">3</span>)
+		setRowsMargin(<span class="n">6</span>)
+		setMargin(<span class="n">10</span>)
+	}
+	oWindow = <span class="k">new</span> <span class="t">NWindow</span>(<span class="s">"Snake"</span>) { setLayout(oLayout) show() }
+	oWindow.<span class="f">setFocus</span>(oAppView)
+	newGame()
+	nappAddTimer(<span class="n">0.12</span>, <span class="s">"step()"</span>)
+
+<span class="k">func</span> <span class="f">newGame</span>
+	aAppSnake = [[<span class="n">6</span>, <span class="n">9</span>], [<span class="n">5</span>, <span class="n">9</span>], [<span class="n">4</span>, <span class="n">9</span>]]
+	nAppDirX = <span class="n">1</span>  nAppDirY = <span class="n">0</span>
+	nAppNextX = <span class="n">1</span>  nAppNextY = <span class="n">0</span>
+	nAppScore = <span class="n">0</span>
+	lAppGameOver = <span class="k">False</span>
+	lAppPaused = <span class="k">False</span>
+	placeFood()
+	showScore()
+
+<span class="k">func</span> <span class="f">placeFood</span>
+	<span class="k">while</span> <span class="k">True</span>
+		aAppFood = [random(C_COLS - <span class="n">1</span>), random(C_ROWS - <span class="n">1</span>)]
+		<span class="k">if</span> <span class="k">not</span> isSnake(aAppFood[<span class="n">1</span>], aAppFood[<span class="n">2</span>]) <span class="k">exit</span> <span class="k">ok</span>
+	<span class="k">end</span>
+
+<span class="k">func</span> <span class="f">isSnake</span> nX, nY
+	<span class="k">for</span> aPart <span class="k">in</span> aAppSnake
+		<span class="k">if</span> aPart[<span class="n">1</span>] = nX <span class="k">and</span> aPart[<span class="n">2</span>] = nY <span class="k">return</span> <span class="k">True</span> <span class="k">ok</span>
+	<span class="k">next</span>
+	<span class="k">return</span> <span class="k">False</span>
+
+<span class="k">func</span> <span class="f">keyDown</span>
+	nKey = nappEvent().<span class="f">key</span>()
+	<span class="k">switch</span> nKey
+	<span class="k">on</span> ekKEY_UP    <span class="k">if</span> nAppDirY = <span class="n">0</span> nAppNextX = <span class="n">0</span>  nAppNextY = -<span class="n">1</span> <span class="k">ok</span>
+	<span class="k">on</span> ekKEY_DOWN  <span class="k">if</span> nAppDirY = <span class="n">0</span> nAppNextX = <span class="n">0</span>  nAppNextY = <span class="n">1</span> <span class="k">ok</span>
+	<span class="k">on</span> ekKEY_LEFT  <span class="k">if</span> nAppDirX = <span class="n">0</span> nAppNextX = -<span class="n">1</span> nAppNextY = <span class="n">0</span> <span class="k">ok</span>
+	<span class="k">on</span> ekKEY_RIGHT <span class="k">if</span> nAppDirX = <span class="n">0</span> nAppNextX = <span class="n">1</span>  nAppNextY = <span class="n">0</span> <span class="k">ok</span>
+	<span class="k">on</span> ekKEY_P     lAppPaused = <span class="k">not</span> lAppPaused showScore()
+	<span class="k">on</span> ekKEY_SPACE newGame()
+	<span class="k">off</span>
+
+<span class="k">func</span> <span class="k">step</span>
+	<span class="k">if</span> lAppGameOver <span class="k">or</span> lAppPaused <span class="k">return</span> <span class="k">ok</span>
+	nAppDirX = nAppNextX
+	nAppDirY = nAppNextY
+	nX = aAppSnake[<span class="n">1</span>][<span class="n">1</span>] + nAppDirX
+	nY = aAppSnake[<span class="n">1</span>][<span class="n">2</span>] + nAppDirY
+	<span class="k">if</span> nX &lt; <span class="n">0</span> <span class="k">or</span> nY &lt; <span class="n">0</span> <span class="k">or</span> nX &gt;= C_COLS <span class="k">or</span> nY &gt;= C_ROWS <span class="k">or</span> isSnake(nX, nY)
+		lAppGameOver = <span class="k">True</span>
+		showScore()
+		oAppView.<span class="f">update</span>()
+		<span class="k">return</span>
+	<span class="k">ok</span>
+	insert(aAppSnake, <span class="n">0</span>, [nX, nY])
+	<span class="k">if</span> nX = aAppFood[<span class="n">1</span>] <span class="k">and</span> nY = aAppFood[<span class="n">2</span>]
+		nAppScore += <span class="n">10</span>
+		placeFood()
+		showScore()
+	<span class="k">else</span>
+		del(aAppSnake, len(aAppSnake))
+	<span class="k">ok</span>
+	oAppView.<span class="f">update</span>()
+
+<span class="k">func</span> <span class="f">showScore</span>
+	cText = <span class="s">"Score: "</span> + nAppScore
+	<span class="k">if</span> lAppGameOver cText += <span class="s">" - Game Over"</span> <span class="k">ok</span>
+	<span class="k">if</span> lAppPaused cText += <span class="s">" - Paused"</span> <span class="k">ok</span>
+	oAppScore.<span class="f">setText</span>(cText)
+
+<span class="k">func</span> <span class="f">drawGame</span>
+	oCanvas = nappCanvas()
+	oCanvas.<span class="f">clear</span>(nappColor(<span class="n">30</span>, <span class="n">40</span>, <span class="n">30</span>))
+	<span class="c"># Food</span>
+	oCanvas.<span class="f">fillCircle</span>(aAppFood[<span class="n">1</span>] * C_CELL + C_CELL / <span class="n">2</span>, aAppFood[<span class="n">2</span>] * C_CELL + C_CELL / <span class="n">2</span>, C_CELL / <span class="n">2</span> - <span class="n">2</span>, NAPP_COLOR_RED)
+	<span class="c"># Snake</span>
+	nCount = len(aAppSnake)
+	<span class="k">for</span> nPart = <span class="n">1</span> <span class="k">to</span> nCount
+		nColor = nappColor(<span class="n">80</span>, <span class="n">200</span>, <span class="n">90</span>)
+		<span class="k">if</span> nPart = <span class="n">1</span> nColor = nappColor(<span class="n">160</span>, <span class="n">240</span>, <span class="n">120</span>) <span class="k">ok</span>
+		oCanvas.<span class="f">setFillColor</span>(nColor)
+		oCanvas.<span class="f">roundRect</span>(ekFILL, aAppSnake[nPart][<span class="n">1</span>] * C_CELL + <span class="n">1</span>, aAppSnake[nPart][<span class="n">2</span>] * C_CELL + <span class="n">1</span>,
+				  C_CELL - <span class="n">2</span>, C_CELL - <span class="n">2</span>, <span class="n">4</span>)
+	<span class="k">next</span>
+	<span class="k">if</span> lAppGameOver
+		oCanvas.<span class="f">setTextColor</span>(NAPP_COLOR_WHITE)
+		oCanvas.<span class="f">setTextAlign</span>(ekCENTER, ekCENTER)
+		oCanvas.<span class="f">text</span>(<span class="s">"Game Over - press Space"</span>, oCanvas.<span class="f">width</span>() / <span class="n">2</span>, oCanvas.<span class="f">height</span>() / <span class="n">2</span>)
+	<span class="k">ok</span></code></pre></div></details>
+<h3 id="test22lowleveldrawingring">test22_low_level_drawing.ring<a class="anchor" href="#test22lowleveldrawingring">#</a></h3>
+<details class="src"><summary>samples/UsingNAppGUI/test22_low_level_drawing.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingNAppGUI/test22_low_level_drawing.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Drawing using the NAppGUI functions directly (the C extension):</span>
+<span class="c"># view_OnDraw(), event_params(), draw_*() and the ek* constants</span>
+
+<span class="k">load</span> <span class="s">"nappgui.ring"</span>
+
+window = <span class="k">NULL</span>
+view = <span class="k">NULL</span>
+nMouseX = <span class="n">150</span>
+nMouseY = <span class="n">100</span>
+
+osmain()
+
+<span class="k">func</span> <span class="f">create_gui</span>
+	window = window_create(ekWINDOW_STDRES)
+	window_title(window, <span class="s">"Low Level Drawing"</span>)
+	window_OnClose(window, create_event(<span class="s">"close_app()"</span>))
+
+	view = view_create()
+	view_size(view, s2df(<span class="n">400</span>, <span class="n">260</span>))
+	view_OnDraw(view, create_event(<span class="s">"draw_view()"</span>))
+	view_OnMove(view, create_event(<span class="s">"mouse_moved()"</span>))
+
+	layout = layout_create(<span class="n">1</span>, <span class="n">1</span>)
+	layout_view(layout, view, <span class="n">0</span>, <span class="n">0</span>)
+	layout_hexpand(layout, <span class="n">0</span>)
+	layout_vexpand(layout, <span class="n">0</span>)
+	panel = panel_create()
+	panel_layout(panel, layout)
+	window_panel(window, panel)
+	window_show(window)
+
+<span class="k">func</span> <span class="f">draw_view</span>
+	<span class="c"># event_params() returns a list of [name, value] pairs</span>
+	aParams = event_params()
+	ctx = aParams[:ctx]
+	nWidth = aParams[:width]
+	nHeight = aParams[:height]
+
+	draw_clear(ctx, color_rgb(<span class="n">250</span>, <span class="n">250</span>, <span class="n">240</span>))
+	draw_line_color(ctx, color_rgb(<span class="n">200</span>, <span class="n">200</span>, <span class="n">200</span>))
+	draw_line_width(ctx, <span class="n">1</span>)
+	<span class="k">for</span> x = <span class="n">0</span> <span class="k">to</span> nWidth <span class="k">step</span> <span class="n">20</span>
+		draw_line(ctx, x, <span class="n">0</span>, x, nHeight)
+	<span class="k">next</span>
+	<span class="k">for</span> y = <span class="n">0</span> <span class="k">to</span> nHeight <span class="k">step</span> <span class="n">20</span>
+		draw_line(ctx, <span class="n">0</span>, y, nWidth, y)
+	<span class="k">next</span>
+
+	draw_fill_color(ctx, color_rgba(<span class="n">255</span>, <span class="n">120</span>, <span class="n">0</span>, <span class="n">160</span>))
+	draw_circle(ctx, ekFILL, nMouseX, nMouseY, <span class="n">30</span>)
+	draw_line_color(ctx, color_rgb(<span class="n">0</span>, <span class="n">0</span>, <span class="n">0</span>))
+	draw_line_width(ctx, <span class="n">2</span>)
+	draw_polygon_list(ctx, ekSTROKE, [[<span class="n">20</span>, <span class="n">20</span>], [<span class="n">120</span>, <span class="n">40</span>], [<span class="n">60</span>, <span class="n">110</span>]])
+
+	draw_text_color(ctx, color_rgb(<span class="n">40</span>, <span class="n">40</span>, <span class="n">120</span>))
+	draw_text(ctx, <span class="s">"Mouse: "</span> + floor(nMouseX) + <span class="s">", "</span> + floor(nMouseY), <span class="n">10</span>, nHeight - <span class="n">25</span>)
+
+<span class="k">func</span> <span class="f">mouse_moved</span>
+	aParams = event_params()
+	nMouseX = aParams[:x]
+	nMouseY = aParams[:y]
+	view_update(view)
+
+<span class="k">func</span> <span class="f">close_app</span>
+	window_destroy(window)
+	clean_events()
+	osapp_finish()</code></pre></div></details>
+<h3 id="test23colorpickerring">test23_color_picker.ring<a class="anchor" href="#test23colorpickerring">#</a></h3>
+<details class="src"><summary>samples/UsingNAppGUI/test23_color_picker.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingNAppGUI/test23_color_picker.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A color picker: three sliders, a preview drawn in a view, HTML colors and the system color dialog</span>
+
+<span class="k">load</span> <span class="s">"nappguilib.ring"</span>
+
+oAppWindow = <span class="k">NULL</span>
+aAppSliders = []
+aAppValues = []
+oAppPreview = <span class="k">NULL</span>
+oAppHex = <span class="k">NULL</span>
+oAppPalette = <span class="k">NULL</span>
+nAppColor = <span class="n">0</span>
+aAppSaved = []
+
+<span class="k">func</span> <span class="f">main</span>
+	nappRun(<span class="s">"createGUI()"</span>)
+
+<span class="k">func</span> <span class="f">createGUI</span>
+	aNames = [<span class="s">"Red"</span>, <span class="s">"Green"</span>, <span class="s">"Blue"</span>]
+	oSliders = <span class="k">new</span> <span class="t">NLayout</span>(<span class="n">3</span>, <span class="n">3</span>)
+	<span class="k">for</span> nChannel = <span class="n">1</span> <span class="k">to</span> <span class="n">3</span>
+		oSlider = <span class="k">new</span> <span class="t">NSlider</span>
+		oSlider.<span class="f">setRange</span>(<span class="n">0</span>, <span class="n">255</span>)
+		oSlider.<span class="f">setValue</span>(<span class="n">100</span> + nChannel * <span class="n">40</span>)
+		oSlider.<span class="f">setMoveEvent</span>(<span class="s">"colorChanged()"</span>)
+		oValue = <span class="k">new</span> <span class="t">NLabel</span>(<span class="s">"000"</span>)
+		oSliders.<span class="f">add</span>(<span class="k">new</span> <span class="t">NLabel</span>(aNames[nChannel]), <span class="n">1</span>, nChannel)
+		oSliders.<span class="f">add</span>(oSlider, <span class="n">2</span>, nChannel)
+		oSliders.<span class="f">add</span>(oValue, <span class="n">3</span>, nChannel)
+		aAppSliders + oSlider
+		aAppValues + oValue
+	<span class="k">next</span>
+	oSliders.<span class="f">setColumnWidth</span>(<span class="n">2</span>, <span class="n">220</span>)
+	oSliders.<span class="f">setColumnsMargin</span>(<span class="n">8</span>)
+	oSliders.<span class="f">setRowsMargin</span>(<span class="n">6</span>)
+
+	oAppPreview = <span class="k">new</span> <span class="t">NView</span> { setSize(<span class="n">330</span>, <span class="n">90</span>) setDrawEvent(<span class="s">"drawPreview()"</span>) }
+	oAppHex = <span class="k">new</span> <span class="t">NEdit</span>(<span class="s">""</span>) { setChangeEvent(<span class="s">"hexChanged()"</span>) setTooltip(<span class="s">"Write a color like #3366CC"</span>) }
+	oSystem = <span class="k">new</span> <span class="t">NButton</span>(<span class="s">"System Dialog..."</span>) { setClickEvent(<span class="s">"systemDialog()"</span>) }
+	oSave = <span class="k">new</span> <span class="t">NButton</span>(<span class="s">"Save Color"</span>) { setClickEvent(<span class="s">"saveColor()"</span>) }
+	oRow = <span class="k">new</span> <span class="t">NLayout</span>(<span class="n">3</span>, <span class="n">1</span>) {
+		add(oAppHex, <span class="n">1</span>, <span class="n">1</span>)  add(oSystem, <span class="n">2</span>, <span class="n">1</span>)  add(oSave, <span class="n">3</span>, <span class="n">1</span>)
+		expandColumn(<span class="n">1</span>)
+		setColumnsMargin(<span class="n">5</span>)
+	}
+	oAppPalette = <span class="k">new</span> <span class="t">NView</span> { setSize(<span class="n">330</span>, <span class="n">30</span>) setDrawEvent(<span class="s">"drawPalette()"</span>) }
+
+	oLayout = <span class="k">new</span> <span class="t">NLayout</span>(<span class="n">1</span>, <span class="n">4</span>) {
+		add(oSliders, <span class="n">1</span>, <span class="n">1</span>)
+		add(oAppPreview, <span class="n">1</span>, <span class="n">2</span>)
+		add(oRow, <span class="n">1</span>, <span class="n">3</span>)
+		add(oAppPalette, <span class="n">1</span>, <span class="n">4</span>)
+		setRowsMargin(<span class="n">10</span>)
+		setMargin(<span class="n">12</span>)
+	}
+	oAppWindow = <span class="k">new</span> <span class="t">NWindow</span>(<span class="s">"Color Picker"</span>) { setLayout(oLayout) show() }
+	colorChanged()
+
+<span class="k">func</span> <span class="f">colorChanged</span>
+	aRGB = []
+	<span class="k">for</span> nChannel = <span class="n">1</span> <span class="k">to</span> <span class="n">3</span>
+		nValue = floor(aAppSliders[nChannel].<span class="f">value</span>())
+		aAppValues[nChannel].<span class="f">setText</span>(<span class="s">""</span> + nValue)
+		aRGB + nValue
+	<span class="k">next</span>
+	nAppColor = nappColor(aRGB[<span class="n">1</span>], aRGB[<span class="n">2</span>], aRGB[<span class="n">3</span>])
+	oAppHex.<span class="f">setText</span>(nappColorToHex(nAppColor))
+	oAppPreview.<span class="f">update</span>()
+
+<span class="k">func</span> <span class="f">setColor</span> nColor
+	aParts = nappColorParts(nColor)
+	<span class="k">for</span> nChannel = <span class="n">1</span> <span class="k">to</span> <span class="n">3</span>
+		aAppSliders[nChannel].<span class="f">setValue</span>(aParts[nChannel])
+	<span class="k">next</span>
+	colorChanged()
+
+<span class="k">func</span> <span class="f">hexChanged</span>
+	cHex = trim(oAppHex.<span class="f">text</span>())
+	<span class="k">if</span> left(cHex, <span class="n">1</span>) != <span class="s">"#"</span> cHex = <span class="s">"#"</span> + cHex <span class="k">ok</span>
+	<span class="k">if</span> len(cHex) = <span class="n">7</span>
+		setColor(nappColorHex(cHex))
+	<span class="k">ok</span>
+
+<span class="k">func</span> <span class="f">systemDialog</span>
+	nappChooseColor(oAppWindow, <span class="s">"Color"</span>, nAppColor, <span class="s">"setColor(nappEvent().color())"</span>)
+
+<span class="k">func</span> <span class="f">saveColor</span>
+	aAppSaved + nAppColor
+	<span class="k">if</span> len(aAppSaved) &gt; <span class="n">11</span> del(aAppSaved, <span class="n">1</span>) <span class="k">ok</span>
+	oAppPalette.<span class="f">update</span>()
+
+<span class="k">func</span> <span class="f">drawPreview</span>
+	oCanvas = nappCanvas()
+	oCanvas.<span class="f">clear</span>(NAPP_COLOR_WHITE)
+	oCanvas.<span class="f">setFillColor</span>(nAppColor)
+	oCanvas.<span class="f">roundRect</span>(ekFILL, <span class="n">2</span>, <span class="n">2</span>, oCanvas.<span class="f">width</span>() - <span class="n">4</span>, oCanvas.<span class="f">height</span>() - <span class="n">4</span>, <span class="n">10</span>)
+	<span class="c"># Use black or white text, depending on the brightness</span>
+	aParts = nappColorParts(nAppColor)
+	nBright = aParts[<span class="n">1</span>] * <span class="n">0.299</span> + aParts[<span class="n">2</span>] * <span class="n">0.587</span> + aParts[<span class="n">3</span>] * <span class="n">0.114</span>
+	<span class="k">if</span> nBright &gt; <span class="n">140</span>
+		oCanvas.<span class="f">setTextColor</span>(NAPP_COLOR_BLACK)
+	<span class="k">else</span>
+		oCanvas.<span class="f">setTextColor</span>(NAPP_COLOR_WHITE)
+	<span class="k">ok</span>
+	oCanvas.<span class="f">setTextAlign</span>(ekCENTER, ekCENTER)
+	oCanvas.<span class="f">text</span>(nappColorToHex(nAppColor), oCanvas.<span class="f">width</span>() / <span class="n">2</span>, oCanvas.<span class="f">height</span>() / <span class="n">2</span>)
+
+<span class="k">func</span> <span class="f">drawPalette</span>
+	oCanvas = nappCanvas()
+	oCanvas.<span class="f">clear</span>(NAPP_COLOR_LIGHTGRAY)
+	nX = <span class="n">2</span>
+	<span class="k">for</span> nColor <span class="k">in</span> aAppSaved
+		oCanvas.<span class="f">fillRect</span>(nX, <span class="n">2</span>, <span class="n">26</span>, oCanvas.<span class="f">height</span>() - <span class="n">4</span>, nColor)
+		nX += <span class="n">30</span>
+	<span class="k">next</span></code></pre></div></details>
+<h3 id="test24chartsring">test24_charts.ring<a class="anchor" href="#test24chartsring">#</a></h3>
+<details class="src"><summary>samples/UsingNAppGUI/test24_charts.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingNAppGUI/test24_charts.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Charts: a bar chart and a line chart drawn using NCanvas (they are drawn again when resized)</span>
+
+<span class="k">load</span> <span class="s">"nappguilib.ring"</span>
+
+oAppBars = <span class="k">NULL</span>
+oAppLines = <span class="k">NULL</span>
+oAppType = <span class="k">NULL</span>
+aAppMonths = [<span class="s">"Jan"</span>, <span class="s">"Feb"</span>, <span class="s">"Mar"</span>, <span class="s">"Apr"</span>, <span class="s">"May"</span>, <span class="s">"Jun"</span>, <span class="s">"Jul"</span>, <span class="s">"Aug"</span>, <span class="s">"Sep"</span>, <span class="s">"Oct"</span>, <span class="s">"Nov"</span>, <span class="s">"Dec"</span>]
+aAppSeries = []
+
+<span class="k">func</span> <span class="f">main</span>
+	nappRun(<span class="s">"createGUI()"</span>)
+
+<span class="k">func</span> <span class="f">createGUI</span>
+	randomData()
+	oAppBars = <span class="k">new</span> <span class="t">NView</span> { setSize(<span class="n">520</span>, <span class="n">220</span>) setDrawEvent(<span class="s">"drawBars()"</span>) }
+	oAppLines = <span class="k">new</span> <span class="t">NView</span> { setSize(<span class="n">520</span>, <span class="n">220</span>) setDrawEvent(<span class="s">"drawLines()"</span>) }
+	oNew = <span class="k">new</span> <span class="t">NButton</span>(<span class="s">"New Data"</span>) { setClickEvent(<span class="s">"randomData() oAppBars.update() oAppLines.update()"</span>) }
+	oLayout = <span class="k">new</span> <span class="t">NLayout</span>(<span class="n">1</span>, <span class="n">3</span>) {
+		add(oAppBars, <span class="n">1</span>, <span class="n">1</span>)
+		add(oAppLines, <span class="n">1</span>, <span class="n">2</span>)
+		add(oNew, <span class="n">1</span>, <span class="n">3</span>)
+		setHAlignCell(<span class="n">1</span>, <span class="n">3</span>, ekRIGHT)
+		setRowsMargin(<span class="n">8</span>)
+		setMargin(<span class="n">10</span>)
+		expandRow(<span class="n">1</span>)
+		expandRow(<span class="n">2</span>)
+	}
+	<span class="k">new</span> <span class="t">NWindow</span>(<span class="s">"Charts"</span>) { setResizable(<span class="k">True</span>) setLayout(oLayout) show() }
+
+<span class="k">func</span> <span class="f">randomData</span>
+	aAppSeries = [[], []]
+	<span class="k">for</span> nMonth = <span class="n">1</span> <span class="k">to</span> <span class="n">12</span>
+		aAppSeries[<span class="n">1</span>] + (random(<span class="n">80</span>) + <span class="n">20</span>)
+		aAppSeries[<span class="n">2</span>] + (random(<span class="n">60</span>) + <span class="n">10</span>)
+	<span class="k">next</span>
+
+<span class="k">func</span> <span class="f">chartArea</span> oCanvas
+	<span class="c"># [nLeft, nTop, nWidth, nHeight] inside the margins</span>
+	<span class="k">return</span> [<span class="n">40</span>, <span class="n">30</span>, oCanvas.<span class="f">width</span>() - <span class="n">60</span>, oCanvas.<span class="f">height</span>() - <span class="n">60</span>]
+
+<span class="k">func</span> <span class="f">drawAxes</span> oCanvas, cTitle, aArea, nMax
+	oCanvas.<span class="f">clear</span>(NAPP_COLOR_WHITE)
+	oCanvas.<span class="f">setTextColor</span>(NAPP_COLOR_DARKGRAY)
+	oCanvas.<span class="f">setTextAlign</span>(ekLEFT, ekTOP)
+	oCanvas.<span class="f">text</span>(cTitle, <span class="n">10</span>, <span class="n">6</span>)
+	oCanvas.<span class="f">setLineWidth</span>(<span class="n">1</span>)
+	oCanvas.<span class="f">setLineDash</span>([<span class="n">3</span>, <span class="n">3</span>])
+	oCanvas.<span class="f">setLineColor</span>(NAPP_COLOR_LIGHTGRAY)
+	oCanvas.<span class="f">setTextAlign</span>(ekRIGHT, ekCENTER)
+	<span class="k">for</span> nStep = <span class="n">0</span> <span class="k">to</span> <span class="n">4</span>
+		nY = aArea[<span class="n">2</span>] + aArea[<span class="n">4</span>] - aArea[<span class="n">4</span>] * nStep / <span class="n">4</span>
+		oCanvas.<span class="f">line</span>(aArea[<span class="n">1</span>], nY, aArea[<span class="n">1</span>] + aArea[<span class="n">3</span>], nY)
+		oCanvas.<span class="f">text</span>(<span class="s">""</span> + floor(nMax * nStep / <span class="n">4</span>), aArea[<span class="n">1</span>] - <span class="n">6</span>, nY)
+	<span class="k">next</span>
+	oCanvas.<span class="f">setLineDash</span>([])
+	oCanvas.<span class="f">setLineColor</span>(NAPP_COLOR_GRAY)
+	oCanvas.<span class="f">line</span>(aArea[<span class="n">1</span>], aArea[<span class="n">2</span>] + aArea[<span class="n">4</span>], aArea[<span class="n">1</span>] + aArea[<span class="n">3</span>], aArea[<span class="n">2</span>] + aArea[<span class="n">4</span>])
+	oCanvas.<span class="f">setTextAlign</span>(ekCENTER, ekTOP)
+	nSlot = aArea[<span class="n">3</span>] / <span class="n">12</span>
+	<span class="k">for</span> nMonth = <span class="n">1</span> <span class="k">to</span> <span class="n">12</span>
+		oCanvas.<span class="f">text</span>(aAppMonths[nMonth], aArea[<span class="n">1</span>] + nSlot * (nMonth - <span class="n">0.5</span>), aArea[<span class="n">2</span>] + aArea[<span class="n">4</span>] + <span class="n">4</span>)
+	<span class="k">next</span>
+
+<span class="k">func</span> <span class="f">drawBars</span>
+	oCanvas = nappCanvas()
+	aArea = chartArea(oCanvas)
+	drawAxes(oCanvas, <span class="s">"Sales (bar chart)"</span>, aArea, <span class="n">100</span>)
+	nSlot = aArea[<span class="n">3</span>] / <span class="n">12</span>
+	nBar = nSlot * <span class="n">0.35</span>
+	aColors = [NAPP_COLOR_BLUE, NAPP_COLOR_ORANGE]
+	<span class="k">for</span> nSeries = <span class="n">1</span> <span class="k">to</span> <span class="n">2</span>
+		<span class="k">for</span> nMonth = <span class="n">1</span> <span class="k">to</span> <span class="n">12</span>
+			nHeight = aArea[<span class="n">4</span>] * aAppSeries[nSeries][nMonth] / <span class="n">100</span>
+			nX = aArea[<span class="n">1</span>] + nSlot * (nMonth - <span class="n">1</span>) + nSlot * <span class="n">0.12</span> + (nSeries - <span class="n">1</span>) * nBar
+			oCanvas.<span class="f">fillRect</span>(nX, aArea[<span class="n">2</span>] + aArea[<span class="n">4</span>] - nHeight, nBar, nHeight, aColors[nSeries])
+		<span class="k">next</span>
+	<span class="k">next</span>
+
+<span class="k">func</span> <span class="f">drawLines</span>
+	oCanvas = nappCanvas()
+	aArea = chartArea(oCanvas)
+	drawAxes(oCanvas, <span class="s">"Visitors (line chart)"</span>, aArea, <span class="n">100</span>)
+	nSlot = aArea[<span class="n">3</span>] / <span class="n">12</span>
+	aColors = [NAPP_COLOR_GREEN, NAPP_COLOR_PURPLE]
+	<span class="k">for</span> nSeries = <span class="n">1</span> <span class="k">to</span> <span class="n">2</span>
+		aPoints = []
+		<span class="k">for</span> nMonth = <span class="n">1</span> <span class="k">to</span> <span class="n">12</span>
+			aPoints + [aArea[<span class="n">1</span>] + nSlot * (nMonth - <span class="n">0.5</span>), aArea[<span class="n">2</span>] + aArea[<span class="n">4</span>] - aArea[<span class="n">4</span>] * aAppSeries[nSeries][nMonth] / <span class="n">100</span>]
+		<span class="k">next</span>
+		oCanvas.<span class="f">setLineColor</span>(aColors[nSeries])
+		oCanvas.<span class="f">setLineWidth</span>(<span class="n">3</span>)
+		oCanvas.<span class="f">polyline</span>(<span class="k">False</span>, aPoints)
+		<span class="k">for</span> aPoint <span class="k">in</span> aPoints
+			oCanvas.<span class="f">fillCircle</span>(aPoint[<span class="n">1</span>], aPoint[<span class="n">2</span>], <span class="n">4</span>, aColors[nSeries])
+		<span class="k">next</span>
+	<span class="k">next</span></code></pre></div></details>
+<h3 id="test25scrollviewring">test25_scroll_view.ring<a class="anchor" href="#test25scrollviewring">#</a></h3>
+<details class="src"><summary>samples/UsingNAppGUI/test25_scroll_view.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingNAppGUI/test25_scroll_view.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Scroll views: a large drawing (2000 x 2000) inside a view with scroll bars,</span>
+<span class="c"># and a scroll panel with many controls</span>
+
+<span class="k">load</span> <span class="s">"nappguilib.ring"</span>
+
+oAppView = <span class="k">NULL</span>
+oAppPos = <span class="k">NULL</span>
+
+<span class="k">func</span> <span class="f">main</span>
+	nappRun(<span class="s">"createGUI()"</span>)
+
+<span class="k">func</span> <span class="f">createGUI</span>
+	oAppView = <span class="k">new</span> <span class="t">NScrollView</span> {
+		setSize(<span class="n">360</span>, <span class="n">300</span>)
+		setContentSize(<span class="n">2000</span>, <span class="n">2000</span>, <span class="n">20</span>, <span class="n">20</span>)
+		setDrawEvent(<span class="s">"drawMap()"</span>)
+		setScrollEvent(<span class="s">"showPosition()"</span>)
+	}
+	oAppPos = <span class="k">new</span> <span class="t">NLabel</span>(<span class="s">""</span>) { setSizeText(copy(<span class="s">"W"</span>, <span class="n">20</span>)) }
+
+	<span class="c"># A scroll panel with 30 rows of controls</span>
+	oRows = <span class="k">new</span> <span class="t">NLayout</span>(<span class="n">2</span>, <span class="n">30</span>)
+	<span class="k">for</span> nRow = <span class="n">1</span> <span class="k">to</span> <span class="n">30</span>
+		oRows.<span class="f">add</span>(<span class="k">new</span> <span class="t">NLabel</span>(<span class="s">"Setting "</span> + nRow), <span class="n">1</span>, nRow)
+		oRows.<span class="f">add</span>(<span class="k">new</span> <span class="t">NCheckBox</span>(<span class="s">"Enabled"</span>), <span class="n">2</span>, nRow)
+	<span class="k">next</span>
+	oRows.<span class="f">setColumnsMargin</span>(<span class="n">10</span>)
+	oRows.<span class="f">setRowsMargin</span>(<span class="n">4</span>)
+	oRows.<span class="f">setMargin</span>(<span class="n">5</span>)
+	oPanel = <span class="k">new</span> <span class="t">NScrollPanel</span> { setLayout(oRows) setSize(<span class="n">200</span>, <span class="n">300</span>) }
+
+	oLayout = <span class="k">new</span> <span class="t">NLayout</span>(<span class="n">2</span>, <span class="n">2</span>) {
+		add(oAppView, <span class="n">1</span>, <span class="n">1</span>)
+		add(oPanel, <span class="n">2</span>, <span class="n">1</span>)
+		add(oAppPos, <span class="n">1</span>, <span class="n">2</span>)
+		setColumnMargin(<span class="n">1</span>, <span class="n">10</span>)
+		setRowMargin(<span class="n">1</span>, <span class="n">5</span>)
+		setMargin(<span class="n">10</span>)
+		expandColumn(<span class="n">1</span>)
+		expandRow(<span class="n">1</span>)
+	}
+	<span class="k">new</span> <span class="t">NWindow</span>(<span class="s">"Scroll Views"</span>) { setResizable(<span class="k">True</span>) setLayout(oLayout) show() }
+	showPosition()
+
+<span class="k">func</span> <span class="f">drawMap</span>
+	oCanvas = nappCanvas()
+	aViewport = oAppView.<span class="f">viewport</span>()
+	oCanvas.<span class="f">clear</span>(NAPP_COLOR_WHITE)
+	<span class="c"># Draw only the visible cells</span>
+	nFirstCol = floor(aViewport[<span class="n">1</span>] / <span class="n">100</span>)
+	nFirstRow = floor(aViewport[<span class="n">2</span>] / <span class="n">100</span>)
+	nLastCol = min([<span class="n">19</span>, floor((aViewport[<span class="n">1</span>] + aViewport[<span class="n">3</span>]) / <span class="n">100</span>)])
+	nLastRow = min([<span class="n">19</span>, floor((aViewport[<span class="n">2</span>] + aViewport[<span class="n">4</span>]) / <span class="n">100</span>)])
+	oCanvas.<span class="f">setTextAlign</span>(ekCENTER, ekCENTER)
+	<span class="k">for</span> nRow = nFirstRow <span class="k">to</span> nLastRow
+		<span class="k">for</span> nCol = nFirstCol <span class="k">to</span> nLastCol
+			nColor = nappColorHSB((nCol + nRow) / <span class="n">40</span>, <span class="n">0.35</span>, <span class="n">0.95</span>)
+			oCanvas.<span class="f">fillRect</span>(nCol * <span class="n">100</span> + <span class="n">2</span>, nRow * <span class="n">100</span> + <span class="n">2</span>, <span class="n">96</span>, <span class="n">96</span>, nColor)
+			oCanvas.<span class="f">setTextColor</span>(NAPP_COLOR_DARKGRAY)
+			oCanvas.<span class="f">text</span>(<span class="s">""</span> + (nCol + <span class="n">1</span>) + <span class="s">","</span> + (nRow + <span class="n">1</span>), nCol * <span class="n">100</span> + <span class="n">50</span>, nRow * <span class="n">100</span> + <span class="n">50</span>)
+		<span class="k">next</span>
+	<span class="k">next</span>
+
+<span class="k">func</span> <span class="f">showPosition</span>
+	aViewport = oAppView.<span class="f">viewport</span>()
+	oAppPos.<span class="f">setText</span>(<span class="s">"Position: "</span> + floor(aViewport[<span class="n">1</span>]) + <span class="s">", "</span> + floor(aViewport[<span class="n">2</span>]))</code></pre></div></details>
+<h3 id="test26unittestsring">test26_unit_tests.ring<a class="anchor" href="#test26unittestsring">#</a></h3>
+<details class="src"><summary>samples/UsingNAppGUI/test26_unit_tests.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingNAppGUI/test26_unit_tests.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Unit tests for NAppGUILib (the window opens, the tests run, then the application ends)</span>
+<span class="c"># Expected result: Failed: 0</span>
+
+<span class="k">load</span> <span class="s">"nappguilib.ring"</span>
+
+nAppPassed = <span class="n">0</span>
+nAppFailed = <span class="n">0</span>
+oAppWindow = <span class="k">NULL</span>
+oAppLabel = <span class="k">NULL</span>
+oAppButton = <span class="k">NULL</span>
+oAppCheck = <span class="k">NULL</span>
+oAppEdit = <span class="k">NULL</span>
+oAppPopup = <span class="k">NULL</span>
+oAppList = <span class="k">NULL</span>
+oAppCombo = <span class="k">NULL</span>
+oAppSlider = <span class="k">NULL</span>
+oAppTable = <span class="k">NULL</span>
+oAppText = <span class="k">NULL</span>
+oAppLayout = <span class="k">NULL</span>
+nAppTicks = <span class="n">0</span>
+nAppTimerID = <span class="n">0</span>
+cAppImageFile = <span class="s">"nappgui_unit_test.png"</span>
+
+<span class="k">func</span> <span class="f">main</span>
+	nappRunTimer(<span class="s">"createGUI()"</span>, <span class="n">0.02</span>)
+	? copy(<span class="s">"="</span>, <span class="n">50</span>)
+	? <span class="s">"Passed: "</span> + nAppPassed
+	? <span class="s">"Failed: "</span> + nAppFailed
+	? copy(<span class="s">"="</span>, <span class="n">50</span>)
+
+<span class="k">func</span> <span class="f">createGUI</span>
+	oAppLabel = <span class="k">new</span> <span class="t">NLabel</span>(<span class="s">"Label"</span>)
+	oAppButton = <span class="k">new</span> <span class="t">NButton</span>(<span class="s">"Button"</span>)
+	oAppCheck = <span class="k">new</span> <span class="t">NCheckBox</span>(<span class="s">"Check"</span>)
+	oAppEdit = <span class="k">new</span> <span class="t">NEdit</span>(<span class="s">"Text"</span>)
+	oAppPopup = <span class="k">new</span> <span class="t">NPopUp</span> { addItems([<span class="s">"A"</span>, <span class="s">"B"</span>, <span class="s">"C"</span>]) }
+	oAppList = <span class="k">new</span> <span class="t">NListBox</span> { addItems([<span class="s">"One"</span>, <span class="s">"Two"</span>, <span class="s">"Three"</span>]) setSize(<span class="n">100</span>, <span class="n">60</span>) }
+	oAppCombo = <span class="k">new</span> <span class="t">NCombo</span> { addItems([<span class="s">"X"</span>, <span class="s">"Y"</span>]) }
+	oAppSlider = <span class="k">new</span> <span class="t">NSlider</span> { setRange(<span class="n">10</span>, <span class="n">20</span>) }
+	oAppTable = <span class="k">new</span> <span class="t">NTableView</span> { addColumn(<span class="s">"Name"</span>, <span class="n">80</span>) addColumn(<span class="s">"Value"</span>, <span class="n">60</span>) setSize(<span class="n">150</span>, <span class="n">100</span>) }
+	oAppText = <span class="k">new</span> <span class="t">NTextView</span> { setSize(<span class="n">150</span>, <span class="n">60</span>) }
+	oAppLayout = <span class="k">new</span> <span class="t">NLayout</span>(<span class="n">2</span>, <span class="n">6</span>) {
+		add(oAppLabel, <span class="n">1</span>, <span class="n">1</span>)   add(oAppButton, <span class="n">2</span>, <span class="n">1</span>)
+		add(oAppCheck, <span class="n">1</span>, <span class="n">2</span>)   add(oAppEdit, <span class="n">2</span>, <span class="n">2</span>)
+		add(oAppPopup, <span class="n">1</span>, <span class="n">3</span>)   add(oAppList, <span class="n">2</span>, <span class="n">3</span>)
+		add(oAppCombo, <span class="n">1</span>, <span class="n">4</span>)   add(oAppSlider, <span class="n">2</span>, <span class="n">4</span>)
+		add(oAppTable, <span class="n">1</span>, <span class="n">5</span>)   add(oAppText, <span class="n">2</span>, <span class="n">5</span>)
+	}
+	oAppWindow = <span class="k">new</span> <span class="t">NWindow</span>(<span class="s">"Unit Tests"</span>) { setLayout(oAppLayout) show() }
+	nappAddTimer(<span class="n">0.1</span>, <span class="s">"runTests()"</span>)
+	nAppTimerID = nappAddTimer(<span class="n">0.05</span>, <span class="s">"nAppTicks++"</span>)
+
+<span class="k">func</span> <span class="f">runTests</span>
+	<span class="k">for</span> aTimer <span class="k">in</span> aNAppTimers
+		<span class="k">if</span> aTimer[<span class="n">4</span>] = <span class="s">"runTests()"</span> nappRemoveTimer(aTimer[<span class="n">1</span>]) <span class="k">ok</span>
+	<span class="k">next</span>
+	testColors()
+	testControls()
+	testLists()
+	testTable()
+	testLayoutWindow()
+	testImagesFonts()
+	testTimers()
+	testDialogs()
+	nappQuit()
+
+<span class="k">func</span> <span class="f">check</span> cName, lResult
+	<span class="k">if</span> lResult
+		nAppPassed++
+	<span class="k">else</span>
+		nAppFailed++
+		? <span class="s">"Failed: "</span> + cName
+	<span class="k">ok</span>
+
+<span class="k">func</span> <span class="f">testColors</span>
+	nColor = nappColor(<span class="n">255</span>, <span class="n">128</span>, <span class="n">0</span>)
+	check(<span class="s">"color hex"</span>, nappColorToHex(nColor) = <span class="s">"#FF8000"</span>)
+	check(<span class="s">"color from hex"</span>, nappColorHex(<span class="s">"#FF8000"</span>) = nColor)
+	aParts = nappColorParts(nappColorAlpha(<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>, <span class="n">4</span>))
+	check(<span class="s">"color parts"</span>, aParts[<span class="n">1</span>] = <span class="n">1</span> <span class="k">and</span> aParts[<span class="n">2</span>] = <span class="n">2</span> <span class="k">and</span> aParts[<span class="n">3</span>] = <span class="n">3</span> <span class="k">and</span> aParts[<span class="n">4</span>] = <span class="n">4</span>)
+	check(<span class="s">"named color"</span>, NAPP_COLOR_WHITE = nappColor(<span class="n">255</span>, <span class="n">255</span>, <span class="n">255</span>))
+
+<span class="k">func</span> <span class="f">testControls</span>
+	oAppLabel.<span class="f">setText</span>(<span class="s">"New Label"</span>)
+	check(<span class="s">"label text"</span>, oAppLabel.<span class="f">text</span>() = <span class="s">"New Label"</span>)
+	oAppButton.<span class="f">setText</span>(<span class="s">"New Button"</span>)
+	check(<span class="s">"button text"</span>, oAppButton.<span class="f">text</span>() = <span class="s">"New Button"</span>)
+	oAppCheck.<span class="f">setChecked</span>(<span class="k">True</span>)
+	check(<span class="s">"check box on"</span>, oAppCheck.<span class="f">isChecked</span>())
+	oAppCheck.<span class="f">setChecked</span>(<span class="k">False</span>)
+	check(<span class="s">"check box off"</span>, <span class="k">not</span> oAppCheck.<span class="f">isChecked</span>())
+	oAppCheck.<span class="f">setState</span>(ekGUI_ON)
+	check(<span class="s">"button state"</span>, oAppCheck.<span class="f">state</span>() = ekGUI_ON)
+	oAppEdit.<span class="f">setText</span>(<span class="s">"12.5"</span>)
+	check(<span class="s">"edit text"</span>, oAppEdit.<span class="f">text</span>() = <span class="s">"12.5"</span>)
+	check(<span class="s">"edit number"</span>, oAppEdit.<span class="f">number</span>() = <span class="n">12.5</span>)
+	oAppSlider.<span class="f">setValue</span>(<span class="n">15</span>)
+	check(<span class="s">"slider range value"</span>, fabs(oAppSlider.<span class="f">value</span>() - <span class="n">15</span>) &lt; <span class="n">0.01</span>)
+	oAppText.<span class="f">setText</span>(<span class="s">"Line 1"</span> + nl + <span class="s">"Line 2"</span>)
+	check(<span class="s">"text view text"</span>, substr(oAppText.<span class="f">text</span>(), <span class="s">"Line 2"</span>) &gt; <span class="n">0</span>)
+	oAppText.<span class="f">clear</span>()
+	check(<span class="s">"text view clear"</span>, trim(oAppText.<span class="f">text</span>()) = <span class="s">""</span>)
+	oAppButton.<span class="f">setEnabled</span>(<span class="k">False</span>)
+	oAppButton.<span class="f">setEnabled</span>(<span class="k">True</span>)
+	check(<span class="s">"enable control"</span>, <span class="k">True</span>)
+
+<span class="k">func</span> <span class="f">testLists</span>
+	check(<span class="s">"popup count"</span>, oAppPopup.<span class="f">count</span>() = <span class="n">3</span>)
+	oAppPopup.<span class="f">setSelected</span>(<span class="n">2</span>)
+	check(<span class="s">"popup selected"</span>, oAppPopup.<span class="f">selected</span>() = <span class="n">2</span>)
+	check(<span class="s">"popup selected text"</span>, oAppPopup.<span class="f">selectedText</span>() = <span class="s">"B"</span>)
+	oAppPopup.<span class="f">addItem</span>(<span class="s">"D"</span>)
+	check(<span class="s">"popup add"</span>, oAppPopup.<span class="f">count</span>() = <span class="n">4</span> <span class="k">and</span> oAppPopup.<span class="f">itemText</span>(<span class="n">4</span>) = <span class="s">"D"</span>)
+
+	check(<span class="s">"list count"</span>, oAppList.<span class="f">count</span>() = <span class="n">3</span>)
+	oAppList.<span class="f">setSelected</span>(<span class="n">3</span>)
+	check(<span class="s">"list selected"</span>, oAppList.<span class="f">selected</span>() = <span class="n">3</span>)
+	check(<span class="s">"list item text"</span>, oAppList.<span class="f">itemText</span>(<span class="n">2</span>) = <span class="s">"Two"</span>)
+	oAppList.<span class="f">setCheckBoxes</span>(<span class="k">True</span>)
+	oAppList.<span class="f">setChecked</span>(<span class="n">1</span>, <span class="k">True</span>)
+	oAppList.<span class="f">setChecked</span>(<span class="n">3</span>, <span class="k">True</span>)
+	check(<span class="s">"list checked"</span>, oAppList.<span class="f">isChecked</span>(<span class="n">1</span>) <span class="k">and</span> <span class="k">not</span> oAppList.<span class="f">isChecked</span>(<span class="n">2</span>))
+	check(<span class="s">"list checked items"</span>, list2str(oAppList.<span class="f">checkedItems</span>()) = list2str([<span class="n">1</span>, <span class="n">3</span>]))
+	oAppList.<span class="f">setMultiSelect</span>(<span class="k">True</span>)
+	oAppList.<span class="f">setItemSelected</span>(<span class="n">1</span>, <span class="k">True</span>)
+	check(<span class="s">"list multi select"</span>, len(oAppList.<span class="f">selectedItems</span>()) = <span class="n">2</span>)
+	oAppList.<span class="f">clear</span>()
+	check(<span class="s">"list clear"</span>, oAppList.<span class="f">count</span>() = <span class="n">0</span>)
+
+	check(<span class="s">"combo count"</span>, oAppCombo.<span class="f">count</span>() = <span class="n">2</span>)
+	check(<span class="s">"combo item"</span>, oAppCombo.<span class="f">itemText</span>(<span class="n">2</span>) = <span class="s">"Y"</span>)
+	oAppCombo.<span class="f">setText</span>(<span class="s">"Typed"</span>)
+	check(<span class="s">"combo text"</span>, oAppCombo.<span class="f">text</span>() = <span class="s">"Typed"</span>)
+
+<span class="k">func</span> <span class="f">testTable</span>
+	oAppTable.<span class="f">setData</span>([[<span class="s">"b"</span>, <span class="n">2</span>], [<span class="s">"a"</span>, <span class="n">1</span>], [<span class="s">"c"</span>, <span class="n">3</span>]])
+	check(<span class="s">"table rows"</span>, oAppTable.<span class="f">rowCount</span>() = <span class="n">3</span>)
+	check(<span class="s">"table columns"</span>, oAppTable.<span class="f">columnCount</span>() = <span class="n">2</span>)
+	oAppTable.<span class="f">sortByColumn</span>(<span class="n">1</span>, <span class="k">True</span>)
+	check(<span class="s">"table sort"</span>, oAppTable.<span class="f">row</span>(<span class="n">1</span>)[<span class="n">1</span>] = <span class="s">"a"</span> <span class="k">and</span> oAppTable.<span class="f">row</span>(<span class="n">3</span>)[<span class="n">1</span>] = <span class="s">"c"</span>)
+	oAppTable.<span class="f">sortByColumn</span>(<span class="n">2</span>, <span class="k">False</span>)
+	check(<span class="s">"table sort descending"</span>, oAppTable.<span class="f">row</span>(<span class="n">1</span>)[<span class="n">2</span>] = <span class="n">3</span>)
+	oAppTable.<span class="f">addRow</span>([<span class="s">"d"</span>, <span class="n">4</span>])
+	check(<span class="s">"table add row"</span>, oAppTable.<span class="f">rowCount</span>() = <span class="n">4</span>)
+	oAppTable.<span class="f">removeRow</span>(<span class="n">1</span>)
+	check(<span class="s">"table remove row"</span>, oAppTable.<span class="f">rowCount</span>() = <span class="n">3</span>)
+	oAppTable.<span class="f">selectRows</span>([<span class="n">2</span>])
+	check(<span class="s">"table select"</span>, list2str(oAppTable.<span class="f">selected</span>()) = <span class="s">"2"</span>)
+	check(<span class="s">"table selected row"</span>, oAppTable.<span class="f">selectedRow</span>() = <span class="n">2</span>)
+	oAppTable.<span class="f">deselectAll</span>()
+	check(<span class="s">"table deselect"</span>, len(oAppTable.<span class="f">selected</span>()) = <span class="n">0</span>)
+	oAppTable.<span class="f">clear</span>()
+	check(<span class="s">"table clear"</span>, oAppTable.<span class="f">rowCount</span>() = <span class="n">0</span>)
+
+<span class="k">func</span> <span class="f">testLayoutWindow</span>
+	check(<span class="s">"layout columns"</span>, oAppLayout.<span class="f">columns</span>() = <span class="n">2</span>)
+	check(<span class="s">"layout rows"</span>, oAppLayout.<span class="f">rows</span>() = <span class="n">6</span>)
+	oAppWindow.<span class="f">setTitle</span>(<span class="s">"Unit Tests Running"</span>)
+	check(<span class="s">"window title"</span>, oAppWindow.<span class="f">title</span>() = <span class="s">"Unit Tests Running"</span>)
+	aSize = oAppWindow.<span class="f">size</span>()
+	check(<span class="s">"window size"</span>, aSize[<span class="n">1</span>] &gt; <span class="n">0</span> <span class="k">and</span> aSize[<span class="n">2</span>] &gt; <span class="n">0</span>)
+	<span class="c"># The window manager can adjust the position (frame and screen scale), so compare two positions</span>
+	oAppWindow.<span class="f">setOrigin</span>(<span class="n">100</span>, <span class="n">100</span>)
+	aOrigin1 = oAppWindow.<span class="f">origin</span>()
+	oAppWindow.<span class="f">setOrigin</span>(<span class="n">300</span>, <span class="n">200</span>)
+	aOrigin2 = oAppWindow.<span class="f">origin</span>()
+	check(<span class="s">"window origin"</span>, aOrigin2[<span class="n">1</span>] &gt; aOrigin1[<span class="n">1</span>] <span class="k">and</span> aOrigin2[<span class="n">2</span>] &gt; aOrigin1[<span class="n">2</span>])
+	check(<span class="s">"main window"</span>, oAppWindow.<span class="f">isMainWindow</span>())
+	aScreen = nappScreenSize()
+	check(<span class="s">"screen size"</span>, aScreen[<span class="n">1</span>] &gt; <span class="n">0</span> <span class="k">and</span> aScreen[<span class="n">2</span>] &gt; <span class="n">0</span>)
+
+<span class="k">func</span> <span class="f">testImagesFonts</span>
+	oCanvas = <span class="k">new</span> <span class="t">NCanvas</span>
+	oCanvas.<span class="f">createBitmap</span>(<span class="n">32</span>, <span class="n">16</span>)
+	oCanvas.<span class="f">clear</span>(NAPP_COLOR_RED)
+	aTextSize = oCanvas.<span class="f">textSize</span>(<span class="s">"Hello"</span>)
+	check(<span class="s">"canvas text size"</span>, aTextSize[<span class="n">1</span>] &gt; <span class="n">0</span> <span class="k">and</span> aTextSize[<span class="n">2</span>] &gt; <span class="n">0</span>)
+	oImage = oCanvas.<span class="f">toImage</span>()
+	check(<span class="s">"bitmap size"</span>, oImage.<span class="f">width</span>() = <span class="n">32</span> <span class="k">and</span> oImage.<span class="f">height</span>() = <span class="n">16</span>)
+	oImage.<span class="f">setCodec</span>(ekPNG)
+	check(<span class="s">"image save"</span>, oImage.<span class="f">save</span>(cAppImageFile))
+	oLoaded = <span class="k">new</span> <span class="t">NImage</span>(cAppImageFile)
+	check(<span class="s">"image load"</span>, <span class="k">not</span> oLoaded.<span class="f">isEmpty</span>() <span class="k">and</span> oLoaded.<span class="f">width</span>() = <span class="n">32</span>)
+	oScaled = oLoaded.<span class="f">scaled</span>(<span class="n">64</span>, <span class="n">32</span>)
+	check(<span class="s">"image scale"</span>, oScaled.<span class="f">width</span>() = <span class="n">64</span> <span class="k">and</span> oScaled.<span class="f">height</span>() = <span class="n">32</span>)
+	oMissing = <span class="k">new</span> <span class="t">NImage</span>
+	check(<span class="s">"image load missing file"</span>, <span class="k">not</span> oMissing.<span class="f">loadFile</span>(<span class="s">"missing_file.png"</span>))
+	oScaled.<span class="f">destroy</span>()
+	check(<span class="s">"image destroy"</span>, oScaled.<span class="f">isEmpty</span>())
+	remove(cAppImageFile)
+
+	oFont = <span class="k">new</span> <span class="t">NFont</span>(<span class="s">""</span>, <span class="n">20</span>, ekFBOLD)
+	check(<span class="s">"font size"</span>, oFont.<span class="f">size</span>() = <span class="n">20</span>)
+	check(<span class="s">"font style"</span>, (oFont.<span class="f">style</span>() &amp; ekFBOLD) != <span class="n">0</span>)
+	aSize = oFont.<span class="f">textSize</span>(<span class="s">"Hello"</span>)
+	check(<span class="s">"font text size"</span>, aSize[<span class="n">1</span>] &gt; <span class="n">0</span> <span class="k">and</span> aSize[<span class="n">2</span>] &gt; <span class="n">0</span>)
+	check(<span class="s">"font families"</span>, len(nappFontFamilies()) &gt; <span class="n">0</span>)
+	check(<span class="s">"system font family"</span>, nappSystemFontFamily() != <span class="s">""</span>)
+
+<span class="k">func</span> <span class="f">testTimers</span>
+	check(<span class="s">"timer ticks"</span>, nAppTicks &gt; <span class="n">0</span>)
+	nappRemoveTimer(nAppTimerID)
+	nTicks = nAppTicks
+	check(<span class="s">"timer removed"</span>, nappFindID(aNAppTimers, nAppTimerID) = <span class="n">0</span>)
+	check(<span class="s">"time"</span>, nappTime() &gt; <span class="n">0</span>)
+
+<span class="k">func</span> <span class="f">testDialogs</span>
+	<span class="c"># A timer closes each dialog using its first button</span>
+	nStopTimer = nappAddTimer(<span class="n">0.2</span>, <span class="s">"nappModalStop(1)"</span>)
+	check(<span class="s">"message dialog"</span>, nappMessage(oAppWindow, <span class="s">"Test"</span>, <span class="s">"Message"</span>) = <span class="n">1</span>)
+	check(<span class="s">"confirm dialog"</span>, nappConfirm(oAppWindow, <span class="s">"Test"</span>, <span class="s">"Confirm"</span>) = <span class="k">True</span>)
+	check(<span class="s">"input dialog"</span>, nappInput(oAppWindow, <span class="s">"Test"</span>, <span class="s">"Input"</span>, <span class="s">"Default"</span>) = <span class="s">"Default"</span>)
+	nappRemoveTimer(nStopTimer)
+	nStopTimer = nappAddTimer(<span class="n">0.2</span>, <span class="s">"nappModalStop(2)"</span>)
+	check(<span class="s">"confirm dialog no"</span>, nappConfirm(oAppWindow, <span class="s">"Test"</span>, <span class="s">"Confirm"</span>) = <span class="k">False</span>)
+	check(<span class="s">"input dialog cancel"</span>, nappInput(oAppWindow, <span class="s">"Test"</span>, <span class="s">"Input"</span>, <span class="s">"Default"</span>) = <span class="k">NULL</span>)
+	nappRemoveTimer(nStopTimer)</code></pre></div></details>
+<div class="pager"><a href="guide.html"><small>Previous</small>Guide</a><a class="next" href="api-app.html"><small>Next</small>Application and dialogs</a></div>
+<footer class="site">RingNAppGUI - NAppGUI for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Application and dialogs · RingNAppGUI</title>
+<meta name="description" content="The application, dialog, color and system functions.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">N</span>RingNAppGUI<small>NAppGUI for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="guide.html">Guide</a>
+<a href="samples.html">Samples</a>
+<h4>API reference</h4>
+<a href="api-app.html" class="cur">Application and dialogs</a>
+<a href="api-windows.html">Windows and layouts</a>
+<a href="api-controls.html">Controls</a>
+<a href="api-drawing.html">Drawing, menus and events</a>
+<a href="source.html">Source reference</a>
+</nav>
+<main>
+<article>
+<h1>Application and dialogs</h1><p class="lead">The application, dialog, color and system functions.</p>
+<p>The NAppGUILib classes use rows, columns and indexes that start from 1. Most methods that change a control return the object, so the calls can be chained or used inside braces: <code>new NButton("OK") { setTooltip("Save") setClickEvent("save()") }</code>.</p>
+<p>The event methods (<code>set*Event()</code>) take Ring code as a string (at most 255 characters), like <code>"save()"</code> or <code>"oAppList.clear()"</code>.</p>
+<h2 id="application-functions">Application Functions<a class="anchor" href="#application-functions">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Function</th><th>Description</th></tr></thead><tbody><tr><td><code>nappRun(cCreateCode)</code></td><td>Start the application: run <code>cCreateCode</code>, then wait for the events</td></tr><tr><td><code>nappRunTimer(cCreateCode, nInterval)</code></td><td>Start the application with a main loop that runs each <code>nInterval</code> seconds (for timers and animation)</td></tr><tr><td><code>nappQuit()</code></td><td>End the application</td></tr><tr><td><code>nappAddTimer(nSeconds, cCode)</code></td><td>Run <code>cCode</code> each <code>nSeconds</code> (with <code>nappRunTimer()</code>); returns the timer ID</td></tr><tr><td><code>nappRemoveTimer(nTimerID)</code></td><td>Stop a timer</td></tr><tr><td><code>nappSetUpdateEvent(cCode)</code></td><td>Run <code>cCode</code> at each frame of the main loop (<code>""</code> to stop)</td></tr><tr><td><code>nappTime()</code></td><td>Seconds since the main loop started</td></tr><tr><td><code>nappEvent()</code></td><td>The current event as an <code>NEvent</code> object</td></tr><tr><td><code>nappCanvas()</code></td><td>An <code>NCanvas</code> object for the draw event of an <code>NView</code></td></tr><tr><td><code>nappVersion()</code></td><td>The version of NAppGUILib</td></tr></tbody></table></div>
+<h2 id="dialog-functions">Dialog Functions<a class="anchor" href="#dialog-functions">#</a></h2>
+<p><code>oParent</code> is an <code>NWindow</code> object or <code>NULL</code>.</p>
+<div class="tablewrap"><table><thead><tr><th>Function</th><th>Description</th></tr></thead><tbody><tr><td><code>nappMessage(oParent, cTitle, cText)</code></td><td>Show a message and wait for the OK button</td></tr><tr><td><code>nappConfirm(oParent, cTitle, cText)</code></td><td>Ask a question: <code>True</code> for Yes, <code>False</code> for No</td></tr><tr><td><code>nappInput(oParent, cTitle, cPrompt, cDefault)</code></td><td>Ask for a text: returns the text, or <code>NULL</code> when the user cancels</td></tr><tr><td><code>nappDialog(oParent, cTitle, cText, aButtons, lInput, cDefault)</code></td><td>A dialog with any buttons: returns the index of the button (or the text when <code>lInput</code> is <code>True</code>)</td></tr><tr><td><code>nappModalStop(nValue)</code></td><td>Close the active modal window (<code>NWindow.modal()</code> returns <code>nValue</code>)</td></tr><tr><td><code>nappOpenFile(oParent, aTypes)</code></td><td>The open file dialog (<code>aTypes</code> like <code>["png", "jpg"]</code>): the file name or <code>""</code></td></tr><tr><td><code>nappSaveFile(oParent, aTypes)</code></td><td>The save file dialog</td></tr><tr><td><code>nappChooseColor(oParent, cTitle, nColor, cCode)</code></td><td>The color dialog: <code>cCode</code> runs when the color changes (read <code>nappEvent().color()</code>)</td></tr><tr><td><code>nappOpenURL(cURL)</code></td><td>Open a web page in the browser</td></tr></tbody></table></div>
+<h2 id="color-functions">Color Functions<a class="anchor" href="#color-functions">#</a></h2>
+<p>Colors are numbers. The <code>NAPP_COLOR_*</code> constants are <code>BLACK</code>, <code>WHITE</code>, <code>RED</code>, <code>GREEN</code>, <code>BLUE</code>, <code>YELLOW</code>, <code>ORANGE</code>, <code>PURPLE</code>, <code>CYAN</code>, <code>GRAY</code>, <code>LIGHTGRAY</code>, <code>DARKGRAY</code> and <code>TRANSPARENT</code>.</p>
+<div class="tablewrap"><table><thead><tr><th>Function</th><th>Description</th></tr></thead><tbody><tr><td><code>nappColor(nRed, nGreen, nBlue)</code></td><td>A color from 0-255 values</td></tr><tr><td><code>nappColorAlpha(nRed, nGreen, nBlue, nAlpha)</code></td><td>A color with transparency</td></tr><tr><td><code>nappColorHex(cHex)</code></td><td>A color from <code>"#RRGGBB"</code></td></tr><tr><td><code>nappColorHSB(nHue, nSaturation, nBrightness)</code></td><td>A color from values between 0 and 1</td></tr><tr><td><code>nappColorToHex(nColor)</code></td><td><code>"#RRGGBB"</code></td></tr><tr><td><code>nappColorParts(nColor)</code></td><td><code>[nRed, nGreen, nBlue, nAlpha]</code></td></tr></tbody></table></div>
+<h2 id="system-functions">System Functions<a class="anchor" href="#system-functions">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Function</th><th>Description</th></tr></thead><tbody><tr><td><code>nappScreenSize()</code></td><td><code>[nWidth, nHeight]</code> of the screen</td></tr><tr><td><code>nappMousePosition()</code></td><td><code>[nX, nY]</code> of the mouse on the screen</td></tr><tr><td><code>nappDarkMode()</code></td><td>True if the system uses the dark mode</td></tr><tr><td><code>nappFontFamilies()</code></td><td>The installed font families</td></tr><tr><td><code>nappSystemFontFamily()</code>, <code>nappMonospaceFontFamily()</code></td><td>The families of the system fonts</td></tr><tr><td><code>nappPlatform()</code></td><td><code>ekWINDOWS</code>, <code>ekMACOS</code> or <code>ekLINUX</code></td></tr></tbody></table></div>
+<div class="pager"><a href="samples.html"><small>Previous</small>Samples</a><a class="next" href="api-windows.html"><small>Next</small>Windows and layouts</a></div>
+<footer class="site">RingNAppGUI - NAppGUI for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>
