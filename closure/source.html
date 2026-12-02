@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Source reference · Closure</title>
+<meta name="description" content="The Ring file of the library.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">C</span>Closure<small>Closures for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="samples.html">Samples</a>
+<h4>Reference</h4>
+<a href="api.html">API reference</a>
+<a href="source.html" class="cur">Source reference</a>
+</nav>
+<main>
+<article>
+<h1>Source reference</h1><p class="lead">The Ring file of the library.</p>
+<p>The library is one file, <code>libraries/closure/closure.ring</code>:</p>
+<details class="src"><summary>libraries/closure/closure.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>libraries/closure/closure.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># The Ring Closure Library</span>
+<span class="c"># 2026, Mahmoud Fayed &lt;msfclipper@yahoo.com&gt;</span>
+
+CLOSURELIB_TEMPVAR = <span class="k">NULL</span>
+
+<span class="k">func</span> <span class="f">closure</span> aVars, fFunc
+
+	<span class="k">if</span> ! isList(aVars) raise(<span class="s">"The first parameter is not a list"</span>) <span class="k">ok</span>
+
+	<span class="k">if</span> ! ( isString(fFunc) <span class="k">and</span> isFunction(fFunc) ) 
+		raise(<span class="s">"The second parameter is not a function"</span>)
+	<span class="k">ok</span>
+
+    <span class="c"># Create a fresh scope for each closure</span>
+    tempclosureObject = <span class="k">new</span> <span class="t">closureObject</span>
+	tempclosureObject.fFunc = fFunc 
+
+    <span class="c"># Bind variables into the scope</span>
+    <span class="k">for</span> vAttr <span class="k">in</span> aVars
+		<span class="k">if</span> isList(vAttr) <span class="k">and</span> len(vAttr)=<span class="n">2</span>
+       		addAttribute(tempclosureObject, vAttr[<span class="n">1</span>])
+        	setAttribute(tempclosureObject, vAttr[<span class="n">1</span>], vAttr[<span class="n">2</span>])
+		<span class="k">but</span> isString(vAttr)
+			addAttribute(tempclosureObject, vAttr[<span class="n">1</span>])
+			nScope = ringvm_scopescount() - <span class="n">1</span>
+			ringvm_evalinscope(nScope,<span class="s">"CLOSURELIB_TEMPVAR = "</span> + vAttr)
+        	setAttribute(tempclosureObject, vAttr, CLOSURELIB_TEMPVAR)
+		<span class="k">else</span> 
+			raise(<span class="s">"Unexpected item in the list of variables"</span>)
+		<span class="k">ok</span>
+    <span class="k">next</span>
+
+    <span class="k">return</span> tempclosureObject
+
+<span class="k">func</span> <span class="f">invoke</span> oClosure <span class="k">return</span> oClosure.<span class="f">invoke</span>()
+
+<span class="k">func</span> <span class="f">isClosure</span> oVar  <span class="k">return</span> isObject(oVar) <span class="k">and</span> className(oVar) = :closureObject
+
+<span class="k">class</span> closureObject
+	fFunc 
+	<span class="k">func</span> <span class="f">invoke</span> 
+		<span class="k">return</span> <span class="k">call</span> { fFunc() }</code></pre></div></details>
+<div class="pager"><a href="api.html"><small>Previous</small>API reference</a><span></span></div>
+<footer class="site">Closure - Closures for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started · Closure</title>
+<meta name="description" content="Install the package and make the first closure.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">C</span>Closure<small>Closures for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html" class="cur">Getting started</a>
+<a href="samples.html">Samples</a>
+<h4>Reference</h4>
+<a href="api.html">API reference</a>
+<a href="source.html">Source reference</a>
+</nav>
+<main>
+<article>
+<h1>Getting started</h1><p class="lead">Install the package and make the first closure.</p>
+<h2 id="install">Install<a class="anchor" href="#install">#</a></h2>
+<p>Install the package with <strong>RingPM</strong>, the Ring package manager, in one step:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Shell</span><button class="copy" type="button">Copy</button></div><pre><code>ringpm install closure from ringpackages</code></pre></div>
+<h2 id="quick-start">Quick start<a class="anchor" href="#quick-start">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"closure.ring"</span>
+
+<span class="k">func</span> <span class="f">main</span>
+
+	inc = increment()
+
+	? invoke(inc)	<span class="c"># 11</span>
+	? invoke(inc)	<span class="c"># 12</span>
+
+<span class="k">func</span> <span class="f">increment</span>
+
+	x = <span class="n">10</span>
+
+	<span class="k">return</span> closure([:x], <span class="k">func</span> {
+		<span class="f">x</span>++
+		<span class="k">return</span> x
+	})</code></pre></div>
+<p><code>increment()</code> creates the variable <code>x</code> and returns a closure that keeps it. Each call of <code>invoke(inc)</code> adds 1 to the <code>x</code> of that closure, even after <code>increment()</code> has returned.</p>
+<h2 id="two-closures">Two closures<a class="anchor" href="#two-closures">#</a></h2>
+<p>Every call of <code>increment()</code> or <code>decrement()</code> makes a new closure with its own variables:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>inc = increment()
+dec = decrement()
+
+? invoke(dec)	<span class="c"># 99</span>
+? invoke(inc)	<span class="c"># 11</span>
+? invoke(dec)	<span class="c"># 98</span></code></pre></div>
+<h2 id="variables-of-the-closure">Variables of the closure<a class="anchor" href="#variables-of-the-closure">#</a></h2>
+<p>The first parameter of <code>closure()</code> is the list of the variables to keep. An item is:</p>
+<ul><li>A variable name (<code>:x</code> or <code>"x"</code>): the value of that variable in the function that called <code>closure()</code> is copied into the closure.</li><li>A list <code>[name, value]</code>: a variable with a given start value, for example <code>[:count, 0]</code>.</li></ul>
+<div class="pager"><a href="index.html"><small>Previous</small>Overview</a><a class="next" href="samples.html"><small>Next</small>Samples</a></div>
+<footer class="site">Closure - Closures for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

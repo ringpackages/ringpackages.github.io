@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview · Closure</title>
+<meta name="description" content="Functions that keep their own variables between calls.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">C</span>Closure<small>Closures for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html" class="cur">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="samples.html">Samples</a>
+<h4>Reference</h4>
+<a href="api.html">API reference</a>
+<a href="source.html">Source reference</a>
+</nav>
+<main>
+<article>
+
+<h2 id="introduction">Introduction<a class="anchor" href="#introduction">#</a></h2>
+<p>Closure is a small library for the Ring programming language. A closure is a function together with variables that belong to it: each time you call it, it uses and changes its own copy of those variables, so it remembers the values between calls.</p>
+<p>The library has three functions (<code>closure()</code>, <code>invoke()</code> and <code>isClosure()</code>) and one class (<code>closureObject</code>).</p>
+<h2 id="features">Features<a class="anchor" href="#features">#</a></h2>
+<ul><li>Create a closure from an anonymous function and a list of the variables it keeps</li><li>Capture the variables of the current function by name, or give them as <code>[name, value]</code> pairs</li><li>Every closure has its own variables: two closures made by the same function do not share them</li><li>Call a closure with <code>invoke()</code>, and check a value with <code>isClosure()</code></li></ul>
+<h2 id="where-to-go-next">Where to go next<a class="anchor" href="#where-to-go-next">#</a></h2>
+<ul><li><a href="getting-started.html">Getting started</a>: install and the first closure.</li><li><a href="samples.html">Samples</a>: the program of the package.</li><li><a href="api.html">API reference</a>: the functions and the class.</li><li><a href="source.html">Source reference</a>: the library file with its comments.</li></ul>
+<h2 id="license">License<a class="anchor" href="#license">#</a></h2>
+<p>MIT License.</p>
+<div class="pager"><span></span><a class="next" href="getting-started.html"><small>Next</small>Getting started</a></div>
+<footer class="site">Closure - Closures for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Closure documentation</title>
+<base href="../"><link rel="stylesheet" href="assets/style.css"><style>
+@page { size: A4; margin: 16mm 14mm 18mm 14mm; }
+:root { --side: 0px; }
+html { scroll-padding-top: 0; font-size: 15px; }
+body { background: #fff; color: #1e2030; font-size: 15px; line-height: 1.55; }
+main { display: block !important; margin: 0 !important; padding: 0 !important; max-width: none !important; }
+article { max-width: none !important; }
+.part { break-before: page; }
+.part h1 { break-after: avoid; }
+@page cover { size: A4; margin: 0; }
+.cover { page: cover; width: 210mm; height: 296.5mm; overflow: hidden; margin: 0; padding: 0; background: #0f0a30; }
+.cover svg { display: block; width: 210mm; height: 296.5mm; }
+.doc-contents { break-before: page; }
+.doc-contents h2 { margin-top: 18px; font-size: 18px; border: 0; }
+.doc-contents ol { margin: 4px 0 0 0; padding: 0; list-style: none; columns: 2; column-gap: 24px; }
+.doc-contents li { break-inside: avoid; }
+.anchor, .copy, .copy-btn, button { display: none !important; }
+pre { white-space: pre-wrap !important; word-break: break-word; font-size: 11.5px !important; max-height: none !important; overflow: visible !important; }
+pre code { white-space: pre-wrap !important; }
+.tablewrap { overflow: visible !important; border: 1px solid #d9dcea; }
+table { width: 100% !important; max-width: 100% !important; table-layout: auto; font-size: 12.5px; }
+tr { break-inside: avoid; }
+thead { display: table-header-group; }
+th, td { word-break: normal; overflow-wrap: break-word; min-width: 0; }
+td:first-child, th:first-child { hyphens: none; }
+td code, th code, td pre { white-space: pre-wrap !important; word-break: normal; overflow-wrap: break-word; }
+.gallery { display: block !important; margin: 10px 0 !important; }
+.item { display: block !important; break-inside: auto; margin: 0 0 16px; box-shadow: none !important; overflow: visible !important; }
+.item .pic { display: block !important; text-align: center; min-height: 0 !important; padding: 12px !important; }
+.item .pic img { max-height: 170px !important; width: auto; box-shadow: 0 1px 4px rgba(0,0,0,.25) !important; }
+.item .info { padding: 10px 14px 12px; }
+.item details { display: block; margin-top: 8px; }
+.item details summary { display: none; }
+.item .pic, .item .info h3, .item .info p, .item .run { break-inside: avoid; break-after: avoid; }
+img { max-width: 100%; break-inside: avoid; }
+figure, .shot { break-inside: avoid; }
+h1, h2, h3 { break-after: avoid; }
+.callout { break-inside: avoid; }
+/* the closing Next / Where to go next section is small, so that it stays on the page of the text before it */
+article h2[id$='-next'], article h2[id$='-where-to-go-next'] { font-size: 1.15rem; margin: 22px 0 6px; padding-top: 0; }
+article h2[id$='-next']::before, article h2[id$='-where-to-go-next']::before { margin-bottom: 10px; }
+.code.keep { break-inside: avoid; }
+.code .bar { break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+.stattable th { font-size: 8.5px !important; letter-spacing: 0 !important; word-break: normal !important; overflow-wrap: normal !important; text-align: center; }
+.stattable td { font-size: 17px; text-align: center; }
+/* nothing may be wider than the page: one wide element makes the browser shrink every page of the PDF */
+pre, pre code, #p-api td code, #p-api td { overflow-wrap: anywhere !important; word-break: break-word; }
+h1, h2, h3, h4 { overflow-wrap: anywhere; word-break: break-word; }
+.apipart h1 { font-size: 22px; }
+.doc-contents li, .doc-contents a { overflow-wrap: anywhere; }
+#p-api td:last-child code { white-space: pre-wrap; }
+.apipart table { font-size: 10px; }
+.apipart table.api td:first-child, .apipart table.api th:first-child { width: 38mm; min-width: 38mm; }
+.apipart td code, .apipart th code, .apipart p code, .apipart summary code { background: none !important; border: 0 !important; padding: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
+.apipart td code { color: #2a2160; }
+.apipart tr, .apipart td, .apipart th { background: none !important; }
+.apipart .tablewrap { border: 0 !important; border-top: 1px solid #d9dcea !important; border-radius: 0 !important; box-shadow: none !important; }
+.apipart .chips { font-size: 9.5px; line-height: 1.35; }
+.apipart details.cls { margin: 0 0 6px; }
+.apipart details.cls > summary { font-size: 13px; font-weight: 700; margin: 12px 0 2px; border-top: 1px solid #d9dcea; padding-top: 6px; break-after: avoid; list-style: none; }
+.apipart h4 { margin: 8px 0 3px; font-size: 11px; break-after: avoid; }
+.apipart p { margin: 2px 0; font-size: 10.5px; }
+.cardtable td.cardname { width: 32%; font-weight: 600; }
+.cards { display: block !important; }
+.cards .card { display: block !important; margin: 2px 0; padding: 2px 0; box-shadow: none !important; border: 0 !important; background: none !important; }
+.hero .btns { display: none; }
+.pager, footer.site { display: none !important; }
+.plaincover { height: 296.5mm; box-sizing: border-box; padding: 90mm 24mm 0; color: #fff; background: linear-gradient(160deg,#0f0a30,#271a72 55%,#4a31b8); }
+.plaincover h1 { font-size: 46px; margin: 0 0 8px; color: #fff; border: 0; }
+.plaincover p { font-size: 20px; margin: 0 0 24px; color: #cfd3ff; }
+.plaincover small { font-size: 13px; color: #aab; }
+</style></head><body>
+<section class="cover"><div class="plaincover"><h1>Closure</h1><p>Closures for Ring</p><small>Closures for the Ring programming language: functions that keep their own copy of variables between calls</small></div></section>
+<section class="doc-contents"><h1>Contents</h1><h2>Start</h2><ol><li><a href="#p-index">Overview</a></li><li><a href="#p-getting-started">Getting started</a></li><li><a href="#p-samples">Samples</a></li></ol><h2>Reference</h2><ol><li><a href="#p-api">API reference</a></li><li><a href="#p-source">Source reference</a></li></ol></section>
+<main><section class="part" id="p-index"><article>
+
+<h2 id="p-index-introduction">Introduction<a class="anchor" href="#p-index-introduction">#</a></h2>
+<p>Closure is a small library for the Ring programming language. A closure is a function together with variables that belong to it: each time you call it, it uses and changes its own copy of those variables, so it remembers the values between calls.</p>
+<p>The library has three functions (<code>closure()</code>, <code>invoke()</code> and <code>isClosure()</code>) and one class (<code>closureObject</code>).</p>
+<h2 id="p-index-features">Features<a class="anchor" href="#p-index-features">#</a></h2>
+<ul><li>Create a closure from an anonymous function and a list of the variables it keeps</li><li>Capture the variables of the current function by name, or give them as <code>[name, value]</code> pairs</li><li>Every closure has its own variables: two closures made by the same function do not share them</li><li>Call a closure with <code>invoke()</code>, and check a value with <code>isClosure()</code></li></ul>
+<h2 id="p-index-where-to-go-next">Where to go next<a class="anchor" href="#p-index-where-to-go-next">#</a></h2>
+<ul><li><a href="#p-getting-started">Getting started</a>: install and the first closure.</li><li><a href="#p-samples">Samples</a>: the program of the package.</li><li><a href="#p-api">API reference</a>: the functions and the class.</li><li><a href="#p-source">Source reference</a>: the library file with its comments.</li></ul>
+<h2 id="p-index-license">License<a class="anchor" href="#p-index-license">#</a></h2>
+<p>MIT License.</p>
+<div class="pager"><span></span><a class="next" href="#p-getting-started"><small>Next</small>Getting started</a></div>
+<footer class="site">Closure - Closures for Ring, made with ringdoc.</footer>
+</article></section><section class="part" id="p-getting-started"><article>
+<h1>Getting started</h1><p class="lead">Install the package and make the first closure.</p>
+<h2 id="p-getting-started-install">Install<a class="anchor" href="#p-getting-started-install">#</a></h2>
+<p>Install the package with <strong>RingPM</strong>, the Ring package manager, in one step:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Shell</span><button class="copy" type="button">Copy</button></div><pre><code>ringpm install closure from ringpackages</code></pre></div>
+<h2 id="p-getting-started-quick-start">Quick start<a class="anchor" href="#p-getting-started-quick-start">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"closure.ring"</span>
+
+<span class="k">func</span> <span class="f">main</span>
+
+	inc = increment()
+
+	? invoke(inc)	<span class="c"># 11</span>
+	? invoke(inc)	<span class="c"># 12</span>
+
+<span class="k">func</span> <span class="f">increment</span>
+
+	x = <span class="n">10</span>
+
+	<span class="k">return</span> closure([:x], <span class="k">func</span> {
+		<span class="f">x</span>++
+		<span class="k">return</span> x
+	})</code></pre></div>
+<p><code>increment()</code> creates the variable <code>x</code> and returns a closure that keeps it. Each call of <code>invoke(inc)</code> adds 1 to the <code>x</code> of that closure, even after <code>increment()</code> has returned.</p>
+<h2 id="p-getting-started-two-closures">Two closures<a class="anchor" href="#p-getting-started-two-closures">#</a></h2>
+<p>Every call of <code>increment()</code> or <code>decrement()</code> makes a new closure with its own variables:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>inc = increment()
+dec = decrement()
+
+? invoke(dec)	<span class="c"># 99</span>
+? invoke(inc)	<span class="c"># 11</span>
+? invoke(dec)	<span class="c"># 98</span></code></pre></div>
+<h2 id="p-getting-started-variables-of-the-closure">Variables of the closure<a class="anchor" href="#p-getting-started-variables-of-the-closure">#</a></h2>
+<p>The first parameter of <code>closure()</code> is the list of the variables to keep. An item is:</p>
+<ul><li>A variable name (<code>:x</code> or <code>"x"</code>): the value of that variable in the function that called <code>closure()</code> is copied into the closure.</li><li>A list <code>[name, value]</code>: a variable with a given start value, for example <code>[:count, 0]</code>.</li></ul>
+<div class="pager"><a href="#p-index"><small>Previous</small>Overview</a><a class="next" href="#p-samples"><small>Next</small>Samples</a></div>
+<footer class="site">Closure - Closures for Ring, made with ringdoc.</footer>
+</article></section><section class="part" id="p-samples"><article>
+<h1>Samples</h1><p class="lead">The sample program of the package.</p>
+<p>See the folder <code>samples/UsingClosure</code>. The name of the sample links to its source code in this documentation (below the table) and to the file on GitHub.</p>
+<div class="tablewrap"><table><thead><tr><th>Sample</th><th>Description</th><th>Code</th></tr></thead><tbody><tr><td><a href="#p-samples-test1ring"><code>test1.ring</code></a></td><td>Two closures (a counter that increments and a counter that decrements) that keep their own variables. Output: <code>1</code>, <code>11</code>, <code>12</code>, <code>1013</code>, <code>99</code>, <code>1014</code>, <code>98</code></td><td><a href="https://github.com/ringpackages/closure/blob/main/samples/UsingClosure/test1.ring">GitHub</a></td></tr></tbody></table></div>
+<h2 id="p-samples-source-code">Source code<a class="anchor" href="#p-samples-source-code">#</a></h2>
+<h3 id="p-samples-test1ring">test1.ring<a class="anchor" href="#p-samples-test1ring">#</a></h3>
+<details open class="src"><summary>samples/UsingClosure/test1.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingClosure/test1.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"closure.ring"</span>
+
+<span class="k">func</span> <span class="f">main</span> 
+
+	inc = increment()
+
+	? isClosure(inc) <span class="c"># Prints 1</span>
+
+	? invoke(inc) <span class="c"># Prints 11</span>
+	? invoke(inc) <span class="c"># Prints 12</span>
+
+	<span class="k">for</span> m = <span class="n">1</span> <span class="k">to</span> <span class="n">1000</span>
+		invoke(inc)
+	<span class="k">next</span> 
+
+	? invoke(inc)
+
+	dec = decrement()
+	? invoke(dec)
+	? invoke(inc)
+	? invoke(dec)
+
+	
+<span class="k">func</span> <span class="f">increment</span> 
+
+	x = <span class="n">10</span>
+
+	<span class="k">return</span> closure([:x], <span class="k">func</span> { 
+		<span class="f">x</span>++
+		<span class="k">return</span> x 
+	})
+
+	
+<span class="k">func</span> <span class="f">decrement</span> 
+
+	x = <span class="n">100</span>
+
+	<span class="k">return</span> closure([:x], <span class="k">func</span> { 
+		<span class="f">x</span>--
+		<span class="k">return</span> x 
+	})
+	</code></pre></div></details>
+<div class="pager"><a href="#p-getting-started"><small>Previous</small>Getting started</a><a class="next" href="#p-api"><small>Next</small>API reference</a></div>
+<footer class="site">Closure - Closures for Ring, made with ringdoc.</footer>
+</article></section><section class="part" id="p-api"><article>
+<h1>API reference</h1><p class="lead">The functions and the class of the library.</p>
+<h2 id="p-api-functions">Functions<a class="anchor" href="#p-api-functions">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Function</th><th>Description</th></tr></thead><tbody><tr><td><code>closure(aVars, fFunc)</code></td><td>Create a closure. <code>aVars</code> is a list of the variables to keep (see below), <code>fFunc</code> is the function to run (usually an anonymous function). Returns a <code>closureObject</code>. Raises an error if <code>aVars</code> is not a list, if <code>fFunc</code> is not a function, or if an item of <code>aVars</code> is not a name or a <code>[name, value]</code> list</td></tr><tr><td><code>invoke(oClosure)</code></td><td>Call the closure and return the value that its function returns</td></tr><tr><td><code>isClosure(oVar)</code></td><td>Return true if the value is a closure (an object of the class <code>closureObject</code>)</td></tr></tbody></table></div>
+<h2 id="p-api-the-variables-list">The variables list<a class="anchor" href="#p-api-the-variables-list">#</a></h2>
+<p>Each item of <code>aVars</code> is one of:</p>
+<div class="tablewrap"><table><thead><tr><th>Item</th><th>Meaning</th></tr></thead><tbody><tr><td><code>:x</code> or <code>"x"</code></td><td>Keep the variable <code>x</code>: its value in the function that calls <code>closure()</code> is copied into the closure</td></tr><tr><td><code>[:x, value]</code></td><td>Keep a variable <code>x</code> that starts with the given value</td></tr></tbody></table></div>
+<p>Inside the function of the closure the variables are used by their names, and the changes are kept for the next call.</p>
+<h2 id="p-api-closureobject-class">closureObject class<a class="anchor" href="#p-api-closureobject-class">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>fFunc</code></td><td>The function of the closure</td></tr><tr><td><code>invoke()</code></td><td>Run the function in the scope of the object, so it can use and change the variables of the closure; returns its result</td></tr></tbody></table></div>
+<div class="pager"><a href="#p-samples"><small>Previous</small>Samples</a><a class="next" href="#p-source"><small>Next</small>Source reference</a></div>
+<footer class="site">Closure - Closures for Ring, made with ringdoc.</footer>
+</article></section><section class="part" id="p-source"><article>
+<h1>Source reference</h1><p class="lead">The Ring file of the library.</p>
+<p>The library is one file, <code>libraries/closure/closure.ring</code>:</p>
+<details open class="src"><summary>libraries/closure/closure.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>libraries/closure/closure.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># The Ring Closure Library</span>
+<span class="c"># 2026, Mahmoud Fayed &lt;msfclipper@yahoo.com&gt;</span>
+
+CLOSURELIB_TEMPVAR = <span class="k">NULL</span>
+
+<span class="k">func</span> <span class="f">closure</span> aVars, fFunc
+
+	<span class="k">if</span> ! isList(aVars) raise(<span class="s">"The first parameter is not a list"</span>) <span class="k">ok</span>
+
+	<span class="k">if</span> ! ( isString(fFunc) <span class="k">and</span> isFunction(fFunc) ) 
+		raise(<span class="s">"The second parameter is not a function"</span>)
+	<span class="k">ok</span>
+
+    <span class="c"># Create a fresh scope for each closure</span>
+    tempclosureObject = <span class="k">new</span> <span class="t">closureObject</span>
+	tempclosureObject.fFunc = fFunc 
+
+    <span class="c"># Bind variables into the scope</span>
+    <span class="k">for</span> vAttr <span class="k">in</span> aVars
+		<span class="k">if</span> isList(vAttr) <span class="k">and</span> len(vAttr)=<span class="n">2</span>
+       		addAttribute(tempclosureObject, vAttr[<span class="n">1</span>])
+        	setAttribute(tempclosureObject, vAttr[<span class="n">1</span>], vAttr[<span class="n">2</span>])
+		<span class="k">but</span> isString(vAttr)
+			addAttribute(tempclosureObject, vAttr[<span class="n">1</span>])
+			nScope = ringvm_scopescount() - <span class="n">1</span>
+			ringvm_evalinscope(nScope,<span class="s">"CLOSURELIB_TEMPVAR = "</span> + vAttr)
+        	setAttribute(tempclosureObject, vAttr, CLOSURELIB_TEMPVAR)
+		<span class="k">else</span> 
+			raise(<span class="s">"Unexpected item in the list of variables"</span>)
+		<span class="k">ok</span>
+    <span class="k">next</span>
+
+    <span class="k">return</span> tempclosureObject
+
+<span class="k">func</span> <span class="f">invoke</span> oClosure <span class="k">return</span> oClosure.<span class="f">invoke</span>()
+
+<span class="k">func</span> <span class="f">isClosure</span> oVar  <span class="k">return</span> isObject(oVar) <span class="k">and</span> className(oVar) = :closureObject
+
+<span class="k">class</span> closureObject
+	fFunc 
+	<span class="k">func</span> <span class="f">invoke</span> 
+		<span class="k">return</span> <span class="k">call</span> { fFunc() }</code></pre></div></details>
+<div class="pager"><a href="#p-api"><small>Previous</small>API reference</a><span></span></div>
+<footer class="site">Closure - Closures for Ring, made with ringdoc.</footer>
+</article></section></main>
+<script>/* a short code block stays on one page; a long one may be split */
+document.querySelectorAll('.code').forEach(function (c) { if (c.offsetHeight < 480) { c.classList.add('keep'); } });</script></body></html>

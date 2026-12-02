@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API reference · Closure</title>
+<meta name="description" content="The functions and the class of the library.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">C</span>Closure<small>Closures for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="samples.html">Samples</a>
+<h4>Reference</h4>
+<a href="api.html" class="cur">API reference</a>
+<a href="source.html">Source reference</a>
+</nav>
+<main>
+<article>
+<h1>API reference</h1><p class="lead">The functions and the class of the library.</p>
+<h2 id="functions">Functions<a class="anchor" href="#functions">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Function</th><th>Description</th></tr></thead><tbody><tr><td><code>closure(aVars, fFunc)</code></td><td>Create a closure. <code>aVars</code> is a list of the variables to keep (see below), <code>fFunc</code> is the function to run (usually an anonymous function). Returns a <code>closureObject</code>. Raises an error if <code>aVars</code> is not a list, if <code>fFunc</code> is not a function, or if an item of <code>aVars</code> is not a name or a <code>[name, value]</code> list</td></tr><tr><td><code>invoke(oClosure)</code></td><td>Call the closure and return the value that its function returns</td></tr><tr><td><code>isClosure(oVar)</code></td><td>Return true if the value is a closure (an object of the class <code>closureObject</code>)</td></tr></tbody></table></div>
+<h2 id="the-variables-list">The variables list<a class="anchor" href="#the-variables-list">#</a></h2>
+<p>Each item of <code>aVars</code> is one of:</p>
+<div class="tablewrap"><table><thead><tr><th>Item</th><th>Meaning</th></tr></thead><tbody><tr><td><code>:x</code> or <code>"x"</code></td><td>Keep the variable <code>x</code>: its value in the function that calls <code>closure()</code> is copied into the closure</td></tr><tr><td><code>[:x, value]</code></td><td>Keep a variable <code>x</code> that starts with the given value</td></tr></tbody></table></div>
+<p>Inside the function of the closure the variables are used by their names, and the changes are kept for the next call.</p>
+<h2 id="closureobject-class">closureObject class<a class="anchor" href="#closureobject-class">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>fFunc</code></td><td>The function of the closure</td></tr><tr><td><code>invoke()</code></td><td>Run the function in the scope of the object, so it can use and change the variables of the closure; returns its result</td></tr></tbody></table></div>
+<div class="pager"><a href="samples.html"><small>Previous</small>Samples</a><a class="next" href="source.html"><small>Next</small>Source reference</a></div>
+<footer class="site">Closure - Closures for Ring, made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>
