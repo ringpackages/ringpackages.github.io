@@ -26,12 +26,17 @@
 <h4>Start</h4>
 <a href="index.html">Overview</a>
 <a href="getting-started.html">Getting started</a>
+<a href="ring-intro.html">Quick introduction to Ring</a>
 <a href="distribution.html">Installing and distributing</a>
 <a href="concepts.html">Core concepts</a>
+<a href="troubleshooting.html">Troubleshooting</a>
 <h4>Using Java</h4>
 <a href="core-api.html">Core API</a>
+<a href="reference.html">Function index</a>
+<a href="queries.html">Queries</a>
 <a href="callbacks-threads.html">Callbacks and threads</a>
 <a href="gui.html">Windows and events</a>
+<a href="builders.html">Window builders</a>
 <h4>Tutorials</h4>
 <a href="tutorials.html">Tutorials home</a>
 <a href="tut-01-first-look.html">A first look</a>
@@ -55,14 +60,23 @@
 <a href="tut-19-menus-dialogs.html">Menus and dialogs</a>
 <a href="tut-20-painting.html">Drawing and images</a>
 <a href="tut-21-animation.html">Animation</a>
+<a href="tut-22-queries.html">Queries</a>
+<a href="tut-23-builders.html">Window builders</a>
+<a href="tut-24-javadatabase.html">JavaDatabase</a>
+<a href="tut-25-webserver.html">A web server</a>
+<a href="tut-26-csv-report.html">A CSV report</a>
+<a href="tut-27-images.html">Images</a>
+<a href="tut-28-json-api.html">A JSON API</a>
 <h4>Samples</h4>
 <a href="applications.html">Applications</a>
 <a href="samples.html" class="cur">Samples with their output</a>
+<a href="gallery.html">Gallery</a>
 <a href="gallery-gui.html">Swing samples</a>
 <a href="gallery-javafx.html">JavaFX sample</a>
 <h4>The Java ecosystem</h4>
 <a href="maven.html">Maven packages</a>
 <a href="jdbc.html">Databases</a>
+<a href="web.html">Web server</a>
 <a href="javafx.html">JavaFX</a>
 <h4>Reference</h4>
 <a href="api.html">Class reference</a>
@@ -264,7 +278,7 @@ oReader.<span class="f">close</span>()
 
 oFiles.<span class="f">delete</span>(oPath)
 ? oFiles.<span class="f">exists</span>(oPath,[])                   <span class="c"># 0</span></code></pre></div></details>
-<div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>temp file: ringjava15623435809317228783.txt
+<div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>temp file: ringjava16354424994725327323.txt
 33
 first line
 second line
@@ -401,6 +415,58 @@ b
 c
 
 1</code></pre></div>
+<h2 id="queries">Queries<a class="anchor" href="#queries">#</a></h2>
+<p><code>samples/UsingJava/introduction/09_query.ring</code></p>
+<details class="src"><summary>samples/UsingJava/introduction/09_query.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/introduction/09_query.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># jQuery: filter, sort, group and total a list (or any Java collection) with one chain</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+using {
+	<span class="s">"java.util"</span>
+}
+
+aPeople = [
+	[<span class="s">"Ali"</span>,<span class="s">"Cairo"</span>,<span class="n">31</span>],
+	[<span class="s">"Sara"</span>,<span class="s">"Dubai"</span>,<span class="n">27</span>],
+	[<span class="s">"Omar"</span>,<span class="s">"Cairo"</span>,<span class="n">45</span>],
+	[<span class="s">"Lina"</span>,<span class="s">"Riyadh"</span>,<span class="n">38</span>],
+	[<span class="s">"Zaid"</span>,<span class="s">"Dubai"</span>,<span class="n">19</span>]
+]
+
+<span class="c"># the code is Ring text: x is the item (a second value is y)</span>
+? <span class="s">"Over 25, by age, oldest first:"</span>
+<span class="k">for</span> aPerson <span class="k">in</span> jQuery(aPeople).<span class="f">filter</span>(<span class="s">"x[3] &gt; 25"</span>).<span class="f">sortByDesc</span>(<span class="s">"x[3]"</span>).<span class="f">toList</span>()
+	? <span class="s">"  "</span> + aPerson[<span class="n">1</span>] + <span class="s">" ("</span> + aPerson[<span class="n">3</span>] + <span class="s">")"</span>
+<span class="k">next</span>
+
+? <span class="s">"Names: "</span> + jQuery(aPeople).<span class="f">sortBy</span>(<span class="s">"x[1]"</span>).<span class="f">map</span>(<span class="s">"x[1]"</span>).<span class="f">join</span>(<span class="s">", "</span>)
+? <span class="s">"Average age: "</span> + jQuery(aPeople).<span class="f">average</span>(<span class="s">"x[3]"</span>)
+? <span class="s">"Oldest: "</span> + jQuery(aPeople).<span class="f">sortByDesc</span>(<span class="s">"x[3]"</span>).<span class="f">first</span>()[<span class="n">1</span>]
+
+? <span class="s">"By city:"</span>
+<span class="k">for</span> aGroup <span class="k">in</span> jQuery(aPeople).<span class="f">sortBy</span>(<span class="s">"x[2]"</span>).<span class="f">groupBy</span>(<span class="s">"x[2]"</span>).<span class="f">toList</span>()
+	? <span class="s">"  "</span> + aGroup[<span class="n">1</span>] + <span class="s">": "</span> + jQuery(aGroup[<span class="n">2</span>]).<span class="f">map</span>(<span class="s">"x[1]"</span>).<span class="f">join</span>(<span class="s">", "</span>)
+<span class="k">next</span>
+
+<span class="c"># a Java collection is a source too</span>
+oList = <span class="k">new</span> <span class="t">ArrayList</span>
+oList.<span class="f">add</span>(<span class="s">"pear"</span>)
+oList.<span class="f">add</span>(<span class="s">"fig"</span>)
+oList.<span class="f">add</span>(<span class="s">"apple"</span>)
+? jQuery(oList).<span class="f">sortBy</span>(<span class="s">"len(x)"</span>).<span class="f">join</span>(<span class="s">" &lt; "</span>)
+? jQuery(jRange(<span class="n">1</span>,<span class="n">10</span>)).<span class="f">filter</span>(<span class="s">"x % 2 = 0"</span>).<span class="f">map</span>(<span class="s">"x * x"</span>).<span class="f">join</span>(<span class="s">" "</span>)</code></pre></div></details>
+<div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>Over 25, by age, oldest first:
+  Omar (45)
+  Lina (38)
+  Ali (31)
+  Sara (27)
+Names: Ali, Lina, Omar, Sara, Zaid
+Average age: 32
+Oldest: Omar
+By city:
+  Cairo: Ali, Omar
+  Dubai: Sara, Zaid
+  Riyadh: Lina
+fig &lt; pear &lt; apple
+4 16 36 64 100</code></pre></div>
 <h2 id="a-database-with-h2">A database with H2<a class="anchor" href="#a-database-with-h2">#</a></h2>
 <p><code>samples/UsingJava/ecosystem/01_h2_database.ring</code></p>
 <details class="src"><summary>samples/UsingJava/ecosystem/01_h2_database.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/ecosystem/01_h2_database.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A database from Ring: the H2 database (a jar from Maven Central) through JDBC. The first run downloads the jar (about 2.5 MB) to ~/.ringjava/maven.</span>
@@ -511,6 +577,76 @@ oUtils = <span class="k">new</span> <span class="t">StringUtils</span>
 <div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>***Ring****
 ababab
 RingJava let...</code></pre></div>
+<h2 id="a-web-server">A web server<a class="anchor" href="#a-web-server">#</a></h2>
+<p><code>samples/UsingJava/introduction/10_web.ring</code>: a server and a client in one program (see <a href="web.html">Web server</a>).</p>
+<h2 id="a-rest-api">A REST API<a class="anchor" href="#a-rest-api">#</a></h2>
+<p><code>samples/UsingJava/ecosystem/07_rest_api.ring</code></p>
+<details class="src"><summary>samples/UsingJava/ecosystem/07_rest_api.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/ecosystem/07_rest_api.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A small REST API: JavaDatabase keeps the notes (H2, in memory) and JavaWebServer answers the requests; the program also calls its own API.</span>
+<span class="c"># The first run downloads the H2 jar (about 2.5 MB) to ~/.ringjava/maven.</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+
+jMaven(<span class="s">"com.h2database:h2:2.2.224"</span>)
+
+oDatabase = <span class="k">new</span> <span class="t">JavaDatabase</span>(<span class="s">"jdbc:h2:mem:notes"</span>,[
+	[<span class="s">"Notes"</span>,[ [<span class="s">"Id"</span>,<span class="s">"int"</span>,<span class="n">1</span>], [<span class="s">"Title"</span>,<span class="s">"string"</span>,<span class="n">0</span>,[[<span class="s">"required"</span>,<span class="n">1</span>]]], [<span class="s">"Done"</span>,<span class="s">"int"</span>,<span class="n">0</span>,[[<span class="s">"default"</span>,<span class="n">0</span>]]] ]]
+])
+
+oServer = <span class="k">new</span> <span class="t">JavaWebServer</span>(<span class="n">0</span>)
+oServer.<span class="f">onGet</span>(<span class="s">"/notes"</span>,<span class="s">"listNotes"</span>)
+oServer.<span class="f">onGet</span>(<span class="s">"/notes/:id"</span>,<span class="s">"showNote"</span>)
+oServer.<span class="f">onPost</span>(<span class="s">"/notes"</span>,<span class="s">"addNote"</span>)
+oServer.<span class="f">onPut</span>(<span class="s">"/notes/:id"</span>,<span class="s">"finishNote"</span>)
+oServer.<span class="f">onDelete</span>(<span class="s">"/notes/:id"</span>,<span class="s">"deleteNote"</span>)
+cBase = oServer.<span class="f">url</span>()
+
+? jHttpPost(cBase + <span class="s">"/notes"</span>,<span class="s">"Write the documentation"</span>,<span class="s">"text/plain"</span>)[<span class="n">2</span>]
+? jHttpPost(cBase + <span class="s">"/notes"</span>,<span class="s">"Test on Linux"</span>,<span class="s">"text/plain"</span>)[<span class="n">2</span>]
+? jHttpPost(cBase + <span class="s">"/notes"</span>,<span class="s">"Publish the package"</span>,<span class="s">"text/plain"</span>)[<span class="n">2</span>]
+? jHttpSend(<span class="s">"PUT"</span>,cBase + <span class="s">"/notes/2"</span>,<span class="s">""</span>,<span class="s">""</span>)[<span class="n">2</span>]
+? jHttpSend(<span class="s">"DELETE"</span>,cBase + <span class="s">"/notes/3"</span>,<span class="s">""</span>,<span class="s">""</span>)[<span class="n">2</span>]
+? jHttpGet(cBase + <span class="s">"/notes"</span>)[<span class="n">2</span>]
+? jHttpGet(cBase + <span class="s">"/notes/1"</span>)[<span class="n">2</span>]
+? jHttpGet(cBase + <span class="s">"/notes/9"</span>)[<span class="n">1</span>]
+
+oServer.<span class="f">close</span>()
+oDatabase.<span class="f">close</span>()
+
+<span class="k">func</span> <span class="f">noteJson</span> aRow
+	<span class="k">return</span> [[<span class="s">"id"</span>,jDbValue(aRow,<span class="s">"id"</span>)],[<span class="s">"title"</span>,jDbValue(aRow,<span class="s">"title"</span>)],[<span class="s">"done"</span>,jDbValue(aRow,<span class="s">"done"</span>)]]
+
+<span class="k">func</span> <span class="f">listNotes</span> oRequest
+	aNotes = []
+	<span class="k">for</span> aRow <span class="k">in</span> oDatabase.<span class="f">query</span>(<span class="s">"Notes"</span>,[[<span class="s">"orderby"</span>,[[<span class="s">"Id"</span>,<span class="s">"asc"</span>]]]])
+		aNotes + noteJson(aRow)
+	<span class="k">next</span>
+	<span class="k">return</span> jWebJson(aNotes)
+
+<span class="k">func</span> <span class="f">showNote</span> oRequest
+	aRow = oDatabase.<span class="f">byKey</span>(<span class="s">"Notes"</span>,<span class="n">0</span> + oRequest.<span class="f">param</span>(<span class="s">"id"</span>))
+	<span class="k">if</span> len(aRow) = <span class="n">0</span>
+		<span class="k">return</span> [<span class="n">404</span>,<span class="s">"text/plain"</span>,<span class="s">"no such note"</span>]
+	<span class="k">ok</span>
+	<span class="k">return</span> jWebJson(noteJson(aRow))
+
+<span class="k">func</span> <span class="f">addNote</span> oRequest
+	nId = oDatabase.<span class="f">insert</span>(<span class="s">"Notes"</span>,[[<span class="s">"Title"</span>,oRequest.<span class="f">body</span>()]])
+	<span class="k">return</span> [<span class="n">201</span>,<span class="s">"text/plain"</span>,<span class="s">"created note "</span> + nId]
+
+<span class="k">func</span> <span class="f">finishNote</span> oRequest
+	oDatabase.<span class="f">update</span>(<span class="s">"Notes"</span>,<span class="n">0</span> + oRequest.<span class="f">param</span>(<span class="s">"id"</span>),[[<span class="s">"Done"</span>,<span class="n">1</span>]])
+	<span class="k">return</span> <span class="s">"finished"</span>
+
+<span class="k">func</span> <span class="f">deleteNote</span> oRequest
+	oDatabase.<span class="f">remove</span>(<span class="s">"Notes"</span>,<span class="n">0</span> + oRequest.<span class="f">param</span>(<span class="s">"id"</span>))
+	<span class="k">return</span> <span class="s">"deleted"</span></code></pre></div></details>
+<div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>created note 1
+created note 2
+created note 3
+finished
+deleted
+[{"id":1,"title":"Write the documentation","done":0},{"id":2,"title":"Test on Linux","done":1}]
+{"id":1,"title":"Write the documentation","done":0}
+404</code></pre></div>
 <h2 id="a-sqlite-file">A SQLite file<a class="anchor" href="#a-sqlite-file">#</a></h2>
 <p><code>samples/UsingJava/ecosystem/06_sqlite_file.ring</code></p>
 <details class="src"><summary>samples/UsingJava/ecosystem/06_sqlite_file.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/ecosystem/06_sqlite_file.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># SQLite in a file, with the sqlite-jdbc driver from Maven Central (it carries the native SQLite library inside its jar)</span>
@@ -537,7 +673,7 @@ SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further detail
 1 First note 4.50
 2 Second note 3
 average: 3.75</code></pre></div>
-<div class="pager"><a href="applications.html"><small>Previous</small>Applications</a><a class="next" href="gallery-gui.html"><small>Next</small>Swing samples</a></div>
+<div class="pager"><a href="applications.html"><small>Previous</small>Applications</a><a class="next" href="gallery.html"><small>Next</small>Gallery</a></div>
 <footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
 </article>
 <aside class="toc" id="toc"></aside>
