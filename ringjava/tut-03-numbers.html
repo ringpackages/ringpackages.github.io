@@ -64,6 +64,8 @@
 <a href="maven.html">Maven packages</a>
 <a href="jdbc.html">Databases</a>
 <a href="javafx.html">JavaFX</a>
+<h4>Reference</h4>
+<a href="api.html">Class reference</a>
 <h4>Inside</h4>
 <a href="rules-and-limits.html">Rules and limits</a>
 <a href="how-it-works.html">How it works</a>
@@ -79,7 +81,11 @@
 <div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/tutorials/ch03_numbers.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Tutorial 3: numbers - int, long, double, BigDecimal, BigInteger and Math</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
-using { <span class="s">"java.lang"</span> <span class="s">"java.math"</span> <span class="s">"java.text"</span> }
+using {
+	<span class="s">"java.lang"</span>
+	<span class="s">"java.math"</span>
+	<span class="s">"java.text"</span>
+}
 
 RoundingMode = <span class="k">new</span> <span class="t">RoundingMode</span>
 BigInteger = <span class="k">new</span> <span class="t">BigInteger</span>

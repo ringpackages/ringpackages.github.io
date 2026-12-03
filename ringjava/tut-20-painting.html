@@ -64,6 +64,8 @@
 <a href="maven.html">Maven packages</a>
 <a href="jdbc.html">Databases</a>
 <a href="javafx.html">JavaFX</a>
+<h4>Reference</h4>
+<a href="api.html">Class reference</a>
 <h4>Inside</h4>
 <a href="rules-and-limits.html">Rules and limits</a>
 <a href="how-it-works.html">How it works</a>
@@ -79,7 +81,13 @@
 <div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/tutorials/ch20_painting.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Tutorial 20: drawing and images - Java2D on a BufferedImage, shown in a window and saved as a PNG file</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
-using { <span class="s">"javax.swing"</span> <span class="s">"java.awt"</span> <span class="s">"java.awt.image"</span> <span class="s">"javax.imageio"</span> <span class="s">"java.io"</span> }
+using {
+	<span class="s">"javax.swing"</span>
+	<span class="s">"java.awt"</span>
+	<span class="s">"java.awt.image"</span>
+	<span class="s">"javax.imageio"</span>
+	<span class="s">"java.io"</span>
+}
 
 ImageIO = <span class="k">new</span> <span class="t">ImageIO</span>
 
