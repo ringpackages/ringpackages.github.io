@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testing · RingJava</title>
+<meta name="description" content="samples/UsingJava/tests has the automated tests.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">J</span>RingJava<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="distribution.html">Installing and distributing</a>
+<a href="concepts.html">Core concepts</a>
+<h4>Using Java</h4>
+<a href="core-api.html">Core API</a>
+<a href="callbacks-threads.html">Callbacks and threads</a>
+<a href="gui.html">Windows and events</a>
+<h4>Tutorials</h4>
+<a href="tutorials.html">Tutorials home</a>
+<a href="tut-01-first-look.html">A first look</a>
+<a href="tut-02-text.html">Text</a>
+<a href="tut-03-numbers.html">Numbers</a>
+<a href="tut-04-collections.html">Collections and streams</a>
+<a href="tut-05-dates.html">Dates and times</a>
+<a href="tut-06-files.html">Files and folders</a>
+<a href="tut-07-errors.html">When things go wrong</a>
+<a href="tut-08-callbacks.html">Ring code that Java runs</a>
+<a href="tut-09-threads.html">Threads</a>
+<a href="tut-10-http.html">HTTP</a>
+<a href="tut-11-security.html">Hashing and encryption</a>
+<a href="tut-12-database.html">A database</a>
+<a href="tut-13-json.html">JSON with Jackson</a>
+<a href="tut-14-html.html">HTML with jsoup</a>
+<a href="tut-15-own-class.html">Your own Java class</a>
+<a href="tut-16-window.html">A first window</a>
+<a href="tut-17-controls.html">Controls</a>
+<a href="tut-18-layouts.html">Layouts</a>
+<a href="tut-19-menus-dialogs.html">Menus and dialogs</a>
+<a href="tut-20-painting.html">Drawing and images</a>
+<a href="tut-21-animation.html">Animation</a>
+<h4>Samples</h4>
+<a href="applications.html">Applications</a>
+<a href="samples.html">Samples with their output</a>
+<a href="gallery-gui.html">Swing samples</a>
+<a href="gallery-javafx.html">JavaFX sample</a>
+<h4>The Java ecosystem</h4>
+<a href="maven.html">Maven packages</a>
+<a href="jdbc.html">Databases</a>
+<a href="javafx.html">JavaFX</a>
+<h4>Inside</h4>
+<a href="rules-and-limits.html">Rules and limits</a>
+<a href="how-it-works.html">How it works</a>
+<a href="generator.html">The generator</a>
+<a href="testing.html" class="cur">Tests</a>
+</nav>
+<main>
+<article>
+<h1>Testing</h1><p class="lead">samples/UsingJava/tests has the automated tests.</p>
+<p><code>samples/UsingJava/tests</code> has the automated tests. A test file is a Ring program that loads <code>testlib.ring</code> and calls <code>jtCheck("name", actual, expected)</code>, <code>jtRaises(code, words)</code> and <code>jtSummary()</code>.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>powershell samples/UsingJava/tests/run.ps1 [-Ring path\to\ring.exe] [-JavaHome C:\PL\Java\jdk-25.0.5.1]
+sh samples/UsingJava/tests/run.sh [path/to/ring]</code></pre></div>
+<div class="tablewrap"><table><thead><tr><th>File</th><th>What it tests</th></tr></thead><tbody><tr><td><code>t01_basics</code></td><td>static methods and fields, <code>StringBuilder</code>, <code>String</code>, Unicode, <code>Random</code></td></tr><tr><td><code>t02_collections</code></td><td><code>ArrayList</code>, <code>HashMap</code>, <code>TreeMap</code>, <code>TreeSet</code>, <code>ArrayDeque</code>, iterators, Ring lists as Java collections</td></tr><tr><td><code>t03_conversions</code></td><td>typed values, arrays, bytes, varargs, enums by name, null, <code>instanceof</code></td></tr><tr><td><code>t04_callbacks</code></td><td><code>Comparator</code>, streams, a thread, the other methods of an interface, errors in a callback, an executor</td></tr><tr><td><code>t05_errors</code></td><td>Java exceptions as Ring errors, the messages, <code>jLastException()</code></td></tr><tr><td><code>t06_time_io</code></td><td><code>java.time</code>, files, readers and writers, regex, <code>BigDecimal</code>, <code>BigInteger</code>, system properties</td></tr><tr><td><code>t07_dynamic</code></td><td><code>jNew</code>, <code>jStatic</code>, <code>jClass</code>, fields, boxing, automatic import</td></tr><tr><td><code>t08_memory</code></td><td>the release of Java objects when Ring drops them</td></tr><tr><td><code>t09_classpath</code></td><td><code>jClasspath</code> with a jar of your own, its interface as a callback, the classes made by the generator for the jar</td></tr><tr><td><code>t10_named</code></td><td>named values, <code>NULL</code>, a list of values, <code>@New</code>, <code>@toString</code></td></tr><tr><td><code>t11_gui</code></td><td>Swing without a display (headless): listeners, events inside calls, models, timers, <code>jInvokeLater</code></td></tr><tr><td><code>t12_maven</code></td><td>the Maven resolver on an offline repository: POM parents, BOMs, profiles, exclusions, ranges, cache</td></tr><tr><td><code>t13_jdbc</code></td><td>JDBC helpers with a fake driver (<code>data/fakedb.jar</code>)</td></tr><tr><td><code>t14_statics</code></td><td>the global objects <code>System</code>, <code>Math</code>, <code>Integer</code>, <code>String</code> ... and the lazy start of the JVM</td></tr><tr><td><code>t15_bundle</code></td><td><code>bundle.ring</code>: the generated classes next to a program made by ring2exe</td></tr><tr><td><code>t18_speed</code></td><td>the caches and shortcuts do not change what a call does: the overload for each kind of values, prototype objects, deferred default objects, the release of handles</td></tr><tr><td><code>t17_mixins</code></td><td>an object that is several interfaces at once: the combined Ring class (a compiled class that implements <code>Runnable</code>, <code>Comparable</code> and <code>Supplier</code>), <code>List.of</code></td></tr><tr><td><code>t16_tutorials</code></td><td>every tutorial and every application runs without an error (the windows close by themselves; needs the package installed and a display)</td></tr></tbody></table></div>
+<p>The windows of the samples are checked by <code>samples/UsingJava/gui/run_all.ps1</code> (needs a display; each window closes by itself).</p>
+<p>The generator is checked by <code>tools/javatools/checkgenerated.ring</code>, which loads every generated package.</p>
+<h2 id="samples-and-tests">Samples and tests<a class="anchor" href="#samples-and-tests">#</a></h2>
+<p>The samples (<code>introduction</code>, <code>gui</code>, <code>ecosystem</code>) start with <code>load "java.ring"</code>: the package must be installed in the Ring folder. The tests load <code>libraries/javalib</code> of the clone by a relative path (<code>testlib.ring</code>), so they also run before the package is installed. <code>ringdoc shoot</code> and <code>ringdoc build --refresh</code> run the samples, so they need the installed package too.</p>
+<h2 id="the-manual-and-its-screenshots">The manual and its screenshots<a class="anchor" href="#the-manual-and-its-screenshots">#</a></h2>
+<p>The manual is made with ringdoc (<code>cd docs</code>):</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>ringdoc shoot          the screenshots: every window of the galleries, and the windows in a later state (docs/tools/shots.ring)
+ringdoc build --refresh   the site, the output of the console programs is made by running them
+ringdoc check          links, files, outputs
+ringdoc pdf            the PDF</code></pre></div>
+<p><code>ringdoc shoot</code> starts each GUI sample, waits for its window and photographs it with the Windows API (Windows only; it needs <code>ringpm install ring-cffi from ysdragon</code>). A shot of a window in a later state is a temporary copy of the sample with a few lines put before <code>jAutoClose()</code>: the list is in <code>docs/tools/shots.ring</code>. The pictures are in <code>docs/site/img/shots</code>.</p>
+<div class="pager"><a href="generator.html"><small>Previous</small>The generator</a><span></span></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

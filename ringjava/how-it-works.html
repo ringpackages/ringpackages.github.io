@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it works · RingJava</title>
+<meta name="description" content="Use Java classes and methods from Ring programs">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">J</span>RingJava<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="distribution.html">Installing and distributing</a>
+<a href="concepts.html">Core concepts</a>
+<h4>Using Java</h4>
+<a href="core-api.html">Core API</a>
+<a href="callbacks-threads.html">Callbacks and threads</a>
+<a href="gui.html">Windows and events</a>
+<h4>Tutorials</h4>
+<a href="tutorials.html">Tutorials home</a>
+<a href="tut-01-first-look.html">A first look</a>
+<a href="tut-02-text.html">Text</a>
+<a href="tut-03-numbers.html">Numbers</a>
+<a href="tut-04-collections.html">Collections and streams</a>
+<a href="tut-05-dates.html">Dates and times</a>
+<a href="tut-06-files.html">Files and folders</a>
+<a href="tut-07-errors.html">When things go wrong</a>
+<a href="tut-08-callbacks.html">Ring code that Java runs</a>
+<a href="tut-09-threads.html">Threads</a>
+<a href="tut-10-http.html">HTTP</a>
+<a href="tut-11-security.html">Hashing and encryption</a>
+<a href="tut-12-database.html">A database</a>
+<a href="tut-13-json.html">JSON with Jackson</a>
+<a href="tut-14-html.html">HTML with jsoup</a>
+<a href="tut-15-own-class.html">Your own Java class</a>
+<a href="tut-16-window.html">A first window</a>
+<a href="tut-17-controls.html">Controls</a>
+<a href="tut-18-layouts.html">Layouts</a>
+<a href="tut-19-menus-dialogs.html">Menus and dialogs</a>
+<a href="tut-20-painting.html">Drawing and images</a>
+<a href="tut-21-animation.html">Animation</a>
+<h4>Samples</h4>
+<a href="applications.html">Applications</a>
+<a href="samples.html">Samples with their output</a>
+<a href="gallery-gui.html">Swing samples</a>
+<a href="gallery-javafx.html">JavaFX sample</a>
+<h4>The Java ecosystem</h4>
+<a href="maven.html">Maven packages</a>
+<a href="jdbc.html">Databases</a>
+<a href="javafx.html">JavaFX</a>
+<h4>Inside</h4>
+<a href="rules-and-limits.html">Rules and limits</a>
+<a href="how-it-works.html" class="cur">How it works</a>
+<a href="generator.html">The generator</a>
+<a href="testing.html">Tests</a>
+</nav>
+<main>
+<article>
+<h1>How it works</h1>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>Ring program  -&gt;  javalib (Ring)  -&gt;  ring_java.dll (C)  --JNI--&gt;  ringjava.Bridge (Java)  -&gt;  your Java classes</code></pre></div>
+<p><strong>The C extension</strong> (<code>extensions/ringjava/ring_java.c</code>) loads the JVM library of the JDK at run time (<code>LoadLibrary</code> / <code>dlopen</code> of <code>jvm.dll</code> / <code>libjvm.so</code>, so one build works with any JDK 17+), starts it with <code>JNI_CreateJavaVM</code> (options: the bridge jar on the class path, <code>-Xrs</code>, UTF-8 text), binds <code>ringjava.Bridge.invoke(byte[])</code> and registers the native method <code>Bridge.ringCallback(byte[])</code> that Java uses to run Ring code. A call is one request (a byte array) and one answer. The functions: <code>java_do(op,list)</code> (the fast path: it packs the list, calls, and converts the answer to a Ring value), <code>java_invoke(request)</code> (a request that was packed in Ring), <code>java_guard</code> / <code>java_unguard</code> / <code>java_flush</code> (see below), <code>java_pump</code> and <code>java_callbackrequest</code> / <code>java_callbackresult</code> (callbacks).</p>
+<p><strong>The bridge</strong> (<code>Bridge.java</code>) keeps the handle table, finds the class (<code>Class.forName</code> through a class loader that <code>jClasspath</code> extends), chooses the method or constructor (all public overloads with the number of values, the cheapest conversion wins, varargs last), converts values both ways, makes <code>java.lang.reflect.Proxy</code> objects for callbacks, and turns exceptions into answers.</p>
+<p><strong>javalib</strong> (Ring) has the <code>JavaObject</code> class, the functions of the <a href="core-api.html">Core API</a> and the generated classes.</p>
+<h2 id="wire-format">Wire format<a class="anchor" href="#wire-format">#</a></h2>
+<p>A request is a sequence of items <code>tag + decimal length + ":" + data</code>: <code>s</code> text, <code>n</code> whole number, <code>d</code> double (8 bytes), <code>z</code> null, <code>o</code> object (handle), <code>l</code> list (items inside), <code>c</code> callback, <code>x</code> typed value (<code>long:5</code>). The first item is the operation (<code>new</code>, <code>call</code>, <code>scall</code>, <code>get</code>, <code>set</code>, <code>sget</code>, <code>sset</code>, <code>tolist</code>, <code>newarray</code>, <code>box</code>, <code>release</code>, <code>classpath</code>...). The answer is one item; <code>e</code> is an error (<code>class|message|stack</code>).</p>
+<h2 id="handles-and-memory">Handles and memory<a class="anchor" href="#handles-and-memory">#</a></h2>
+<p>Every object that comes back gets a <strong>handle</strong>. The Ring object keeps a managed C pointer (the <em>guard</em>) with the number: when Ring frees the object, the handle goes in a queue, and the queue (64 handles) is sent to the bridge as one <code>release</code> request at the next call. The free function itself never calls Java (Ring can free objects at any moment).</p>
+<h2 id="choosing-the-overload">Choosing the overload<a class="anchor" href="#choosing-the-overload">#</a></h2>
+<p>For every public method with the name (the exact spelling first, then ignoring case) and the number of values, each value gets a cost for the type of the parameter (an exact match is 0, a wider type or <code>Object</code> costs more, an enum by name, a Ring list for an array...). The cheapest total wins; a varargs method adds a penalty and is used only when no method matches the number of values. A public method that a hidden class declares (the <code>ArrayList</code> iterator) is found in the public super type that declares it.</p>
+<h2 id="speed">Speed<a class="anchor" href="#speed">#</a></h2>
+<p>A call crosses the bridge twice (Ring to Java and back), and some of the work is Ring's own. What the package does to keep it small:</p>
+<ul><li><strong>The overload is remembered.</strong> The methods of a class with a name, and the method that fits a kind of values, are cached: the next call with values of the same kind is one lookup, one conversion and the invoke. A kind is a text (empty, one character, longer), a range of whole numbers (the range decides if it fits an <code>int</code>, a <code>short</code>, a <code>byte</code>, a <code>boolean</code>), a number with a fraction, an object of a class, or <code>NULL</code>. A call that the values alone do not decide (a list, a callback, a text where an enum or a class is a parameter) is ranked every time. Constructors are cached the same way.</li><li><strong>An object that comes back is a copy.</strong> Ring finds a class by searching through the classes of the program, once for each level of its inheritance, and this search costs much more than the call. The first object of a class is made as usual and kept as a prototype without a handle; the next ones are a copy of it that takes the handle.</li><li><strong>The default object is not made at once.</strong> <code>new ArrayList</code> needs a Java object when the next method is called, and <code>new ArrayList(50)</code> replaces its default object by another one. The number of the default object is chosen in C, its creation travels in front of the next request, and an object that is dropped before that (the replaced default object, or one that was never used) is never made. A handle that is released goes into a group, which is sent with a later request.</li><li><strong>In GUI mode a call that cannot touch a window runs at once.</strong> The calls of Ring run on the event thread, and the hop there and back costs more than most calls. A call on an object of <code>java.lang</code>, <code>java.util</code>, <code>java.io</code>, <code>java.nio</code>, <code>java.math</code>, <code>java.text</code>, <code>java.time</code>, <code>java.net</code>, <code>java.sql</code> or <code>java.security</code> with values that are not windows or callbacks runs on the thread of the program. Calls on windows still go to the event thread.</li></ul>
+<p>The cost of <code>new X</code> depends on the number of classes that are loaded and on the depth of the class: <code>using</code> only the packages that the program needs keeps it low. <code>tools/javatools/benchmark.ring</code> prints the time of each kind of call.</p>
+<h2 id="one-object-several-interfaces">One object, several interfaces<a class="anchor" href="#one-object-several-interfaces">#</a></h2>
+<p>A Ring class has one parent, but a Java object can be several interfaces at once. For an ordinary class this is no problem: the generated Ring class has every public method of the class, those from its interfaces too. The case that needs more is an object whose class has no Ring class (a lambda, a proxy, a class that is not public) and that implements two or more unrelated interfaces. The bridge sends the names of its accessible interfaces and super classes (a type that another one includes is left out, and a marker interface such as <code>Serializable</code> is ignored), and Ring makes one combined class for that list: it derives from the first class and <code>mergemethods()</code> adds the methods of the others, as in RingDotNet. The class is made once for each list, and the methods of all the interfaces work on the object.</p>
+<h2 id="gui-mode">GUI mode<a class="anchor" href="#gui-mode">#</a></h2>
+<p>With <code>jGui()</code> (<code>java_gui(1)</code>) a call of Ring is sent with <code>Bridge.invokeGui</code>: it runs on the event thread and the answer is a ticket. The C code then loops: it runs the callbacks that the event thread queued (<code>jv_serve</code>) and asks <code>Bridge.await(ticket)</code> until the answer is there. A callback of a listener without an answer (the proxy knows the return type is <code>void</code>) is queued without waiting (a request that starts with <code>!</code>), so the event thread is free for modal dialogs; a callback with an answer waits, and the Ring calls inside it run at once on the Ring thread.</p>
+<div class="pager"><a href="rules-and-limits.html"><small>Previous</small>Rules and limits</a><a class="next" href="generator.html"><small>Next</small>The generator</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>
