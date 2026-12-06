@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expressions · ReportLib</title>
+<meta name="description" content="What goes between braces in a text element, in a filter, in a rule or in a property.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">R</span>ReportLib<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="designer.html">The designer</a>
+<a href="tutorial.html">Your first report</a>
+<h4>Guide</h4>
+<a href="data.html">Data</a>
+<a href="elements.html">Elements</a>
+<a href="expressions.html" class="cur">Expressions</a>
+<a href="layout.html">Bands, groups and pages</a>
+<a href="formatting.html">Conditional formatting, rich text, rotation</a>
+<a href="crosstabs-subreports.html">Cross-tabs and sub-reports</a>
+<a href="export.html">Preview, print and export</a>
+<h4>Samples</h4>
+<a href="samples.html">Samples</a>
+<a href="arabic.html">Arabic and right-to-left reports</a>
+<h4>Reference</h4>
+<a href="api.html">The Report class</a>
+<a href="template-format.html">The .rrpt file</a>
+<a href="testing.html">Tests and architecture</a>
+<a href="troubleshooting.html">Troubleshooting</a>
+</nav>
+<main>
+<article>
+<h1>Expressions</h1><p class="lead">What goes between braces in a text element, in a filter, in a rule or in a property.</p>
+<p>Text elements contain <code>{expressions}</code>; <code>{{</code> and <code>}}</code> print literal braces. The expressions are parsed by the library (no <code>eval</code> is used), so a template from an untrusted file cannot run Ring code.</p>
+<div class="tablewrap"><table><thead><tr><th>Item</th><th>Examples</th></tr></thead><tbody><tr><td>Fields</td><td><code>{name}</code>, <code>{[Unit Price]}</code>, <code>{master.id}</code>, <code>{orders.number}</code></td></tr><tr><td>Parameters</td><td><code>{@company}</code></td></tr><tr><td>System variables</td><td><code>{#page}</code> <code>{#pages}</code> <code>{#sheet}</code> <code>{#sheets}</code> <code>{#row}</code> <code>{#grouprow}</code> <code>{#recordcount}</code> <code>{#date}</code> <code>{#time}</code> <code>{#now}</code> <code>{#title}</code></td></tr><tr><td>Operators</td><td><code>+ - * / % ^ &amp; = != &lt; &gt; &lt;= &gt;= and or not</code></td></tr><tr><td>Aggregates</td><td><code>sum(x)</code> <code>count()</code> <code>avg(x)</code> <code>min(x)</code> <code>max(x)</code> <code>first(x)</code> <code>last(x)</code></td></tr><tr><td>Functions</td><td>the Ring functions you know (<code>upper</code> <code>lower</code> <code>left</code> <code>right</code> <code>substr</code> <code>char</code> <code>number</code> <code>fabs</code> <code>copy</code> <code>sqrt</code> ...) and a few report functions (<code>iif</code> <code>format</code> <code>round</code> <code>coalesce</code> <code>monthname</code> ...)</td></tr></tbody></table></div>
+<p><code>&amp;</code> joins text, <code>iif</code> is the conditional: <code>{iif(qty &lt; minqty, 'LOW', 'ok')}</code>.</p>
+<h2 id="aggregates-and-their-scope">Aggregates and their scope<a class="anchor" href="#aggregates-and-their-scope">#</a></h2>
+<p>An aggregate in a group band is computed for that group, in a report footer for all the rows, and in a page band for the page. The scope can be given: <code>sum(x,"report")</code>, <code>"page"</code>, <code>"group"</code>, <code>"group2"</code> (the second group level).</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>{sum(qty * price)}              the total of the band's scope
+{sum(sales,"report")}           the total of the whole report, in any band
+{round(avg(math + science), 1)} an average
+{count()}                       the number of records</code></pre></div>
+<h2 id="functions">Functions<a class="anchor" href="#functions">#</a></h2>
+<p>The functions have the names and the arguments of the Ring standard functions, so what you know from Ring works here. Names are not case sensitive. A call with an unknown name prints <code>#Error: unknown function name</code> in place of the value.</p>
+<h3 id="ring-functions">Ring functions<a class="anchor" href="#ring-functions">#</a></h3>
+<div class="tablewrap"><table><thead><tr><th>Group</th><th>Functions</th></tr></thead><tbody><tr><td>Text</td><td><code>upper(s)</code> <code>lower(s)</code> <code>trim(s)</code> <code>len(s)</code> <code>left(s,n)</code> <code>right(s,n)</code> <code>copy(s,n)</code> <code>reverse(s)</code> <code>space(n)</code> <code>char(code)</code> <code>ascii(s)</code> <code>string(v)</code></td></tr><tr><td><code>substr</code></td><td><code>substr(s,str)</code> the position of <code>str</code> in <code>s</code> (0 when not found); <code>substr(s,pos)</code> and <code>substr(s,pos,count)</code> a part of <code>s</code>; <code>substr(s,old,new)</code> replaces. Like in Ring, the second argument decides: a number is a position, text is a search</td></tr><tr><td>Numbers</td><td><code>number(s)</code> <code>fabs(x)</code> <code>floor(x)</code> <code>ceil(x)</code> <code>sqrt(x)</code> <code>pow(x,y)</code> <code>exp(x)</code> <code>log(x)</code> <code>log10(x)</code> <code>sin(x)</code> <code>cos(x)</code> <code>tan(x)</code> <code>asin(x)</code> <code>acos(x)</code> <code>atan(x)</code> <code>atan2(y,x)</code> <code>min(a,b,...)</code> <code>max(a,b,...)</code></td></tr><tr><td>Tests</td><td><code>isnull(v)</code> <code>isnumber(v)</code> <code>isstring(v)</code> <code>isalpha(s)</code> <code>isdigit(s)</code></td></tr><tr><td>Dates</td><td><code>date()</code> <code>time()</code> <code>adddays(d,n)</code> <code>diffdays(d1,d2)</code></td></tr></tbody></table></div>
+<p><code>min</code> and <code>max</code> with one argument are aggregates over the rows of the scope; with two or more arguments they compare values of the current row. <code>diffdays(d1,d2)</code> is the number of days from <code>d2</code> to <code>d1</code>. Dates are text as <code>dd/mm/yyyy</code> or <code>yyyy-mm-dd</code>.</p>
+<h3 id="report-functions">Report functions<a class="anchor" href="#report-functions">#</a></h3>
+<p>Ring has no equivalent for these, they exist for reports:</p>
+<div class="tablewrap"><table><thead><tr><th>Group</th><th>Functions</th></tr></thead><tbody><tr><td>Conditional</td><td><code>iif(cond,a,b)</code> (only the chosen branch is evaluated)</td></tr><tr><td>Empty values</td><td><code>isempty(v)</code> <code>coalesce(a,b,...)</code> (the first value that is not empty) <code>nz(v[,default])</code> (0 or the default for an empty value)</td></tr><tr><td>Numbers</td><td><code>round(x[,decimals])</code></td></tr><tr><td>Text</td><td><code>padleft(s,n[,pad])</code> <code>padright(s,n[,pad])</code></td></tr><tr><td>Formats</td><td><code>format(v,pattern)</code></td></tr><tr><td>Dates</td><td><code>now()</code> <code>year(d)</code> <code>month(d)</code> <code>day(d)</code> <code>dayname(d[,"ar"])</code> <code>monthname(n[,"ar"])</code></td></tr><tr><td>Arabic</td><td><code>arabicdigits(v)</code> (the digits and the separators of a number or a date in Arabic-Indic form)</td></tr><tr><td>Page numbers</td><td><code>roman(n)</code> <code>romanlower(n)</code> <code>alpha(n)</code></td></tr><tr><td>Aggregates</td><td><code>sum(x)</code> <code>count()</code> <code>avg(x)</code> <code>min(x)</code> <code>max(x)</code> <code>first(x)</code> <code>last(x)</code>, with an optional scope as the last argument</td></tr></tbody></table></div>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>{iif(qty &lt; minqty, 'LOW', 'ok')}                a conditional text
+{upper(left(name, 1)) &amp; substr(name, 2)}        the first letter in capitals
+{substr(phone, '-', ' ')}                       replace the dashes with spaces
+{copy('*', rating)}                             a rating as stars
+{fabs(balance)}                                 the amount without its sign
+{format(sum(sales), '$ #,##0')}                 a formatted total
+{coalesce(nickname, name)}                      the nickname or else the name
+{monthname(month(d))} {year(d)}                   December 2026 (d is a date field)</code></pre></div>
+<h2 id="formats">Formats<a class="anchor" href="#formats">#</a></h2>
+<p>The <code>format</code> property of a text element (or <code>format(v,pattern)</code>) formats numbers and dates:</p>
+<div class="tablewrap"><table><thead><tr><th>Pattern</th><th>Result</th></tr></thead><tbody><tr><td><code>#,##0.00</code></td><td><code>3,137.50</code></td></tr><tr><td><code>$ #,##0</code></td><td><code>$ 345,490</code></td></tr><tr><td><code>0%</code></td><td><code>45%</code></td></tr><tr><td><code>dd/MM/yyyy</code>, <code>dd MMM yyyy</code></td><td><code>06/12/2026</code>, <code>06 Dec 2026</code></td></tr></tbody></table></div>
+<h2 id="system-variables">System variables<a class="anchor" href="#system-variables">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Variable</th><th>Value</th></tr></thead><tbody><tr><td><code>#page</code>, <code>#pages</code></td><td>the displayed page number and the total (<a href="#page-numbering">Page numbering</a>)</td></tr><tr><td><code>#sheet</code>, <code>#sheets</code></td><td>the physical page and the number of sheets; never restarted</td></tr><tr><td><code>#row</code></td><td>the number of the current record in the report</td></tr><tr><td><code>#grouprow</code></td><td>the number of the record inside its group (zebra rows: <code>#grouprow % 2 = 0</code>)</td></tr><tr><td><code>#recordcount</code></td><td>the number of records</td></tr><tr><td><code>#date</code>, <code>#time</code>, <code>#now</code></td><td>the current date, time, or both</td></tr><tr><td><code>#title</code></td><td>the title of the report</td></tr></tbody></table></div>
+<p><code>{#pages}</code> and <code>{#sheets}</code> need the total, so the generator runs two passes when a template uses them.</p>
+<h2 id="page-numbering">Page numbering<a class="anchor" href="#page-numbering">#</a></h2>
+<ul><li><code>{#page}</code> and <code>{#pages}</code>: the displayed number and the total. <strong>Report Properties &gt; First page number</strong> sets where numbering starts (default 1); the total follows it (a start of 5 with 3 pages shows 5..7).</li><li><strong>Restart page numbers</strong> (the group dialog): every group starts on a new page and numbers from the start again, so <code>Page {#page} of {#pages}</code> counts inside the group.</li><li><code>{#sheet}</code> and <code>{#sheets}</code> count the physical pages and never restart.</li><li>Number styles: <code>{roman(#page)}</code> (IV), <code>{romanlower(#page)}</code> (iv), <code>{alpha(#page)}</code> (D). Example: <code>Page {#page} of {#pages}  -  {roman(#sheet)}</code>.</li><li>To hide a page header on the first page, give the band or the element the <code>visible</code> expression <code>#page &gt; 1</code>.</li></ul>
+<div class="callout tip"><span class="t">Tip</span><p>A cover page that should not be counted: put it in a report header with <strong>Page break after</strong>, and set <strong>First page number</strong> to 0.</p></div>
+<div class="pager"><a href="elements.html"><small>Previous</small>Elements</a><a class="next" href="layout.html"><small>Next</small>Bands, groups and pages</a></div>
+<footer class="site">ReportLib - a report engine and a visual designer for Ring. Outputs and pictures on these pages come from the real programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>
